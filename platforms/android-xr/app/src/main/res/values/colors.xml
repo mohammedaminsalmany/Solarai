@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Android XR spatial glass: translucent dark glass over passthrough, coral accent. -->
+    <color name="solar_bg">#0A0B0E</color>
+    <color name="solar_glass">#C714161C</color>
+    <color name="solar_glass_high">#E01C1F27</color>
+    <color name="solar_surface">#14161C</color>
+    <color name="solar_surface_high">#1C1F27</color>
+    <color name="solar_accent">#FF6D4D</color>
+    <color name="solar_text">#F2F2F5</color>
+    <color name="solar_user_bubble">#1E3A5F</color>
+    <color name="darlex_accent">#FF6D4D</color>
+</resources>

@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.CAMERA" />
+
+    <!-- v2.8.0 — device connection: requested ON DEMAND only when Mohammed asks for that
+         specific device action. Zero upfront prompts on app launch. -->
+    <uses-permission android:name="android.permission.READ_CONTACTS" />
+    <uses-permission android:name="android.permission.CALL_PHONE" />
+    <uses-permission android:name="android.permission.SEND_SMS" />
+    <uses-permission android:name="android.permission.READ_CALL_LOG" />
+    <uses-permission android:name="android.permission.READ_PHONE_STATE" />
+    <uses-permission android:name="android.permission.READ_CALENDAR" />
+    <uses-permission android:name="android.permission.WRITE_CALENDAR" />
+    <!-- Normal install-time permission for the clock app's set-alarm / set-timer intents. -->
+    <uses-permission android:name="com.android.alarm.permission.SET_ALARM" />
+    <!-- v2.9.0 — Notifications: reply-finished local notification. Requested ONLY when the user
+         turns Notifications on in Settings → Notifications (Android 13+). Never on launch. -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- v2.9.1 — Devices: listing paired Bluetooth companion devices (glasses / watches / earbuds).
+         BLUETOOTH_CONNECT (Android 12+) is requested ONLY when the user taps "Check paired
+         devices" in Settings → Devices — NEVER on app launch. BLUETOOTH is install-time only
+         for Android 11 and lower (maxSdkVersion 30). -->
+    <uses-permission android:name="android.permission.BLUETOOTH" android:maxSdkVersion="30" />
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+
+    <!-- v2.9.5 — Call assistant: answer anonymous / unknown calls after the user taps Yes on the
+         "Do you want me to answer?" prompt. ANSWER_PHONE_CALLS and RECORD_AUDIO are requested
+         ONLY when the user turns Call assistant on in Settings → Call assistant (never on
+         launch). MODIFY_AUDIO_SETTINGS is install-time (speakerphone routing).
+         FOREGROUND_SERVICE_PHONE_CALL / _MICROPHONE / MANAGE_OWN_CALLS are normal install-time
+         permissions for the ongoing "Solar is answering" foreground service. -->
+    <uses-permission android:name="android.permission.ANSWER_PHONE_CALLS" />
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_PHONE_CALL" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
+    <uses-permission android:name="android.permission.MANAGE_OWN_CALLS" />
+
+    <!-- v3.4.7 — universal installation file: every hardware feature is optional, so devices
+         without a camera, autofocus, flash, microphone, telephony/SIM or Bluetooth (Wi-Fi-only
+         tablets, Chromebooks, emulators, low-cost phones) are never blocked by implicit
+         feature requirements from CAMERA, RECORD_AUDIO, CALL_PHONE or BLUETOOTH. -->
+    <uses-feature
+        android:name="android.hardware.camera"
+        android:required="false" />
+    <uses-feature
+        android:name="android.hardware.camera.any"
+        android:required="false" />
+    <uses-feature
+        android:name="android.hardware.camera.autofocus"
+        android:required="false" />
+    <uses-feature
+        android:name="android.hardware.camera.flash"
+        android:required="false" />
+    <uses-feature
+        android:name="android.hardware.microphone"
+        android:required="false" />
+    <uses-feature
+        android:name="android.hardware.telephony"
+        android:required="false" />
+    <uses-feature
+        android:name="android.hardware.bluetooth"
+        android:required="false" />
+
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
+        <intent>
+            <action android:name="android.speech.RecognitionService" />
+        </intent>
+        <intent>
+            <action android:name="android.speech.action.RECOGNIZE_SPEECH" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.TTS_SERVICE" />
+        </intent>
+        <!-- v2.9.0 — Messaging channels: email draft intent (ACTION_SENDTO mailto:). -->
+        <intent>
+            <action android:name="android.intent.action.SENDTO" />
+            <data android:scheme="mailto" />
+        </intent>
+    </queries>
+
+    <!-- v3.4.6 — security hardening: strict HTTPS-only + system-CA-only trust
+         (network_security_config.xml), Auto Backup disabled, and explicit Android 12+
+         data-extraction + legacy Android 8–11 backup exclusion rules so chats, settings,
+         keys, attachments, reports and WebView data never leave the device. -->
+    <application
+        android:name=".DarlexApp"
+        android:allowBackup="false"
+        android:fullBackupContent="@xml/backup_rules"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:networkSecurityConfig="@xml/network_security_config"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.Darlex"
+        android:hardwareAccelerated="true"
+        android:usesCleartextTraffic="false"
+        android:enableOnBackInvokedCallback="false">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|smallestScreenSize|uiMode"
+            android:windowSoftInputMode="stateAlwaysHidden|adjustResize"
+            android:theme="@style/Theme.Darlex">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <!-- v3.0.0 — OS launcher long-press quick shortcuts (New chat, News,
+                 Voice input, Take photo) declared in res/xml/shortcuts.xml. -->
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts" />
+        </activity>
+
+        <!-- v2.9.5 — Call assistant: real Android call screening service. Posts the interactive
+             "Do you want me to answer?" prompt for anonymous / unsaved callers only when the
+             user enabled the assistant; never blocks or rejects a call. -->
+        <service
+            android:name=".SolarCallScreeningService"
+            android:exported="true"
+            android:permission="android.permission.BIND_SCREENING_SERVICE">
+            <intent-filter>
+                <action android:name="android.telecom.CallScreeningService" />
+            </intent-filter>
+        </service>
+
+        <!-- v2.9.5 — foreground service that answers (acceptRingingCall), speaks/listens over
+             speakerphone and saves the call transcript. -->
+        <service
+            android:name=".CallAssistantService"
+            android:exported="false"
+            android:foregroundServiceType="phoneCall|microphone|specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Incoming call assistant answers a screened call after the user taps Yes" />
+        </service>
+
+        <!-- v2.9.5 — Yes / No / Stop buttons of the call assistant notifications. -->
+        <receiver
+            android:name=".CallActionReceiver"
+            android:exported="false" />
+
+        <!-- v3.2.1 — home screen app widgets (4×1 Quick Bar + 4×2 Daily Usage). The receivers MUST
+             be exported="true": the launcher runs in another process and must deliver
+             APPWIDGET_UPDATE and inflate the RemoteViews. Every widget button uses an explicit
+             immutable PendingIntent (FLAG_IMMUTABLE) into MainActivity. -->
+        <receiver
+            android:name=".SolarQuickBarWidget"
+            android:exported="true"
+            android:label="@string/widget_quickbar_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_solar_quickbar_info" />
+        </receiver>
+        <receiver
+            android:name=".SolarUsageWidget"
+            android:exported="true"
+            android:label="@string/widget_usage_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_solar_usage_info" />
+        </receiver>
+    </application>
+</manifest>

@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Solar</string>
+
+    <!-- Bottom Orbiter tabs -->
+    <string name="nav_chat">Chat</string>
+    <string name="nav_headlines">Headlines</string>
+    <string name="nav_markets">Markets</string>
+    <string name="nav_weather">Weather</string>
+    <string name="nav_tasks">Tasks</string>
+    <string name="nav_history">History</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- Top Spatial Mode Orbiter + status -->
+    <string name="status_ready">Ready</string>
+    <string name="status_thinking">Thinking…</string>
+    <string name="status_listening">Listening…</string>
+    <string name="status_searching">Searching…</string>
+    <string name="status_writing">Writing…</string>
+    <string name="status_reading">Reading aloud</string>
+    <string name="mode_full_space">Full Space</string>
+    <string name="mode_home_space">Home Space</string>
+    <string name="mode_toggle_to_home">Switch to Home Space</string>
+    <string name="mode_toggle_to_full">Switch to Full Space</string>
+    <string name="dim_environment">Dim Environment</string>
+    <string name="dim_environment_desc">Dim the room behind Solar</string>
+
+    <!-- Left glance panel / Right companion panel -->
+    <string name="panel_markets">Markets</string>
+    <string name="panel_headlines">Headlines</string>
+    <string name="panel_live_weather">Live Weather</string>
+    <string name="panel_active_tasks">Active Tasks</string>
+    <string name="panel_sources">Sources</string>
+    <string name="panel_no_tasks">No active tasks</string>
+    <string name="panel_tasks_open">%1$d open</string>
+    <string name="panel_glance_sub">At a glance</string>
+    <string name="panel_companion_sub">Companion</string>
+
+    <!-- Chat quick prompts -->
+    <string name="chat_quick_prompts">Quick Prompts</string>
+    <string name="home_prompt_briefing">Today\'s Briefing</string>
+    <string name="home_prompt_weather">NYC Weather</string>
+    <string name="home_prompt_tech">Top Tech News</string>
+    <string name="home_prompt_stocks">Stock Market</string>
+    <string name="home_prompt_ai">Explain AI simply</string>
+    <string name="home_prompt_briefing_q">Give me a concise briefing of the most important news right now.</string>
+    <string name="home_prompt_weather_q">What is the weather in New York City today, and what should I expect this evening?</string>
+    <string name="home_prompt_tech_q">What are the top technology news stories right now? Keep it short.</string>
+    <string name="home_prompt_stocks_q">How is the stock market doing today? Mention the main movers briefly.</string>
+    <string name="home_prompt_ai_q">Explain artificial intelligence simply, in a few sentences.</string>
+
+    <!-- Voice listening overlay -->
+    <string name="listening_title">Listening…</string>
+    <string name="listening_hint">Speak now</string>
+    <string name="listening_permission_needed">Microphone permission is needed for voice input.</string>
+    <string name="listening_unavailable">Voice recognition isn\'t available right now. Choose Type to write.</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_send">Send</string>
+
+    <!-- Chat -->
+    <string name="chat_title">Chat</string>
+    <string name="chat_empty">Hello! What can I do for you?</string>
+    <string name="chat_empty_hint">Pinch Voice Follow-up below, or type a message to begin.</string>
+    <string name="status_chat_thinking">Thinking…</string>
+    <string name="status_chat_searching">Searching…</string>
+    <string name="status_chat_writing">Writing…</string>
+    <string name="thought_for">Thought for %1$s</string>
+    <string name="action_followup">Voice Follow-up</string>
+    <string name="action_type">Type</string>
+    <string name="action_read">Read Aloud</string>
+    <string name="action_stop_reading">Stop Reading</string>
+    <string name="action_regenerate">Regenerate</string>
+    <string name="action_new_chat">New Chat</string>
+    <string name="chat_error_unreachable">I couldn\'t reach the network. Check your connection and try again.</string>
+    <string name="chat_error_retry">Retry</string>
+
+    <!-- Type overlay -->
+    <string name="type_title">Type to Solar</string>
+    <string name="type_task_title">New task</string>
+    <string name="type_city_title">Change city</string>
+    <string name="type_placeholder">Message Solar…</string>
+    <string name="type_task_placeholder">Task description…</string>
+    <string name="type_city_placeholder">City name…</string>
+
+    <!-- Weather -->
+    <string name="weather_title">Weather</string>
+    <string name="weather_loading">Loading weather…</string>
+    <string name="weather_failed">Couldn\'t load the weather.</string>
+    <string name="weather_feels_like">Feels like %1$s</string>
+    <string name="weather_hi_lo">H %1$s   L %2$s</string>
+    <string name="weather_wind">Wind %1$s</string>
+    <string name="weather_humidity">Humidity %1$s</string>
+    <string name="weather_aqi">AQI %1$s · %2$s</string>
+    <string name="weather_change_city">Change city</string>
+    <string name="weather_hourly">Next 12 Hours</string>
+    <string name="weather_daily">7-Day Forecast</string>
+    <string name="weather_today">Today</string>
+    <string name="weather_rain">%1$s%% rain</string>
+    <string name="live_updated">Live · updated %1$s</string>
+
+    <!-- Headlines -->
+    <string name="headlines_title">Headlines</string>
+    <string name="headlines_loading">Loading headlines…</string>
+    <string name="headlines_failed">Couldn\'t load headlines.</string>
+    <string name="headlines_refresh">Refresh</string>
+    <string name="headline_summary_title">Reading &amp; AI Summary</string>
+    <string name="headline_summary_loading">Summarizing…</string>
+    <string name="headline_summary_failed">Couldn\'t summarize this story.</string>
+    <string name="headline_close">Close</string>
+    <string name="category_top">Top</string>
+    <string name="category_world">World</string>
+    <string name="category_technology">Tech</string>
+    <string name="category_business">Business</string>
+    <string name="category_science">Science</string>
+
+    <!-- Markets -->
+    <string name="markets_title">Markets</string>
+    <string name="markets_loading">Loading markets…</string>
+    <string name="markets_failed">Couldn\'t load markets.</string>
+    <string name="markets_refresh">Refresh</string>
+    <string name="markets_stocks">Stocks</string>
+    <string name="markets_fx">Currencies</string>
+
+    <!-- Tasks -->
+    <string name="tasks_title">Tasks</string>
+    <string name="tasks_empty">No tasks yet. Add one with Voice Task or Type Task.</string>
+    <string name="tasks_add_voice">Voice Task</string>
+    <string name="tasks_add_type">Type Task</string>
+    <string name="tasks_clear_completed">Clear completed</string>
+    <string name="tasks_new_title">New task</string>
+
+    <!-- History -->
+    <string name="history_title">History</string>
+    <string name="history_empty">No conversations yet.</string>
+    <string name="history_delete">Delete</string>
+    <string name="history_resume">Resume</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_voice">Voice &amp; Sound</string>
+    <string name="settings_autoread">Auto-read replies</string>
+    <string name="settings_autoread_desc">Speak every answer aloud in English</string>
+    <string name="settings_sound">Sound feedback</string>
+    <string name="settings_sound_desc">Play a soft tick on focus, click and task changes</string>
+    <string name="settings_data">Data</string>
+    <string name="settings_clear_chats">Clear chat history</string>
+    <string name="settings_clear_chats_desc">Remove all conversations from this headset</string>
+    <string name="settings_cleared">Chat history cleared</string>
+    <string name="settings_about">About Solar</string>
+    <string name="settings_about_title">Solar for Android XR 1.0.0</string>
+    <string name="settings_about_body">Ranfeld R&amp;D Group · Manhattan, New York City</string>
+    <string name="settings_about_powered">Powered by Solar Ultra</string>
+    <string name="settings_on">On</string>
+    <string name="settings_off">Off</string>
+</resources>

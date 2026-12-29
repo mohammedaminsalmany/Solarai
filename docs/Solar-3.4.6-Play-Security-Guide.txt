@@ -1,0 +1,189 @@
+SOLAR 3.4.6 — SECURITY HARDENING & GOOGLE PLAY SUBMISSION GUIDE
+================================================================
+
+WHAT THIS FILE IS
+-----------------
+Solar 3.4.6 is the security-hardened build of the Android app "Solar".
+It ships in two signed forms, both produced from the same Gradle release build
+and signed with the same keystore:
+
+  * Solar-3.4.6.apk  — signed release APK for direct (sideload) install/update
+                       over Solar 3.4.5; the certificate is identical, so it
+                       installs as an update without uninstalling.
+  * Solar-3.4.6.aab  — signed Android App Bundle, the format Google Play
+                       Console requires for new apps and updates.
+
+APP IDENTITY
+------------
+  Package name (applicationId) : app.darlex.workspace
+  Launcher label               : Solar
+  versionCode                  : 83
+  versionName                  : 3.4.6
+  minSdkVersion                : 26 (Android 8.0)
+  targetSdkVersion             : 35 (Android 15)
+  compileSdkVersion            : 35
+  Native ABI                   : arm64-v8a only
+
+RELEASE SIGNING CERTIFICATE (alias "darlex")
+----------------------------------------------------------------------------------------------
+  Owner / Issuer   : CN=Darlex, OU=Darlex, O=Darlex Workspace, L=New York, ST=NY, C=US
+  Self-signed, RSA 2048-bit, SHA256withRSA
+  Serial number    : 10dda5126be984b0
+  Valid from       : 2026-12-22 22:23:16 (+03:30)  (Tue Dec 22 22:23:16 IRST 2026)
+  Valid until      : 2054-05-09 22:23:16 (+03:30)  (Sat May 09 22:23:16 IRST 2054)
+
+  Certificate SHA-256 : 42:10:C0:EF:A9:E0:47:CA:0E:A5:3C:87:A0:AB:93:30:99:43:5B:61:CD:79:CF:37:DD:D6:84:4D:25:0E:DD:64
+                        (compact: 4210c0efa9e047ca0ea53c87a0ab933099435b61cd79cf37ddd6844d250edd64)
+  Certificate SHA-1   : B6:42:19:EA:16:3F:31:CB:5D:12:94:E9:9B:FC:6C:4C:FB:A6:91:F3
+                        (compact: b64219ea163f31cb5d1294e99bfc6c4cfba691f3)
+  Certificate MD5     : A0:C2:E5:8E:9A:85:0F:FB:02:B5:78:95:2C:F4:1B:DD
+                        (compact: a0c2e58e9a850ffb02b578952cf41bdd)
+  Public key SHA-256  : b15f235fc6e079c82e75c44282eea1f571cbfa4ef20478722831496ddd9897e3
+
+  APK signature schemes verified (apksigner verify --verbose --print-certs):
+    v1 (JAR signing)                    : false (not needed — minSdk 26 uses v2+)
+    v2 (APK Signature Scheme v2)        : true
+    v3 (APK Signature Scheme v3)        : true
+    zipalign -c -P 16 -v 4              : "Verification succesful"
+
+  App Bundle signature (jarsigner -verify -verbose -certs): "jar verified."
+    Signed by the same certificate (SHA-256 4210c0ef…edd64). The usual
+    jarsigner notices apply: the certificate is self-signed (no public CA
+    chain), there is no timestamp, and the BUNDLE-METADATA/ entries are
+    listed in the JAR manifest but skipped by JarInputStream — normal for a
+    Gradle-signed .aab.
+
+FILE INTEGRITY (SHA-256)
+------------------------
+  Solar-3.4.6.apk   40,380,925 bytes   c20a8745a676b204b8e68478553d7009b5b995c530cab8ff9df6335256c543a2
+  Solar-3.4.6.aab   38,254,992 bytes   b6af7b60add01a5c0271653dbf07949ab08b7f760bd19268a73bd28017816902
+
+WHAT WAS HARDENED IN 3.4.6 (all real Android security configuration — nothing forged)
+-------------------------------------------------------------------------------------
+1. Network security config (res/xml/network_security_config.xml, wired with
+   android:networkSecurityConfig):
+     - cleartextTrafficPermitted="false" for ALL domains — every connection
+       (OkHttp API calls, news feeds, page reader, WebView) must be HTTPS/TLS.
+     - Trust anchors: the device's built-in SYSTEM certificate store only.
+       User-installed CA certificates are NOT trusted; there is no relaxed
+       debug trust block.
+     - android:usesCleartextTraffic="false" is kept on <application>.
+     - Verified: shipped sources contain no cleartext http:// endpoint literal
+       (only URL guards, XML namespaces and http→https upgrades).
+
+2. Backup & data-extraction protection:
+     - android:allowBackup="false" (no Google Auto Backup).
+     - Android 12+ (API 31+): res/xml/data_extraction_rules.xml wired with
+       android:dataExtractionRules — both <cloud-backup> and <device-transfer>
+       exclude the root/file/database/sharedpref/external domains (plus the
+       device_* protected-storage domains) and explicitly exclude
+       file:darlex_data.json, file:reports, file:attachments, file:generated,
+       root:app_webview and root:cache. No <include> entries.
+     - Android 8–11 (API 26–30): res/xml/backup_rules.xml wired with
+       android:fullBackupContent — same full exclusion list.
+     - Result: chats, settings/API keys, attachments, generated images, issue
+       reports and WebView data never leave the phone through backup or
+       device-to-device transfer.
+
+3. Manifest / component audit (final merged manifest checked with aapt2):
+     - Every <activity>, <service>, <receiver> and <provider> in the merged
+       manifest carries an explicit android:exported true/false. Solar's own
+       components:
+          .MainActivity                 exported=true  (launcher entry)
+          .SolarCallScreeningService    exported=true, android:permission=
+                                          android.permission.BIND_SCREENING_SERVICE
+          .CallAssistantService         exported=false
+          .CallActionReceiver           exported=false
+          .SolarQuickBarWidget          exported=true  (home-screen widget)
+          .SolarUsageWidget             exported=true  (home-screen widget)
+       The only other exported component in the merged manifest is the
+       AndroidX ProfileInstaller receiver, protected by android.permission.DUMP.
+     - No FileProvider and no res/xml/file_paths.xml exist — Solar exposes no
+       app-private files through any content provider.
+     - No android:debuggable, no android:testOnly, no TEST_ONLY flags in the
+       release manifest.
+     - No QUERY_ALL_PACKAGES. The 21 declared permissions are exactly the ones
+       Solar uses (internet/network state, microphone, camera, contacts, phone/
+       SMS/call log, calendar, alarm, notifications, Bluetooth, call assistant
+       foreground services). Zero location, storage, SMS-reading, accessibility,
+       device-admin or install-packages permissions. Permission list is
+       byte-for-byte identical to 3.4.5 (diff empty).
+
+4. WebView hardening (In-App Browser, hidden Browser Agent, offscreen page
+   reader):
+     - allowFileAccess = false and allowContentAccess = false.
+     - allowFileAccessFromFileURLs = false and
+       allowUniversalAccessFromFileURLs = false (explicit on every WebView).
+     - mixedContentMode = MIXED_CONTENT_NEVER_ALLOW.
+     - Safe Browsing enabled (settings.safeBrowsingEnabled = true) on all
+       three WebViews (Android 8+).
+     - SSL errors are never ignored: both visible WebViews call
+       handler.cancel() in onReceivedSslError; the hidden page reader does not
+       override it, so the platform default cancels the load. No handler.proceed()
+       exists anywhere in the app. The Browser Agent denies WebView permission
+       requests (camera/mic/location) and disables geolocation.
+
+5. Build / R8 state (unchanged from 3.4.5, documented honestly):
+     - release: isMinifyEnabled = false, isShrinkResources = false. R8 is NOT
+       run, so ML Kit, PDFBox, CameraX, widgets and reflection are untouched;
+       proguard-rules.pro is retained for a future minified build.
+     - signingConfig release: enableV1/V2/V3Signing = true with the keystore
+       above; debug builds keep isMinifyEnabled = false.
+
+6. Feature set: all Solar 3.4.5 features are intact (English-only read aloud
+   with en-US-AriaNeural and no voice/language pickers, clean News header with
+   all world sources + region interleaving, interactive Weather Card, floating
+   34 dp modals, ML Kit vision engines, PDFBox, arm64-v8a, no routine toasts,
+   no provider/model names in the UI).
+
+HONEST NOTE — WHAT GOOGLE PLAY + PLAY PROTECT DO AND DO NOT DO
+--------------------------------------------------------------
+No app can "embed Google's certificate" or make Google's servers automatically
+trust it: Google's own signing keys are private, and an app's trust comes from
+distribution and review, not from a self-declared certificate. What Solar
+3.4.6 does give you is a genuinely hardened app and a properly signed .aab.
+
+A. Publishing on Google Play (the only way to get Google's app signing):
+   1. Create a Google Play Console developer account at https://play.google.com/console
+      — Google charges a one-time US$25 registration fee (card only).
+      Reference: https://support.google.com/googleplay/android-developer/answer/6112435
+   2. Create the app (package app.darlex.workspace) and upload
+      Solar-3.4.6.aab as a release to Internal testing or Production.
+   3. Play App Signing is the default for new apps: your keystore
+      (darlex-release.jks, SHA-256 4210c0ef…edd64) acts as the UPLOAD key that
+      proves the upload is yours, while Google manages the separate APP SIGNING
+      key and re-signs the APKs that Play installs on users' phones. So the
+      certificate shown for the Play-downloaded version can differ from the
+      sideloaded Solar-3.4.6.apk; both are legitimate. Keep darlex-release.jks
+      and its password safe — losing it means an upload-key reset request.
+      Reference: https://support.google.com/googleplay/android-developer/answer/9842756
+   4. Complete the Play Console declarations (Data safety, content rating,
+      target audience) and submit for review.
+   Note: apps distributed only as sideloaded APKs never reach Google Play or
+   Play App Signing; the APK above stays self-signed with the same certificate
+   as every earlier Solar build, which is why it updates over 3.4.5.
+
+B. Google Play Protect warnings for sideloaded installs (real, expected):
+   Play Protect scans apps installed from browsers/files even outside Play.
+   For a private sideloaded, self-signed app it may show "This app is unknown
+   to Play Protect" or a scanning prompt. On the phone the user can continue
+   via the install dialog's "More details" → "Install anyway", or send the app
+   once to Google for a security check — Google's own developer guidance says
+   that for the "unknown to Play Protect" message appeals are not relevant and
+   sending it for a scan clears the notice. Reference developer guidance:
+   https://developers.google.com/android/play-protect/warning-dev-guidance
+   If Google's app verification ever blocks or flags Solar as potentially
+   harmful by mistake, a developer can appeal the classification:
+     - Play Console Help "App verification" (has a "File an appeal" button):
+       https://support.google.com/googleplay/android-developer/answer/2992033
+     - Or the "File a Play Protect appeal" button on the developer guidance
+       page above (for apps not published on Play).
+   Publish on Play → the app is served and signed by Google Play and the
+   sideload warnings disappear for Play installs.
+
+C. What is NOT verified here: there is no Android phone or emulator in this
+   build environment. Everything above is verified by Gradle build, 253/253
+   offline JVM unit tests (including 5 new v346_* security tests), apksigner,
+   zipalign, keytool, jarsigner and aapt2 inspection of the built files. Real
+   on-device behaviour (install/update, WebView rendering, Play Protect scan)
+   awaits testing on the Samsung Galaxy A35.

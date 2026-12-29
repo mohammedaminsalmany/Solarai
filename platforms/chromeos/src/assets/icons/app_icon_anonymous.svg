@@ -1,0 +1,238 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <!-- Rounded square app icon mask -->
+    <clipPath id="icon-clip">
+      <rect x="0" y="0" width="512" height="512" rx="115" ry="115" />
+    </clipPath>
+
+    <!-- Coral/peach top background gradient -->
+    <linearGradient id="bg-grad" x1="0%" y1="0%" x2="0%" y2="55%">
+      <stop offset="0%" stop-color="#FF8364" />
+      <stop offset="100%" stop-color="#FF6D4D" />
+    </linearGradient>
+
+    <!-- Dark espresso-to-mahogany head gradient -->
+    <linearGradient id="head-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#120605" />
+      <stop offset="48%" stop-color="#1E0807" />
+      <stop offset="85%" stop-color="#3B0D0B" />
+      <stop offset="100%" stop-color="#4A110E" />
+    </linearGradient>
+
+    <!-- Hat gradients -->
+    <linearGradient id="hat-crown-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#4A4140" />
+      <stop offset="30%" stop-color="#2E2625" />
+      <stop offset="100%" stop-color="#1A1414" />
+    </linearGradient>
+
+    <linearGradient id="hat-band-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#181212" />
+      <stop offset="50%" stop-color="#261E1E" />
+      <stop offset="100%" stop-color="#140F0F" />
+    </linearGradient>
+
+    <linearGradient id="hat-brim-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#382F2E" />
+      <stop offset="55%" stop-color="#1F1818" />
+      <stop offset="100%" stop-color="#120C0C" />
+    </linearGradient>
+
+    <radialGradient id="dent-grad" cx="50%" cy="40%" r="55%">
+      <stop offset="0%" stop-color="#110B0B" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#2B2221" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Sunglasses gradients -->
+    <linearGradient id="frame-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#4F4948" />
+      <stop offset="45%" stop-color="#262120" />
+      <stop offset="100%" stop-color="#151111" />
+    </linearGradient>
+
+    <linearGradient id="lens-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2E2827" />
+      <stop offset="50%" stop-color="#1B1515" />
+      <stop offset="100%" stop-color="#0E0A0A" />
+    </linearGradient>
+
+    <linearGradient id="shine-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.28" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.06" />
+    </linearGradient>
+
+    <!-- Smile gradient -->
+    <linearGradient id="smile-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#DFD7D8" />
+    </linearGradient>
+
+    <!-- Soft drop shadows -->
+    <filter id="hat-shadow" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#000000" flood-opacity="0.55" />
+    </filter>
+
+    <filter id="glasses-shadow" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="7" flood-color="#000000" flood-opacity="0.5" />
+    </filter>
+
+    <!-- Clip paths for lens reflections -->
+    <clipPath id="left-lens-clip">
+      <path d="M 86 286 C 84 268, 102 258, 152 258 C 206 258, 226 266, 224 288 C 221 334, 198 370, 148 370 C 102 370, 88 334, 86 286 Z" />
+    </clipPath>
+    <clipPath id="right-lens-clip">
+      <path d="M 426 286 C 428 268, 410 258, 360 258 C 306 258, 286 266, 288 288 C 291 334, 314 370, 364 370 C 410 370, 424 334, 426 286 Z" />
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#icon-clip)">
+    <!-- Coral Background -->
+    <rect x="0" y="0" width="512" height="512" fill="url(#bg-grad)" />
+
+    <!-- Character Silhouette (slightly rounded head beneath the hat) -->
+    <path
+      d="M -10 218
+         C 35 170, 125 148, 256 148
+         C 387 148, 477 170, 522 218
+         L 522 522
+         L -10 522
+         Z"
+      fill="url(#head-grad)"
+    />
+
+    <!-- Spy Fedora Hat -->
+    <g filter="url(#hat-shadow)">
+      <!-- Crown -->
+      <path
+        d="M 116 175
+           C 122 110, 144 48, 178 44
+           C 202 42, 232 62, 256 62
+           C 280 62, 310 42, 334 44
+           C 368 48, 390 110, 396 175
+           Z"
+        fill="url(#hat-crown-grad)"
+      />
+      <!-- Left Crown Dent -->
+      <ellipse cx="182" cy="108" rx="34" ry="44" transform="rotate(-14 182 108)" fill="url(#dent-grad)" />
+      <!-- Right Crown Dent -->
+      <ellipse cx="330" cy="108" rx="34" ry="44" transform="rotate(14 330 108)" fill="url(#dent-grad)" />
+      <!-- Top Center Crease Highlight -->
+      <path
+        d="M 192 52 C 216 64, 240 68, 256 68 C 272 68, 296 64, 320 52"
+        fill="none"
+        stroke="#6B5F5E"
+        stroke-width="3"
+        stroke-linecap="round"
+        opacity="0.45"
+      />
+
+      <!-- Ribbon Band -->
+      <path
+        d="M 118 144
+           C 188 158, 324 158, 394 144
+           L 400 176
+           C 326 190, 186 190, 112 176
+           Z"
+        fill="url(#hat-band-grad)"
+      />
+
+      <!-- Brim -->
+      <path
+        d="M 32 162
+           C 58 146, 102 146, 128 152
+           C 188 168, 324 168, 384 152
+           C 410 146, 454 146, 480 162
+           C 492 170, 488 188, 466 202
+           C 412 232, 320 242, 256 242
+           C 192 242, 100 232, 46 202
+           C 24 188, 20 170, 32 162
+           Z"
+        fill="url(#hat-brim-grad)"
+      />
+      <!-- Subtle Brim Edge Rim Highlight -->
+      <path
+        d="M 34 176
+           C 90 218, 188 232, 256 232
+           C 324 232, 422 218, 478 176"
+        fill="none"
+        stroke="#594E4D"
+        stroke-width="3"
+        stroke-linecap="round"
+        opacity="0.5"
+      />
+    </g>
+
+    <!-- Small Smile -->
+    <path
+      d="M 232 356
+         C 236 376, 276 376, 280 356"
+      fill="none"
+      stroke="url(#smile-grad)"
+      stroke-width="18"
+      stroke-linecap="round"
+    />
+
+    <!-- Wayfarer Spy Sunglasses -->
+    <g filter="url(#glasses-shadow)">
+      <!-- Left Frame + Temple Tip + Bridge + Right Frame -->
+      <path
+        d="M 52 266
+           C 52 254, 70 248, 150 248
+           C 210 248, 232 254, 240 264
+           C 246 262, 266 262, 272 264
+           C 280 254, 302 248, 362 248
+           C 442 248, 460 254, 460 266
+           C 460 278, 452 284, 444 288
+           C 442 340, 416 382, 364 382
+           C 308 382, 282 344, 274 298
+           C 272 286, 266 280, 256 280
+           C 246 280, 240 286, 238 298
+           C 230 344, 204 382, 148 382
+           C 96 382, 70 340, 68 288
+           C 60 284, 52 278, 52 266
+           Z"
+        fill="url(#frame-grad)"
+        stroke="#6B6362"
+        stroke-width="1.5"
+        stroke-opacity="0.35"
+      />
+
+      <!-- Left Hinge Rivet -->
+      <ellipse cx="70" cy="268" rx="6" ry="3" fill="#E6E1E0" opacity="0.85" />
+      <!-- Right Hinge Rivet -->
+      <ellipse cx="442" cy="268" rx="6" ry="3" fill="#E6E1E0" opacity="0.85" />
+
+      <!-- Left Lens -->
+      <path
+        d="M 86 286
+           C 84 268, 102 258, 152 258
+           C 206 258, 226 266, 224 288
+           C 221 334, 198 370, 148 370
+           C 102 370, 88 334, 86 286
+           Z"
+        fill="url(#lens-grad)"
+      />
+      <!-- Left Lens Diagonal Reflections -->
+      <g clip-path="url(#left-lens-clip)">
+        <polygon points="108,248 148,248 92,380 52,380" fill="url(#shine-grad)" />
+        <polygon points="160,248 178,248 122,380 104,380" fill="url(#shine-grad)" />
+      </g>
+
+      <!-- Right Lens -->
+      <path
+        d="M 426 286
+           C 428 268, 410 258, 360 258
+           C 306 258, 286 266, 288 288
+           C 291 334, 314 370, 364 370
+           C 410 370, 424 334, 426 286
+           Z"
+        fill="url(#lens-grad)"
+      />
+      <!-- Right Lens Diagonal Reflections -->
+      <g clip-path="url(#right-lens-clip)">
+        <polygon points="308,248 348,248 292,380 252,380" fill="url(#shine-grad)" />
+        <polygon points="360,248 378,248 322,380 304,380" fill="url(#shine-grad)" />
+      </g>
+    </g>
+  </g>
+</svg>

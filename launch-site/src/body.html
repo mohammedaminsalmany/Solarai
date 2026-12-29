@@ -1,0 +1,841 @@
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top" id="topBar">
+  <div class="wrap top-in">
+    <a class="brand" href="#top" aria-label="Solar — back to top">
+      <span class="brand-mark" aria-hidden="true"><svg><use href="#ic-mark"/></svg></span>
+      <span class="brand-name">Solar</span>
+    </a>
+
+    <nav class="pill-nav" id="pillNav" aria-label="Page sections">
+      <a class="nav-item" href="#weather">Weather</a>
+      <a class="nav-item" href="#chat">Chat</a>
+      <a class="nav-item" href="#news">News</a>
+      <a class="nav-item" href="#vision">Vision</a>
+      <a class="nav-item" href="#web">Web</a>
+      <a class="nav-item" href="#privacy">Privacy</a>
+      <a class="nav-item" href="#sound">Sound</a>
+      <a class="nav-item" href="#motion">Motion</a>
+      <a class="nav-item" href="#more">More</a>
+    </nav>
+
+    <button class="icon-btn theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" title="Switch theme">
+      <svg class="ic ic-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+      <svg class="ic ic-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="top">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <h1 class="wordmark" aria-label="Solar">
+            <span class="ltr" style="--i:0" aria-hidden="true">S</span><span class="ltr" style="--i:1" aria-hidden="true">o</span><span class="ltr" style="--i:2" aria-hidden="true">l</span><span class="ltr" style="--i:3" aria-hidden="true">a</span><span class="ltr" style="--i:4" aria-hidden="true">r</span>
+          </h1>
+          <p class="tagline">Your everyday AI.<br><span class="tag-dim">Quietly capable.</span></p>
+          <p class="lede">Ask, read, listen, and act — one calm workspace for the web, your files, your voice, and the small tasks of a day.</p>
+          <p class="hero-now">
+            <span class="hero-now-ic" aria-hidden="true"><svg><use href="#ic-mark"/></svg></span>
+            <span><b>Solar</b> &nbsp;<span class="hello" id="heroGreeting">Good evening.</span></span>
+          </p>
+        </div>
+
+        <div class="hero-mark" id="heroMark">
+          <div class="mark-stage" id="markStage">
+            <div class="mark-disc" aria-hidden="true"></div>
+            <svg class="mark-ring" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="96"/></svg>
+            <img class="mark-char" id="markChar" src="data:image/webp;base64,%%POSE_WAVE%%" width="460" height="422" alt="Solar, the waving character">
+            <div class="hero-bubble" id="heroBubble">Hi — tap anything.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-strip">
+        <span>Everything below is live — tap, drag, toggle, and listen.</span>
+        <a class="hero-cue" href="#weather">Start with the weather <svg class="ic flip-down" aria-hidden="true"><use href="#i-arrowUp"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ WEATHER ============ -->
+  <section class="section" id="weather" aria-labelledby="weather-h">
+    <div class="wrap duo">
+      <div class="aside">
+        <h2 id="weather-h">The day, before you ask.</h2>
+        <p>Hourly weather at a glance. Flip the unit, change the lens, and tap any hour to read it a little closer.</p>
+        <ul class="notes">
+          <li><svg class="ic" aria-hidden="true"><use href="#i-sun"/></svg>Temperature, precipitation, and wind in one card</li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>Ten hours at a glance, readable in one look</li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg>Ask in plain words and it arrives already shaped</li>
+        </ul>
+      </div>
+
+      <div class="panel weather-panel" id="weatherPanel">
+        <div class="w-top">
+          <div>
+            <span class="w-city">New York</span>
+            <span class="w-cond">Clear · tonight</span>
+          </div>
+          <div class="unit-switch" role="group" aria-label="Temperature units">
+            <button type="button" class="is-on" data-unit="c" aria-pressed="true">°C</button>
+            <button type="button" data-unit="f" aria-pressed="false">°F</button>
+          </div>
+        </div>
+
+        <div class="w-now">
+          <div class="w-temp"><span id="wTemp">3</span><span class="w-deg" id="wDeg">°C</span></div>
+          <div class="w-meta">
+            <span id="wFeels">Feels like 1°C</span>
+            <span class="w-sub" id="wSub">Clear · humidity 58%</span>
+          </div>
+        </div>
+
+        <div class="seg wraps w-lens" id="wSeg" role="tablist" aria-label="Weather lens" style="--n:3">
+          <span class="seg-pill" aria-hidden="true"></span>
+          <button type="button" role="tab" aria-selected="true" data-mode="temp">Temperature</button>
+          <button type="button" role="tab" aria-selected="false" data-mode="precip">Precipitation</button>
+          <button type="button" role="tab" aria-selected="false" data-mode="wind">Wind</button>
+        </div>
+
+        <div class="w-chart" id="wChart" role="group" aria-label="Hourly forecast"></div>
+
+        <div class="w-read" aria-live="polite">
+          <span class="w-read-dot" aria-hidden="true"></span>
+          <span id="wRead">Now · 3°C · feels like 1°C</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CHAT SANDBOX ============ -->
+  <section class="section" id="chat" aria-labelledby="chat-h">
+    <div class="wrap duo rev">
+      <div class="aside">
+        <h2 id="chat-h">Say it plainly. Swipe to reply.</h2>
+        <p>Pull a message aside or press Reply to quote it. Pick a prompt and watch Solar answer in a beat.</p>
+        <ul class="notes">
+          <li><svg class="ic" aria-hidden="true"><use href="#i-reply"/></svg>Drag any of your messages left to attach it as a quote</li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg>Or press <b>Reply</b> under a bubble — same result</li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-pen"/></svg>Type your own line, or start from a quick prompt</li>
+        </ul>
+      </div>
+
+      <div class="panel chat" id="chatPanel">
+        <div class="chat-head">
+          <span class="chat-avatar" aria-hidden="true"><svg><use href="#ic-mark"/></svg></span>
+          <span class="chat-capsule" id="chatCapsule" aria-live="polite">Solar</span>
+          <button class="btn ghost small chat-reset" id="chatReset" type="button">Reset chat</button>
+        </div>
+
+        <div class="chat-stage" id="chatStage" aria-live="polite" aria-label="Conversation demo"></div>
+
+        <div class="composer">
+          <div class="quote-chip" id="quoteChip" hidden>
+            <svg class="ic" aria-hidden="true"><use href="#i-reply"/></svg>
+            <span class="quote-text"><b>Replying</b> · <span id="quotePreview"></span></span>
+            <button class="quote-x" id="quoteClear" type="button" aria-label="Remove quoted reply"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button>
+          </div>
+          <div class="quick-prompts" id="quickPrompts">
+            <button class="chip" type="button" data-prompt="Summarize the news I missed today.">Summarize the news</button>
+            <button class="chip" type="button" data-prompt="Remind me at 6 to call home.">Remind me at 6</button>
+            <button class="chip" type="button" data-prompt="What is 18% of 240?">18% of 240</button>
+            <button class="chip" type="button" data-prompt="Good night.">Good night</button>
+          </div>
+          <form class="composer-row" id="chatForm" autocomplete="off">
+            <input id="chatInput" type="text" placeholder="Message Solar" aria-label="Message Solar" maxlength="160">
+            <button class="send-btn" id="chatSend" type="submit" aria-label="Send message"><svg class="ic" aria-hidden="true"><use href="#i-arrowUp"/></svg></button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ NEWS ============ -->
+  <section class="section" id="news" aria-labelledby="news-h">
+    <div class="wrap">
+      <header class="sec-head">
+        <h2 id="news-h">A wider window on the world.</h2>
+        <p>Solar reads news straight from publishers across every region — no ranking feed, no echo chamber in the middle.</p>
+      </header>
+
+      <div class="stats" id="stats">
+        <div class="stat"><div class="stat-n" data-to="525" data-suffix="+">525+</div><div class="stat-l">direct feeds</div></div>
+        <div class="stat"><div class="stat-n" data-to="311">311</div><div class="stat-l">publishers</div></div>
+        <div class="stat"><div class="stat-n" data-to="73">73</div><div class="stat-l">countries</div></div>
+        <div class="stat"><div class="stat-n" data-to="22">22</div><div class="stat-l">languages</div></div>
+      </div>
+
+      <div class="region">
+        <div class="seg wraps region-seg" id="regionSeg" role="tablist" aria-label="News regions" style="--n:5">
+          <span class="seg-pill" aria-hidden="true"></span>
+          <button type="button" role="tab" aria-selected="true" data-region="americas">Americas</button>
+          <button type="button" role="tab" aria-selected="false" data-region="europe">Europe</button>
+          <button type="button" role="tab" aria-selected="false" data-region="me">Middle East</button>
+          <button type="button" role="tab" aria-selected="false" data-region="apac">Asia-Pacific</button>
+          <button type="button" role="tab" aria-selected="false" data-region="africa">Africa</button>
+        </div>
+        <div class="sources" id="sources" role="tabpanel" aria-label="Publishers in this region" aria-live="polite"></div>
+        <p class="region-note" id="regionNote"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ VISION & FILES ============ -->
+  <section class="section" id="vision" aria-labelledby="vision-h">
+    <div class="wrap">
+      <header class="sec-head">
+        <h2 id="vision-h">It reads what you show it.</h2>
+        <p>Point it at a photo, a scan, or a folder. Solar sees the text, the codes, the objects — and the files behind them.</p>
+      </header>
+
+      <div class="vf-tabs">
+        <div class="vf-row">
+          <span class="vf-rowlabel" aria-hidden="true">Look</span>
+          <div class="seg wraps tabs" id="visionSeg" role="tablist" aria-label="What Solar can see" style="--n:5">
+            <span class="seg-pill" aria-hidden="true"></span>
+            <button type="button" role="tab" aria-selected="true" data-scene="ocr">OCR</button>
+            <button type="button" role="tab" aria-selected="false" data-scene="qr">QR &amp; Barcodes</button>
+            <button type="button" role="tab" aria-selected="false" data-scene="objects">Objects</button>
+            <button type="button" role="tab" aria-selected="false" data-scene="faces">Faces</button>
+            <button type="button" role="tab" aria-selected="false" data-scene="labels">Labels</button>
+          </div>
+        </div>
+        <div class="vf-row">
+          <span class="vf-rowlabel" aria-hidden="true">Read</span>
+          <div class="seg wraps tabs" id="filesSeg" role="tablist" aria-label="What Solar can read" style="--n:6">
+            <span class="seg-pill" aria-hidden="true"></span>
+            <button type="button" role="tab" aria-selected="true" data-scene="pdf">PDF &amp; Scans</button>
+            <button type="button" role="tab" aria-selected="false" data-scene="office">Office Docs</button>
+            <button type="button" role="tab" aria-selected="false" data-scene="table">Data Tables</button>
+            <button type="button" role="tab" aria-selected="false" data-scene="code">30+ Code</button>
+            <button type="button" role="tab" aria-selected="false" data-scene="zip">ZIP Archives</button>
+            <button type="button" role="tab" aria-selected="false" data-scene="media">Audio &amp; Video</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel vf-stage" id="vfStage">
+        <!-- OCR -->
+        <div class="scene is-on" data-scene="ocr">
+          <svg viewBox="0 0 560 340" role="img" aria-label="A scanned page with a highlighted paragraph being read">
+            <rect class="svg-frame" x="52" y="28" width="256" height="284" rx="18"/>
+            <rect class="svg-line-soft" x="80" y="56" width="120" height="12" rx="6"/>
+            <rect class="svg-line" x="80" y="88" width="196" height="8" rx="4"/>
+            <rect class="svg-line" x="80" y="106" width="168" height="8" rx="4"/>
+            <rect class="svg-coral-soft" x="68" y="130" width="224" height="64" rx="10"/>
+            <rect class="svg-line" x="80" y="142" width="192" height="8" rx="4"/>
+            <rect class="svg-line" x="80" y="160" width="148" height="8" rx="4"/>
+            <path class="svg-bracket" d="M68 146v-16h16M292 146v-16h-16M68 178v16h16M292 178v16h-16"/>
+            <rect class="svg-line" x="80" y="214" width="186" height="8" rx="4"/>
+            <rect class="svg-line" x="80" y="232" width="156" height="8" rx="4"/>
+            <rect class="svg-line" x="80" y="250" width="118" height="8" rx="4"/>
+            <rect class="svg-line-soft" x="80" y="276" width="86" height="8" rx="4"/>
+            <g class="scan-run"><rect class="scanline" x="52" y="40" width="256" height="3" rx="1.5"/></g>
+            <rect class="svg-coral-soft" x="340" y="62" width="152" height="34" rx="17"/>
+            <text x="358" y="84" class="svgt-strong">Lifted text</text>
+            <rect class="svg-line" x="350" y="124" width="132" height="10" rx="5"/>
+            <rect class="svg-line" x="350" y="146" width="106" height="10" rx="5"/>
+            <rect class="svg-line" x="350" y="168" width="148" height="10" rx="5"/>
+            <rect class="svg-line-soft" x="350" y="202" width="92" height="10" rx="5"/>
+            <rect class="svg-line-soft" x="350" y="224" width="128" height="10" rx="5"/>
+            <g class="rise-pop"><circle class="svg-coral" cx="368" cy="278" r="15"/><path d="M360 278l5.5 5.5 10-11" fill="none" stroke="#1C0D08" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g>
+            <text x="394" y="283" class="svgt">Ready to quote or copy</text>
+          </svg>
+        </div>
+        <!-- QR -->
+        <div class="scene" data-scene="qr">
+          <svg viewBox="0 0 560 340" role="img" aria-label="A QR code being scanned with a link detected">
+            <rect class="svg-frame" x="64" y="42" width="212" height="256" rx="18"/>
+            %%QRMODS%%
+            <g class="scan-run"><rect class="scanline" x="76" y="56" width="188" height="3" rx="1.5"/></g>
+            <rect class="svg-coral-soft" x="320" y="128" width="170" height="36" rx="18"/>
+            <text x="340" y="151" class="svgt-strong">Link detected</text>
+            <text x="320" y="196" class="svgt-mono">example.org / handbook</text>
+            <rect class="svg-line" x="320" y="218" width="160" height="9" rx="4.5"/>
+            <rect class="svg-line-soft" x="320" y="238" width="112" height="9" rx="4.5"/>
+            <g class="rise-pop"><circle class="svg-coral" cx="334" cy="282" r="15"/><path d="M326 282l5.5 5.5 10-11" fill="none" stroke="#1C0D08" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g>
+            <text x="360" y="287" class="svgt">Opened, or copied in a tap</text>
+          </svg>
+        </div>
+        <!-- OBJECTS -->
+        <div class="scene" data-scene="objects">
+          <svg viewBox="0 0 560 340" role="img" aria-label="A room photo with three labeled object boxes">
+            <rect class="svg-frame" x="36" y="28" width="488" height="284" rx="18"/>
+            <line x1="64" y1="252" x2="496" y2="252" class="svg-stroke-2"/>
+            <polygon points="112,112 152,112 168,152 96,152" class="svg-line-soft"/>
+            <line x1="132" y1="152" x2="132" y2="248" class="svg-stroke"/>
+            <ellipse cx="132" cy="250" rx="32" ry="7" class="svg-line"/>
+            <rect class="svg-bracket" x="88" y="98" width="96" height="164" rx="4" stroke-dasharray="6 6"/>
+            <rect class="svg-coral" x="88" y="68" width="76" height="22" rx="11"/>
+            <text x="99" y="83" class="svgt-on-coral">Lamp 96%</text>
+            <rect class="svg-line" x="248" y="138" width="88" height="62" rx="10"/>
+            <rect class="svg-line" x="238" y="198" width="108" height="18" rx="9"/>
+            <line x1="250" y1="216" x2="250" y2="252" class="svg-stroke"/>
+            <line x1="334" y1="216" x2="334" y2="252" class="svg-stroke"/>
+            <rect class="svg-bracket" x="228" y="118" width="128" height="144" rx="4" stroke-dasharray="6 6"/>
+            <rect class="svg-coral" x="228" y="88" width="80" height="22" rx="11"/>
+            <text x="238" y="103" class="svgt-on-coral">Chair 94%</text>
+            <rect class="svg-line-soft" x="404" y="200" width="46" height="46" rx="9"/>
+            <path class="svg-stroke" d="M450 212h12a12 12 0 0 1 0 24h-12"/>
+            <rect class="svg-bracket" x="394" y="188" width="84" height="70" rx="4" stroke-dasharray="6 6"/>
+            <rect class="svg-coral" x="394" y="158" width="70" height="22" rx="11"/>
+            <text x="404" y="173" class="svgt-on-coral">Cup 92%</text>
+          </svg>
+        </div>
+        <!-- FACES -->
+        <div class="scene" data-scene="faces">
+          <svg viewBox="0 0 560 340" role="img" aria-label="Three faces framed and grouped">
+            <g>
+              <circle class="svg-line" cx="112" cy="160" r="34"/>
+              <path class="svg-line" d="M52 266v-20a34 34 0 0 1 34-34h52a34 34 0 0 1 34 34v20Z"/>
+              <rect class="svg-bracket" x="56" y="112" width="112" height="160" rx="10" stroke-dasharray="6 6"/>
+              <rect class="svg-coral" x="56" y="82" width="62" height="22" rx="11"/>
+              <text x="68" y="97" class="svgt-on-coral">Face 1</text>
+            </g>
+            <g>
+              <circle class="svg-line" cx="280" cy="160" r="34"/>
+              <path class="svg-line" d="M220 266v-20a34 34 0 0 1 34-34h52a34 34 0 0 1 34 34v20Z"/>
+              <rect class="svg-bracket" x="224" y="112" width="112" height="160" rx="10" stroke-dasharray="6 6"/>
+              <rect class="svg-coral" x="224" y="82" width="62" height="22" rx="11"/>
+              <text x="236" y="97" class="svgt-on-coral">Face 2</text>
+            </g>
+            <g>
+              <circle class="svg-line" cx="448" cy="160" r="34"/>
+              <path class="svg-line" d="M388 266v-20a34 34 0 0 1 34-34h52a34 34 0 0 1 34 34v20Z"/>
+              <rect class="svg-bracket" x="392" y="112" width="112" height="160" rx="10" stroke-dasharray="6 6"/>
+              <rect class="svg-coral" x="392" y="82" width="62" height="22" rx="11"/>
+              <text x="404" y="97" class="svgt-on-coral">Face 3</text>
+            </g>
+            <text x="212" y="306" class="svgt">3 faces found · grouped, never named</text>
+          </svg>
+        </div>
+        <!-- LABELS -->
+        <div class="scene" data-scene="labels">
+          <svg viewBox="0 0 560 340" role="img" aria-label="A mug tagged with four descriptive labels">
+            <rect class="svg-frame" x="140" y="40" width="280" height="260" rx="18"/>
+            <rect class="svg-line" x="214" y="130" width="104" height="96" rx="16"/>
+            <path class="svg-stroke" d="M318 152h20a20 20 0 0 1 0 40h-20"/>
+            <path class="svg-stroke-2" d="M244 112c-6-10 6-16 0-26M272 112c-6-10 6-16 0-26"/>
+            <line x1="208" y1="226" x2="350" y2="226" class="svg-stroke-2"/>
+            <line x1="140" y1="86" x2="232" y2="122" class="svg-stroke-2" stroke-dasharray="4 5"/>
+            <line x1="420" y1="86" x2="330" y2="122" class="svg-stroke-2" stroke-dasharray="4 5"/>
+            <line x1="140" y1="196" x2="204" y2="180" class="svg-stroke-2" stroke-dasharray="4 5"/>
+            <line x1="420" y1="238" x2="352" y2="212" class="svg-stroke-2" stroke-dasharray="4 5"/>
+            <rect class="svg-coral-soft" x="34" y="62" width="118" height="34" rx="17"/>
+            <text x="54" y="84" class="svgt-strong">ceramic</text>
+            <rect class="svg-coral-soft" x="408" y="62" width="128" height="34" rx="17"/>
+            <text x="428" y="84" class="svgt-strong">matte glaze</text>
+            <rect class="svg-coral-soft" x="34" y="180" width="128" height="34" rx="17"/>
+            <text x="54" y="202" class="svgt-strong">warm light</text>
+            <rect class="svg-coral-soft" x="412" y="222" width="118" height="34" rx="17"/>
+            <text x="432" y="244" class="svgt-strong">handmade</text>
+          </svg>
+        </div>
+        <!-- PDF -->
+        <div class="scene" data-scene="pdf">
+          <svg viewBox="0 0 560 340" role="img" aria-label="A stack of document pages with a highlighted paragraph">
+            <rect class="svg-frame" x="168" y="32" width="204" height="270" rx="14"/>
+            <rect class="svg-frame" x="152" y="44" width="204" height="270" rx="14"/>
+            <rect class="svg-frame" x="136" y="56" width="204" height="270" rx="14"/>
+            <rect class="svg-line-soft" x="162" y="86" width="110" height="12" rx="6"/>
+            <rect class="svg-line" x="162" y="120" width="152" height="8" rx="4"/>
+            <rect class="svg-line" x="162" y="138" width="132" height="8" rx="4"/>
+            <rect class="svg-coral-soft" x="152" y="160" width="172" height="52" rx="8"/>
+            <rect class="svg-line" x="162" y="172" width="148" height="8" rx="4"/>
+            <rect class="svg-line" x="162" y="190" width="112" height="8" rx="4"/>
+            <rect class="svg-line" x="162" y="230" width="140" height="8" rx="4"/>
+            <rect class="svg-line" x="162" y="248" width="118" height="8" rx="4"/>
+            <rect class="svg-line-soft" x="162" y="284" width="80" height="8" rx="4"/>
+            <rect class="svg-coral-soft" x="384" y="96" width="132" height="42" rx="21"/>
+            <text x="402" y="123" class="svgt-strong">14 pages</text>
+            <rect class="svg-line" x="384" y="168" width="132" height="8" rx="4"/>
+            <rect class="svg-coral" x="384" y="168" width="72" height="8" rx="4"/>
+            <text x="384" y="206" class="svgt">Read in order, quoted by page</text>
+            <text x="384" y="228" class="svgt">Scans, forms, and charts too</text>
+          </svg>
+        </div>
+        <!-- OFFICE -->
+        <div class="scene" data-scene="office">
+          <svg viewBox="0 0 560 340" role="img" aria-label="A document, a slide deck, and a spreadsheet side by side">
+            <rect class="svg-frame" x="40" y="52" width="144" height="188" rx="14"/>
+            <rect class="svg-line-soft" x="60" y="74" width="70" height="10" rx="5"/>
+            <rect class="svg-line" x="60" y="102" width="104" height="7" rx="3.5"/>
+            <rect class="svg-line" x="60" y="118" width="92" height="7" rx="3.5"/>
+            <rect class="svg-line" x="60" y="134" width="100" height="7" rx="3.5"/>
+            <rect class="svg-line" x="60" y="150" width="72" height="7" rx="3.5"/>
+            <rect class="svg-line" x="60" y="180" width="56" height="20" rx="10"/>
+            <text x="88" y="272" class="svgt-mono" text-anchor="middle">DOCX</text>
+
+            <rect class="svg-frame" x="208" y="52" width="144" height="188" rx="14"/>
+            <rect class="svg-line-soft" x="228" y="74" width="60" height="10" rx="5"/>
+            <rect class="svg-coral-soft" x="228" y="100" width="104" height="66" rx="10"/>
+            <rect class="svg-coral" x="242" y="136" width="16" height="22" rx="3"/>
+            <rect class="svg-coral" x="266" y="122" width="16" height="36" rx="3"/>
+            <rect class="svg-coral" x="290" y="112" width="16" height="46" rx="3"/>
+            <rect class="svg-line" x="228" y="184" width="100" height="7" rx="3.5"/>
+            <rect class="svg-line" x="228" y="200" width="72" height="7" rx="3.5"/>
+            <text x="280" y="272" class="svgt-mono" text-anchor="middle">PPTX</text>
+
+            <rect class="svg-frame" x="376" y="52" width="144" height="188" rx="14"/>
+            <rect class="svg-line-soft" x="394" y="74" width="76" height="10" rx="5"/>
+            <g class="svg-line">
+              <rect x="394" y="102" width="26" height="18" rx="4"/><rect x="424" y="102" width="26" height="18" rx="4"/><rect x="454" y="102" width="26" height="18" rx="4"/>
+              <rect x="394" y="124" width="26" height="18" rx="4"/><rect x="424" y="124" width="26" height="18" rx="4"/><rect x="454" y="124" width="26" height="18" rx="4"/>
+              <rect x="394" y="146" width="26" height="18" rx="4"/><rect x="424" y="146" width="26" height="18" rx="4"/><rect x="454" y="146" width="26" height="18" rx="4"/>
+            </g>
+            <rect class="svg-coral-soft" x="394" y="176" width="86" height="24" rx="6"/>
+            <rect class="svg-line" x="394" y="176" width="26" height="24" rx="4"/>
+            <text x="448" y="272" class="svgt-mono" text-anchor="middle">XLSX</text>
+            <text x="280" y="314" class="svgt" text-anchor="middle">Word, slides, and sheets read in place</text>
+          </svg>
+        </div>
+        <!-- TABLE -->
+        <div class="scene" data-scene="table">
+          <svg viewBox="0 0 560 340" role="img" aria-label="A spreadsheet table with a highlighted total">
+            <rect class="svg-frame" x="44" y="40" width="472" height="258" rx="14"/>
+            <rect class="svg-line-soft" x="44" y="40" width="472" height="42" rx="14"/>
+            <text x="68" y="67" class="svgt">Item</text>
+            <text x="228" y="67" class="svgt">Region</text>
+            <text x="352" y="67" class="svgt">Units</text>
+            <text x="448" y="67" class="svgt">Amount</text>
+            <line x1="44" y1="82" x2="516" y2="82" class="svg-stroke-2"/>
+            <line x1="204" y1="82" x2="204" y2="248" class="svg-stroke-2"/>
+            <line x1="328" y1="82" x2="328" y2="248" class="svg-stroke-2"/>
+            <line x1="424" y1="82" x2="424" y2="248" class="svg-stroke-2"/>
+            <text x="68" y="116" class="svgt-mono">Paper wrap</text><text x="228" y="116" class="svgt-mono">North</text><text x="352" y="116" class="svgt-mono">120</text><text x="448" y="116" class="svgt-mono">412.00</text>
+            <text x="68" y="156" class="svgt-mono">Ceramic mug</text><text x="228" y="156" class="svgt-mono">West</text><text x="352" y="156" class="svgt-mono">84</text><text x="448" y="156" class="svgt-mono">336.00</text>
+            <text x="68" y="196" class="svgt-mono">Linen towel</text><text x="228" y="196" class="svgt-mono">South</text><text x="352" y="196" class="svgt-mono">60</text><text x="448" y="196" class="svgt-mono">288.00</text>
+            <text x="68" y="236" class="svgt-mono">Candle</text><text x="228" y="236" class="svgt-mono">East</text><text x="352" y="236" class="svgt-mono">62</text><text x="448" y="236" class="svgt-mono">248.00</text>
+            <rect class="svg-coral-soft" x="44" y="248" width="472" height="50" rx="0"/>
+            <path d="M44 298h472v-10a14 14 0 0 0-14-14h-444a14 14 0 0 0-14 14Z" class="svg-coral-soft"/>
+            <text x="68" y="279" class="svgt-strong">Total · 4 rows</text>
+            <text x="350" y="279" class="svgt-strong">326</text>
+            <text x="446" y="279" class="svgt-strong">1,284.00</text>
+          </svg>
+        </div>
+        <!-- CODE -->
+        <div class="scene" data-scene="code">
+          <svg viewBox="0 0 560 340" role="img" aria-label="A code block with syntax highlighting">
+            <rect class="svg-frame" x="48" y="36" width="464" height="248" rx="16"/>
+            <text x="74" y="84" class="svgt-mono svgt-mute">1</text>
+            <text x="104" y="84" class="svgt-mono"><tspan class="tok-k">function</tspan> <tspan class="tok-f">greet</tspan><tspan class="tok-p">(</tspan>hour<tspan class="tok-p">)</tspan> <tspan class="tok-p">{</tspan></text>
+            <text x="74" y="116" class="svgt-mono svgt-mute">2</text>
+            <text x="104" y="116" class="svgt-mono">  <tspan class="tok-k">const</tspan> name = <tspan class="tok-s">"friend"</tspan><tspan class="tok-p">;</tspan></text>
+            <text x="74" y="148" class="svgt-mono svgt-mute">3</text>
+            <text x="104" y="148" class="svgt-mono">  <tspan class="tok-k">return</tspan> hour &lt; 12 <tspan class="tok-p">?</tspan> <tspan class="tok-s">"Good morning"</tspan> <tspan class="tok-p">:</tspan> <tspan class="tok-s">"Good evening"</tspan><tspan class="tok-p">;</tspan></text>
+            <text x="74" y="180" class="svgt-mono svgt-mute">4</text>
+            <text x="104" y="180" class="svgt-mono"><tspan class="tok-p">}</tspan></text>
+            <text x="74" y="212" class="svgt-mono svgt-mute">5</text>
+            <text x="104" y="212" class="svgt-mono"><tspan class="tok-k">export default</tspan> <tspan class="tok-f">greet</tspan><tspan class="tok-p">(</tspan>name<tspan class="tok-p">);</tspan></text>
+            <text x="74" y="244" class="svgt-mono svgt-mute">6</text>
+            <text x="104" y="244" class="svgt-mono"><tspan class="tok-f">greet</tspan><tspan class="tok-p">(</tspan><tspan class="tok-s">"Ava"</tspan><tspan class="tok-p">);</tspan></text>
+            <text x="460" y="312" class="svgt">30+ languages · structure kept</text>
+          </svg>
+        </div>
+        <!-- ZIP -->
+        <div class="scene" data-scene="zip">
+          <svg viewBox="0 0 560 340" role="img" aria-label="A zip archive opening to list its files">
+            <rect class="svg-frame" x="56" y="84" width="152" height="172" rx="16"/>
+            <path class="svg-stroke" d="M108 112h48v20l14 16v84a10 10 0 0 1-10 10h-56a10 10 0 0 1-10-10v-84l14-16Z"/>
+            <path class="svg-stroke-coral" d="M132 116v14m0 14v14m0 14v14m0 14v14"/>
+            <rect class="svg-line" x="252" y="70" width="234" height="52" rx="12"/>
+            <text x="276" y="102" class="svgt-mono">notes.md</text>
+            <rect class="svg-line" x="276" y="140" width="234" height="52" rx="12"/>
+            <text x="300" y="172" class="svgt-mono">photo.png</text>
+            <rect class="svg-line" x="252" y="210" width="234" height="52" rx="12"/>
+            <text x="276" y="242" class="svgt-mono">data.csv</text>
+            <path class="svg-stroke-2" d="M210 150c18 0 18-46 42-46M210 170h64M210 190c18 0 18 46 42 46" stroke-dasharray="4 6"/>
+            <text x="280" y="306" class="svgt">12 files listed · nothing extracted by hand</text>
+          </svg>
+        </div>
+        <!-- MEDIA -->
+        <div class="scene" data-scene="media">
+          <svg viewBox="0 0 560 340" role="img" aria-label="An audio waveform with a moving playhead and notes">
+            <rect class="svg-frame" x="44" y="56" width="472" height="168" rx="18"/>
+            %%WAVEBARS%%
+            <g class="playhead"><rect class="scanline" x="64" y="70" width="2.5" height="140" rx="1.2"/></g>
+            <rect class="svg-coral-soft" x="44" y="252" width="142" height="42" rx="21"/>
+            <text x="68" y="279" class="svgt-strong">0:42 / 3:10</text>
+            <rect class="svg-line" x="360" y="252" width="156" height="42" rx="21"/>
+            <text x="382" y="279" class="svgt">Notes ready in a tap</text>
+          </svg>
+        </div>
+
+        <div class="vf-caption" id="vfCaption" aria-live="polite">Text lifted from a photo or scan.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ WEB & PERMISSION ============ -->
+  <section class="section" id="web" aria-labelledby="web-h">
+    <div class="wrap duo rev">
+      <div class="aside">
+        <h2 id="web-h">It asks before it acts.</h2>
+        <p>Opening a page is a request, not a done deal. Solar shows what it wants to reach and why — you decide, one request at a time.</p>
+        <ul class="notes">
+          <li><svg class="ic" aria-hidden="true"><use href="#i-link"/></svg>The exact address, before anything loads</li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-help"/></svg>The reason — the question it is trying to answer</li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg>Your answer — allow once, deny, or change your mind</li>
+        </ul>
+      </div>
+
+      <div class="panel perm" id="permCard">
+        <div class="perm-head">
+          <span class="perm-ic" aria-hidden="true"><svg class="ic"><use href="#i-globe"/></svg></span>
+          <div>
+            <div class="perm-title" id="permTitle">Open and read this page?</div>
+            <div class="perm-reason" id="permReason">To answer “what changed in the morning briefing?”</div>
+          </div>
+        </div>
+
+        <div class="perm-url"><svg class="ic" aria-hidden="true"><use href="#i-link"/></svg><span>news.example › today › briefing</span></div>
+
+        <div class="perm-actions" id="permActions">
+          <button class="btn primary" id="permAllow" type="button">Allow once</button>
+          <button class="btn ghost" id="permDeny" type="button">Deny</button>
+        </div>
+
+        <ol class="perm-log" id="permLog" aria-live="polite"></ol>
+
+        <div class="perm-foot">
+          <button class="btn outline" id="openSources" type="button" aria-haspopup="dialog">Sources · 4</button>
+          <button class="btn ghost small" id="permReset" type="button" hidden>Try again</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PRIVACY ============ -->
+  <section class="section" id="privacy" aria-labelledby="privacy-h">
+    <div class="wrap">
+      <header class="sec-head">
+        <h2 id="privacy-h">Yours, and only yours.</h2>
+        <p>Memory, anonymity, app lock, and safer links. Each switch changes what Solar keeps — watch the card on the right keep up.</p>
+      </header>
+
+      <div class="privacy-grid">
+        <div class="panel toggles" id="privacyList" role="group" aria-label="Privacy switches">
+          <div class="trow">
+            <div>
+              <div class="tname">Enable memory</div>
+              <div class="tdesc">Lets Solar remember your name and how you like replies.</div>
+            </div>
+            <button class="switch" type="button" role="switch" aria-checked="true" data-key="memory" aria-label="Enable memory"><span class="knob"></span></button>
+          </div>
+          <div class="trow">
+            <div>
+              <div class="tname">Anonymous Mode</div>
+              <div class="tdesc">Messages stay in memory only — nothing is saved.</div>
+            </div>
+            <button class="switch" type="button" role="switch" aria-checked="false" data-key="anon" aria-label="Anonymous Mode"><span class="knob"></span></button>
+          </div>
+          <div class="trow">
+            <div>
+              <div class="tname">App Lock</div>
+              <div class="tdesc">Asks for your code when the app opens.</div>
+            </div>
+            <button class="switch" type="button" role="switch" aria-checked="false" data-key="lock" aria-label="App Lock"><span class="knob"></span></button>
+          </div>
+          <div class="trow">
+            <div>
+              <div class="tname">Strict HTTPS</div>
+              <div class="tdesc">Upgrades or blocks links that are not encrypted.</div>
+            </div>
+            <button class="switch" type="button" role="switch" aria-checked="true" data-key="https" aria-label="Strict HTTPS"><span class="knob"></span></button>
+          </div>
+          <div class="trow">
+            <div>
+              <div class="tname">Safe Browsing</div>
+              <div class="tdesc">Flags known bad sites before a page loads.</div>
+            </div>
+            <button class="switch" type="button" role="switch" aria-checked="true" data-key="safe" aria-label="Safe Browsing"><span class="knob"></span></button>
+          </div>
+        </div>
+
+        <div class="preview" id="privacyPreview" aria-live="polite">
+          <div class="pv-head">
+            <span class="pv-ic" id="pvIcon" aria-hidden="true"><svg><use href="#ic-mark"/></svg></span>
+            <div>
+              <div class="pv-title" id="pvTitle">Solar · Standard</div>
+              <div class="pv-sub" id="pvSub">Memory on · safer links</div>
+            </div>
+          </div>
+          <div class="pv-rows" id="pvRows"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SOUND ============ -->
+  <section class="section" id="sound" aria-labelledby="sound-h">
+    <div class="wrap">
+      <header class="sec-head">
+        <h2 id="sound-h">Quiet sound, clear voice.</h2>
+        <p>Read replies aloud in English, and hear the soft task chimes Solar plays as things happen. Synthesized live — no files, no network.</p>
+      </header>
+
+      <div class="sound-grid">
+        <div class="panel voice" id="voicePanel">
+          <div class="voice-top">
+            <div class="eq" id="eq" aria-hidden="true">
+              <span style="--i:0;--h:34%"></span><span style="--i:1;--h:58%"></span><span style="--i:2;--h:82%"></span><span style="--i:3;--h:48%"></span><span style="--i:4;--h:92%"></span><span style="--i:5;--h:62%"></span><span style="--i:6;--h:76%"></span><span style="--i:7;--h:40%"></span><span style="--i:8;--h:88%"></span><span style="--i:9;--h:54%"></span><span style="--i:10;--h:70%"></span><span style="--i:11;--h:36%"></span><span style="--i:12;--h:60%"></span><span style="--i:13;--h:28%"></span>
+            </div>
+            <div>
+              <div class="voice-label">English read-aloud</div>
+              <div class="voice-title">Listen, or stop mid-sentence.</div>
+            </div>
+          </div>
+          <p class="readtext" id="readText">“Good evening. Three stories matter today — and none of them need more than a minute.”</p>
+          <div class="voice-actions">
+            <button class="btn primary" id="readBtn" type="button">
+              <svg class="ic" aria-hidden="true"><use href="#i-sound"/></svg><span>Read aloud</span>
+            </button>
+            <span class="voice-hint" id="voiceHint">Uses the English voice already on your device.</span>
+          </div>
+        </div>
+
+        <div class="panel sounds">
+          <div class="snd-head">
+            <div class="snd-title">Task sounds</div>
+            <button class="switch" id="sndMaster" type="button" role="switch" aria-checked="true" aria-label="Task sounds"><span class="knob"></span></button>
+          </div>
+          <div class="snd-grid" id="sndGrid">
+            <button class="snd" type="button" data-snd="send"><span class="snd-ic"><svg class="ic" aria-hidden="true"><use href="#i-arrowUp"/></svg></span><span><b>Send</b><small>Two-note rise</small></span></button>
+            <button class="snd" type="button" data-snd="complete"><span class="snd-ic"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span><span><b>Complete</b><small>Soft triad</small></span></button>
+            <button class="snd" type="button" data-snd="toggle"><span class="snd-ic"><svg class="ic" aria-hidden="true"><use href="#i-slider"/></svg></span><span><b>Toggle</b><small>Quick tick</small></span></button>
+            <button class="snd" type="button" data-snd="pop"><span class="snd-ic"><svg class="ic" aria-hidden="true"><use href="#i-chatDots"/></svg></span><span><b>Pop</b><small>Quoted reply</small></span></button>
+          </div>
+          <p class="snd-note">Each cue is a few gentle oscillators shaped in your browser. Turn task sounds off and the rest of the page goes quiet too.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ MOTION PLAYGROUND ============ -->
+  <section class="section" id="motion" aria-labelledby="motion-h">
+    <div class="wrap">
+      <header class="sec-head">
+        <h2 id="motion-h">Motion that settles.</h2>
+        <p>Drag the seam to compare light and dark on the same card, then tune a real spring until the release feels right.</p>
+      </header>
+
+      <div class="motion-grid">
+        <div class="split-demo panel" id="splitDemo" aria-label="Light and dark comparison">
+          <div class="split-layer light" id="splitLight"></div>
+          <div class="split-layer dark" id="splitDark"></div>
+          <span class="split-tag left" aria-hidden="true">Light</span>
+          <span class="split-tag right" aria-hidden="true">Dark</span>
+          <div class="split-handle" id="splitHandle" role="slider" tabindex="0" aria-label="Drag to compare light and dark" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="50% light, 50% dark">
+            <span class="handle-bar" aria-hidden="true"></span>
+            <span class="handle-knob" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+          </div>
+        </div>
+
+        <div class="panel spring-demo" id="springDemo">
+          <div class="spring-head">
+            <div class="s-title">Spring feel</div>
+            <div class="s-readout" id="springState">Balanced</div>
+          </div>
+          <div class="spring-track" id="springTrack">
+            <span class="spring-rail" aria-hidden="true"></span>
+            <span class="spring-block" id="springBlock">Solar</span>
+          </div>
+          <label class="s-range"><span>Stiffness <b id="stiffVal">180</b></span><input id="stiff" type="range" min="60" max="420" step="10" value="180"></label>
+          <label class="s-range"><span>Damping <b id="dampVal">20</b></span><input id="damp" type="range" min="4" max="44" step="1" value="20"></label>
+          <div class="spring-actions">
+            <button class="btn primary" id="springGo" type="button">Release</button>
+            <button class="btn ghost" id="springBack" type="button">Reset</button>
+          </div>
+          <p class="spring-note" id="springNote">Stiffness and damping drive a live spring — the readout shows how long it takes to settle.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ MORE (ledger) ============ -->
+  <section class="section" id="more" aria-labelledby="more-h">
+    <div class="wrap">
+      <header class="sec-head">
+        <h2 id="more-h">The small things, considered.</h2>
+        <p>Everything else that makes a day quieter — each one a single, finished gesture rather than a setting to babysit.</p>
+      </header>
+
+      <div class="ledger">
+        <div class="lrow">
+          <span class="lic" aria-hidden="true"><svg class="ic"><use href="#i-sun"/></svg></span>
+          <div>
+            <div class="lname">Rotating Greetings</div>
+            <div class="ldesc">A hello that matches the hour, so the first line never feels canned.</div>
+          </div>
+          <div class="lwidget"><span class="greet-mini" id="greetMini" aria-hidden="true">Good evening.</span></div>
+        </div>
+
+        <div class="lrow">
+          <span class="lic" aria-hidden="true"><svg class="ic"><use href="#i-bolt"/></svg></span>
+          <div>
+            <div class="lname">Daily Usage Limit</div>
+            <div class="ldesc">1,000 units a day, resetting at 4 AM — so a busy morning never runs dry by noon.</div>
+          </div>
+          <div class="lwidget">
+            <div class="usage">
+              <div class="usage-top"><span><b id="usageNow">620</b> / 1,000 units</span><span id="usagePct">62%</span></div>
+              <div class="usage-bar" role="progressbar" aria-label="Daily usage" aria-valuemin="0" aria-valuemax="1000" aria-valuenow="620" id="usageBar"><span class="usage-fill" id="usageFill"></span></div>
+              <div class="usage-foot"><span id="usageReset">resets 4 AM</span><button class="chip" type="button" id="usageSpend">Ask Solar · −18</button></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lrow">
+          <span class="lic" aria-hidden="true"><svg class="ic"><use href="#i-palette"/></svg></span>
+          <div>
+            <div class="lname">SVG Image Generation</div>
+            <div class="ldesc">Drawings made as clean vector paths — crisp at any size, easy to recolor or edit.</div>
+          </div>
+          <div class="lwidget">
+            <div class="draw-wrap">
+              <svg class="draw-box" id="drawBox" viewBox="0 0 120 88" role="img" aria-label="A small line drawing of a sun">
+                <path d="M60 26a20 20 0 1 0 0.1 0Z"/>
+                <path d="M60 10v8M60 70v8M36 44h-8M92 44h-8M43 27l-6-6M83 67l-6-6M77 27l6-6M37 67l6-6"/>
+                <path d="M60 52c-6-1-9 5-5 9 4 4 10-1 9-6"/>
+              </svg>
+              <button class="chip" type="button" id="drawReplay">Redraw</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="lrow">
+          <span class="lic" aria-hidden="true"><svg class="ic"><use href="#i-tabTasks"/></svg></span>
+          <div>
+            <div class="lname">Ideas &amp; Tasks</div>
+            <div class="ldesc">Capture a thought, check it off, and keep the day honest.</div>
+          </div>
+          <div class="lwidget">
+            <div class="tasks">
+              <div class="task is-done" data-task>
+                <button class="tcheck" type="button" aria-pressed="true" aria-label="Mark “Send the invoice” as not done"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></button>
+                <span class="lbl">Send the invoice</span>
+              </div>
+              <div class="task" data-task>
+                <button class="tcheck" type="button" aria-pressed="false" aria-label="Mark “Call the dentist” as done"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></button>
+                <span class="lbl">Call the dentist</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lrow">
+          <span class="lic" aria-hidden="true"><svg class="ic"><use href="#i-bell"/></svg></span>
+          <div>
+            <div class="lname">Call Screening</div>
+            <div class="ldesc">When someone calls, Solar asks first — “Do you want me to answer?” — then screens or declines in your words.</div>
+          </div>
+          <div class="lwidget">
+            <div class="callbox" id="callBox">
+              <div class="call-text">
+                <span class="call-name">Unknown number</span>
+                <span class="call-q" id="callQ">Do you want me to answer?</span>
+              </div>
+              <div class="call-btns" id="callBtns">
+                <button class="btn primary small" type="button" data-call="answer">Answer</button>
+                <button class="btn ghost small" type="button" data-call="decline">Decline</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lrow">
+          <span class="lic" aria-hidden="true"><svg class="ic"><use href="#i-widget"/></svg></span>
+          <div>
+            <div class="lname">Widgets &amp; Quick Shortcuts</div>
+            <div class="ldesc">Glanceable widgets for the home screen, and one-tap shortcuts for the things you do most.</div>
+          </div>
+          <div class="lwidget">
+            <div class="shortcuts" aria-label="Quick shortcut examples">
+              <span class="shortcut"><svg class="ic" aria-hidden="true"><use href="#i-pen"/></svg>New chat</span>
+              <span class="shortcut"><svg class="ic" aria-hidden="true"><use href="#i-sun"/></svg>Weather</span>
+              <span class="shortcut"><svg class="ic" aria-hidden="true"><use href="#i-tabNews"/></svg>News</span>
+              <span class="shortcut"><svg class="ic" aria-hidden="true"><use href="#i-camera"/></svg>Scan</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="lrow">
+          <span class="lic" aria-hidden="true"><svg class="ic"><use href="#i-plug"/></svg></span>
+          <div>
+            <div class="lname">44 Connectors</div>
+            <div class="ldesc">Each service has its own switch. Turn any of them off, and it stays off until you say otherwise.</div>
+          </div>
+          <div class="lwidget">
+            <div class="conn">
+              <div class="conn-grid" id="connGrid" role="group" aria-label="44 connector switches, demo"></div>
+              <div class="conn-foot" id="connFoot">12 of 44 on</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lrow">
+          <span class="lic" aria-hidden="true"><svg class="ic"><use href="#i-menuDots"/></svg></span>
+          <div>
+            <div class="lname">Floating Sheets</div>
+            <div class="ldesc">Menus glide up as rounded sheets with a grabber — always within thumb’s reach, never a full page.</div>
+          </div>
+          <div class="lwidget">
+            <button class="btn outline small" type="button" id="openSheetDemo" aria-haspopup="dialog">Preview a sheet</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <div class="wrap">
+      <div class="foot-top">
+        <div class="foot-brand">
+          <span class="foot-mark" aria-hidden="true"><svg><use href="#ic-mark"/></svg></span>
+          <span class="foot-name">Solar</span>
+        </div>
+        <div class="foot-meta">
+          <span>Ranfeld R&amp;D Group · Manhattan, New York</span>
+          <span>Powered by Solar Ultra</span>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <span>© 2026 Solar</span>
+        <span>One offline file · zero network requests</span>
+        <a href="#top">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+</main>
+
+<!-- Bottom sheet -->
+<div class="scrim" id="sheetScrim" hidden></div>
+<aside class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" hidden>
+  <div class="sheet-grab" aria-hidden="true"></div>
+  <div class="sheet-head">
+    <h3 id="sheetTitle">Sources · 4</h3>
+    <button class="icon-btn" id="sheetClose" type="button" aria-label="Close sheet"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button>
+  </div>
+  <div class="sheet-body" id="sheetBody"></div>
+</aside>
+
+<template id="miniTpl">
+  <div class="mini">
+    <div class="mini-head">
+      <span class="mini-av" aria-hidden="true"><svg><use href="#ic-mark"/></svg></span>
+      <span class="mini-name">Solar</span>
+      <span class="mini-cap">Now</span>
+    </div>
+    <div class="mini-b ai">Good evening. Shall I keep it short?</div>
+    <div class="mini-b me">Yes — three lines, please.</div>
+    <div class="mini-row">
+      <span class="mini-pill"><svg class="ic" aria-hidden="true"><use href="#i-sun"/></svg>3° · Clear</span>
+      <span class="mini-pill"><svg class="ic" aria-hidden="true"><use href="#i-tabNews"/></svg>3 stories</span>
+      <span class="mini-send">Send</span>
+    </div>
+  </div>
+</template>

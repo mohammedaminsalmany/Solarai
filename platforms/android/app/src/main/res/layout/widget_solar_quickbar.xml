@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Solar 3.2.3 — 4×1 Quick Bar widget: Solar mark + New chat · News · Voice input · Take photo.
+     Strict RemoteViews-only classes (LinearLayout / ImageView / TextView / ProgressBar) and
+     pre-rendered PNG drawables (genuine Iconify Solar pack icons: pen-new-square-linear,
+     document-text-linear, microphone-3-linear, camera-linear) so Samsung One UI and Pixel
+     Launcher always inflate it. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widgetQuickBarRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/widget_solar_bg"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingStart="12dp"
+    android:paddingTop="8dp"
+    android:paddingEnd="10dp"
+    android:paddingBottom="8dp">
+
+    <ImageView
+        android:id="@+id/widgetQuickBarMark"
+        android:layout_width="36dp"
+        android:layout_height="36dp"
+        android:contentDescription="@string/app_name"
+        android:scaleType="fitCenter"
+        android:src="@drawable/widget_ic_solar" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="1dp"
+        android:layout_weight="1"
+        android:orientation="horizontal" />
+
+    <ImageView
+        android:id="@+id/widgetBtnNewChat"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_marginStart="6dp"
+        android:background="@drawable/widget_solar_action_bg"
+        android:contentDescription="@string/shortcut_new_chat_short"
+        android:padding="9dp"
+        android:scaleType="fitCenter"
+        android:src="@drawable/widget_ic_new_chat" />
+
+    <ImageView
+        android:id="@+id/widgetBtnNews"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_marginStart="6dp"
+        android:background="@drawable/widget_solar_action_bg"
+        android:contentDescription="@string/shortcut_news_short"
+        android:padding="9dp"
+        android:scaleType="fitCenter"
+        android:src="@drawable/widget_ic_news" />
+
+    <ImageView
+        android:id="@+id/widgetBtnVoice"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_marginStart="6dp"
+        android:background="@drawable/widget_solar_action_bg"
+        android:contentDescription="@string/shortcut_voice_short"
+        android:padding="9dp"
+        android:scaleType="fitCenter"
+        android:src="@drawable/widget_ic_voice" />
+
+    <ImageView
+        android:id="@+id/widgetBtnPhoto"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_marginStart="6dp"
+        android:background="@drawable/widget_solar_action_bg"
+        android:contentDescription="@string/shortcut_photo_short"
+        android:padding="9dp"
+        android:scaleType="fitCenter"
+        android:src="@drawable/widget_ic_camera" />
+</LinearLayout>

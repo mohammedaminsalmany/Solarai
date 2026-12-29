@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Android TV 10-foot canvas: cinematic dark #0B0B0D, fullscreen, no action bar. -->
+    <style name="Theme.SolarTv" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/solar_bg</item>
+        <item name="android:colorBackground">@color/solar_bg</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:colorAccent">@color/darlex_accent</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowFullscreen">true</item>
+        <item name="android:windowContentOverlay">@null</item>
+        <item name="android:windowActivityTransitions">true</item>
+    </style>
+</resources>

@@ -1,0 +1,9 @@
+{
+  "project": "Solar Web",
+  "version": "6.6.0",
+  "features": [
+    "vision",
+    "no-toasts",
+    "header-icons"
+  ]
+}

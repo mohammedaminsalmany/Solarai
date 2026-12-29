@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Solar</string>
+
+    <!-- Home -->
+    <string name="home_greeting">How can I help?</string>
+    <string name="home_sub_greeting">Ask Solar</string>
+    <string name="voice_ask">Ask Solar</string>
+    <string name="label_type">Type</string>
+    <string name="label_history">History</string>
+    <string name="chip_weather">Weather</string>
+    <string name="chip_headlines">Headlines</string>
+    <string name="chip_markets">Markets</string>
+    <string name="chip_tasks">Tasks</string>
+    <string name="chip_settings">Settings</string>
+
+    <!-- Voice listening -->
+    <string name="listening_title">Listening…</string>
+    <string name="listening_hint">Speak now</string>
+    <string name="listening_permission_needed">Microphone permission is needed for voice input.</string>
+    <string name="listening_unavailable">Voice recognition isn\'t available right now. Tap Type to write.</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_send">Send</string>
+
+    <!-- Chat -->
+    <string name="status_thinking">Thinking…</string>
+    <string name="status_searching">Searching…</string>
+    <string name="status_writing">Writing…</string>
+    <string name="thought_for">Thought for %1$s</string>
+    <string name="action_followup">Follow-up</string>
+    <string name="action_read">Read aloud</string>
+    <string name="action_stop_reading">Stop reading</string>
+    <string name="action_regenerate">Regenerate</string>
+    <string name="action_new_chat">New Chat</string>
+    <string name="chat_error_unreachable">I couldn\'t reach the network. Check your connection and try again.</string>
+    <string name="chat_error_retry">Retry</string>
+    <string name="chat_empty">Hello! What can I do for you?</string>
+    <string name="chat_thinking_dots">Thinking</string>
+
+    <!-- Type entry -->
+    <string name="type_title">Type to Solar</string>
+    <string name="type_placeholder">Message Solar…</string>
+
+    <!-- Weather -->
+    <string name="weather_title">Weather</string>
+    <string name="weather_loading">Loading weather…</string>
+    <string name="weather_failed">Couldn\'t load the weather.</string>
+    <string name="weather_feels_like">Feels like %1$s</string>
+    <string name="weather_hi_lo">H %1$s   L %2$s</string>
+    <string name="weather_wind">Wind %1$s</string>
+    <string name="weather_humidity">Humidity %1$s</string>
+    <string name="weather_aqi">AQI %1$s · %2$s</string>
+    <string name="weather_change_city">Change city</string>
+    <string name="live_updated">Live · updated %1$s</string>
+    <string name="weather_now">Now</string>
+
+    <!-- Headlines -->
+    <string name="headlines_title">Headlines</string>
+    <string name="headlines_loading">Loading headlines…</string>
+    <string name="headlines_failed">Couldn\'t load headlines.</string>
+    <string name="headline_tap_hint">Tap for a brief summary</string>
+    <string name="headline_summary_title">Brief</string>
+    <string name="category_top">Top</string>
+    <string name="category_world">World</string>
+    <string name="category_technology">Tech</string>
+    <string name="category_business">Business</string>
+    <string name="category_science">Science</string>
+
+    <!-- Markets -->
+    <string name="markets_title">Markets</string>
+    <string name="markets_loading">Loading markets…</string>
+    <string name="markets_failed">Couldn\'t load markets.</string>
+    <string name="markets_stocks">Stocks</string>
+    <string name="markets_fx">Currencies</string>
+
+    <!-- Tasks -->
+    <string name="tasks_title">Tasks</string>
+    <string name="tasks_empty">No tasks yet. Tap Voice Task to add one.</string>
+    <string name="tasks_add_voice">Voice Task</string>
+    <string name="tasks_add_type">Type Task</string>
+    <string name="tasks_clear_completed">Clear completed</string>
+    <string name="tasks_completed">Completed</string>
+    <string name="tasks_task_done">Task completed</string>
+    <string name="tasks_task_reopened">Task reopened</string>
+    <string name="tasks_new_title">New task</string>
+
+    <!-- History -->
+    <string name="history_title">History</string>
+    <string name="history_empty">No conversations yet.</string>
+    <string name="history_delete">Delete conversation</string>
+    <string name="history_resume">Resume</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_sound">Sound &amp; Feedback</string>
+    <string name="settings_haptics">Haptics</string>
+    <string name="settings_haptics_desc">Vibrate on taps and task changes</string>
+    <string name="settings_autoread">Auto-read replies</string>
+    <string name="settings_autoread_desc">Speak every answer aloud in English</string>
+    <string name="settings_data">Data</string>
+    <string name="settings_clear_chats">Clear chats</string>
+    <string name="settings_clear_chats_desc">Remove all conversations from this watch</string>
+    <string name="settings_cleared">Chats cleared</string>
+    <string name="settings_about">About Solar</string>
+    <string name="settings_about_body">Solar for Wear OS 1.0.0 · Ranfeld R&amp;D Group</string>
+    <string name="settings_about_desc">Manhattan, New York City · Powered by Solar Ultra</string>
+
+    <!-- Tile / complication -->
+    <string name="tile_ask">Ask</string>
+    <string name="tile_ask_desc">Ask Solar with your voice</string>
+    <string name="tile_weather">Weather</string>
+    <string name="tile_tasks">Tasks</string>
+    <string name="complication_label">Solar</string>
+    <string name="complication_desc">Tap to ask Solar</string>
+</resources>

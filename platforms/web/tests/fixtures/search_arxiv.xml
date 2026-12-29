@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+<entry>
+  <id>http://arxiv.org/abs/2612.01234</id>
+  <title>Swift 6.4: Faster Builds and Interoperability</title>
+  <summary>We evaluate Swift 6.4 build times and C++ interoperability improvements.</summary>
+  <published>2026-12-29T05:00:00Z</published>
+  <updated>2026-12-29T05:00:00Z</updated>
+  <link href="https://arxiv.org/abs/2612.01234" rel="alternate" type="text/html"/>
+</entry>
+</feed>

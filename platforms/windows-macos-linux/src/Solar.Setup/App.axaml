@@ -1,0 +1,97 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="Solar.Setup.App"
+             RequestedThemeVariant="Light">
+  <Application.Resources>
+    <SolidColorBrush x:Key="SolarText" Color="#111111"/>
+    <SolidColorBrush x:Key="SolarCoralSoft" Color="#FFEBE5"/>
+    <SolidColorBrush x:Key="SolarCoral" Color="#FF6D4D"/>
+    <SolidColorBrush x:Key="SolarBg" Color="#FAF9F6"/>
+    <SolidColorBrush x:Key="SolarSurface" Color="#FFFFFF"/>
+  </Application.Resources>
+  <Application.Styles>
+    <FluentTheme />
+    <Style Selector="Button.solar">
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Border Name="bd" Background="{TemplateBinding Background}" CornerRadius="{TemplateBinding CornerRadius}"
+                  Padding="{TemplateBinding Padding}" BorderBrush="{TemplateBinding BorderBrush}"
+                  BorderThickness="{TemplateBinding BorderThickness}">
+            <ContentPresenter Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}"
+                              HorizontalAlignment="Center" VerticalAlignment="Center"/>
+          </Border>
+        </ControlTemplate>
+      </Setter>
+    </Style>
+    <Style Selector="Button.solar:pointerover /template/ Border#bd">
+      <Setter Property="Opacity" Value="0.86"/>
+    </Style>
+    <!-- 5.5.0 — CTA polish: primary coral pills carry a subtle inner top-highlight sheen. -->
+    <Style Selector="Button.cta">
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Border Name="bd" Background="{TemplateBinding Background}" CornerRadius="{TemplateBinding CornerRadius}"
+                  Padding="{TemplateBinding Padding}" BorderBrush="{TemplateBinding BorderBrush}"
+                  BorderThickness="{TemplateBinding BorderThickness}" ClipToBounds="True">
+            <Grid>
+              <Border Name="sheen" IsHitTestVisible="False" CornerRadius="{TemplateBinding CornerRadius}">
+                <Border.Background>
+                  <LinearGradientBrush StartPoint="0%,0%" EndPoint="0%,100%">
+                    <GradientStop Color="#3DFFFFFF" Offset="0"/>
+                    <GradientStop Color="#00FFFFFF" Offset="0.52"/>
+                    <GradientStop Color="#14FFFFFF" Offset="1"/>
+                  </LinearGradientBrush>
+                </Border.Background>
+              </Border>
+              <ContentPresenter Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}"
+                                HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Grid>
+          </Border>
+        </ControlTemplate>
+      </Setter>
+    </Style>
+    <Style Selector="Button.cta:pointerover /template/ Border#bd">
+      <Setter Property="Opacity" Value="0.86"/>
+    </Style>
+    <Style Selector="Button.cta:pressed /template/ Border#bd">
+      <Setter Property="Opacity" Value="0.70"/>
+    </Style>
+    <Style Selector="Button.cta:disabled">
+      <Setter Property="Opacity" Value="0.45"/>
+    </Style>
+    <Style Selector="Button.solar:pressed /template/ Border#bd">
+      <Setter Property="Opacity" Value="0.70"/>
+    </Style>
+    <Style Selector="Button.solar:disabled">
+      <Setter Property="Opacity" Value="0.45"/>
+    </Style>
+    <Style Selector="ToggleButton.pill">
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Border Background="{TemplateBinding Background}" CornerRadius="15" Width="46" Height="28" Padding="3">
+            <Ellipse Width="22" Height="22" Fill="#FFFFFF" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                     VerticalAlignment="Center"/>
+          </Border>
+        </ControlTemplate>
+      </Setter>
+    </Style>
+    <Style Selector="TextBox.solar">
+      <Setter Property="BorderThickness" Value="0"/>
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="Foreground" Value="#111111"/>
+      <Setter Property="CaretBrush" Value="#111111"/>
+      <Setter Property="CornerRadius" Value="14"/>
+    </Style>
+    <Style Selector="TextBox.solar /template/ Border#PART_BorderElement">
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="BorderThickness" Value="0"/>
+    </Style>
+    <Style Selector="TextBox.solar:pointerover /template/ Border#PART_BorderElement">
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="BorderThickness" Value="0"/>
+    </Style>
+    <Style Selector="TextBox.solar:focus /template/ Border#PART_BorderElement">
+      <Setter Property="BorderThickness" Value="0"/>
+    </Style>
+  </Application.Styles>
+</Application>

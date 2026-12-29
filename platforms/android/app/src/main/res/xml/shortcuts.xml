@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Solar 3.2.3 — OS launcher long-press quick shortcuts: New chat, News, Voice input, Take photo.
+     Each shortcut has its own 144×144 px PNG badge (ic_sc_*) pre-rendered with resvg from the
+     genuine Iconify Solar pack SVGs: pen-new-square-linear, document-text-linear,
+     microphone-3-linear, camera-linear (generator: build/darlex-kotlin/tmp/icons_323/make_solar_323.py). -->
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="solar_new_chat"
+        android:enabled="true"
+        android:icon="@drawable/ic_sc_new_chat"
+        android:shortcutShortLabel="@string/shortcut_new_chat_short"
+        android:shortcutLongLabel="@string/shortcut_new_chat_long">
+        <intent
+            android:action="app.darlex.workspace.action.NEW_CHAT"
+            android:targetPackage="app.darlex.workspace"
+            android:targetClass="app.darlex.workspace.MainActivity" />
+        <categories android:name="android.shortcut.conversation" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="solar_news"
+        android:enabled="true"
+        android:icon="@drawable/ic_sc_news"
+        android:shortcutShortLabel="@string/shortcut_news_short"
+        android:shortcutLongLabel="@string/shortcut_news_long">
+        <intent
+            android:action="app.darlex.workspace.action.NEWS"
+            android:targetPackage="app.darlex.workspace"
+            android:targetClass="app.darlex.workspace.MainActivity" />
+        <categories android:name="android.shortcut.conversation" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="solar_voice"
+        android:enabled="true"
+        android:icon="@drawable/ic_sc_voice"
+        android:shortcutShortLabel="@string/shortcut_voice_short"
+        android:shortcutLongLabel="@string/shortcut_voice_long">
+        <intent
+            android:action="app.darlex.workspace.action.VOICE_INPUT"
+            android:targetPackage="app.darlex.workspace"
+            android:targetClass="app.darlex.workspace.MainActivity" />
+        <categories android:name="android.shortcut.conversation" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="solar_photo"
+        android:enabled="true"
+        android:icon="@drawable/ic_sc_camera"
+        android:shortcutShortLabel="@string/shortcut_photo_short"
+        android:shortcutLongLabel="@string/shortcut_photo_long">
+        <intent
+            android:action="app.darlex.workspace.action.TAKE_PHOTO"
+            android:targetPackage="app.darlex.workspace"
+            android:targetClass="app.darlex.workspace.MainActivity" />
+        <categories android:name="android.shortcut.conversation" />
+    </shortcut>
+</shortcuts>

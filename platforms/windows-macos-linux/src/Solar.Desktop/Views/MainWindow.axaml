@@ -1,0 +1,39 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="Solar.Desktop.Views.MainWindow"
+        Width="1060" Height="700" MinWidth="760" MinHeight="520"
+        WindowStartupLocation="CenterScreen" CanResize="True"
+        Title="Solar"
+        SystemDecorations="Full"
+        ExtendClientAreaToDecorationsHint="True"
+        ExtendClientAreaChromeHints="NoChrome"
+        ExtendClientAreaTitleBarHeightHint="-1"
+        Background="{DynamicResource SolarBg}"
+        FontFamily="avares://Solar/Assets/Fonts#Instrument Sans, $Default">
+  <!-- 4.6.0 — the whole interface is hard-locked to a crisp 90% layout scale
+       (LayoutTransformControl keeps text + vectors razor-sharp and makes the
+       design space 11% roomier inside the same 1060×700 window). -->
+  <LayoutTransformControl x:Name="UiScaleHost">
+    <LayoutTransformControl.LayoutTransform>
+      <ScaleTransform ScaleX="0.90" ScaleY="0.90"/>
+    </LayoutTransformControl.LayoutTransform>
+    <Grid x:Name="RootGrid" RowDefinitions="44,*">
+      <Border x:Name="TopBarHost" Grid.Row="0"/>
+      <!-- 5.8.0 — the sidebar rail is FLUSH against the left / top / bottom edges of the workspace:
+           zero outer margin, zero frame, zero corner radius, zero box shadow — it is stuck directly
+           to the background, not a floating pill box. 64 px wide edge-to-edge rail. 6.0.0 — the
+           sidebar fog overlay was removed completely (no fog effect). -->
+      <Grid x:Name="BodyGrid" Grid.Row="1" ColumnDefinitions="64,*" ClipToBounds="True">
+        <Border x:Name="SidebarHost" Grid.Column="0" ClipToBounds="False" Margin="0" CornerRadius="0"/>
+        <Border x:Name="WorkspaceHost" Grid.Column="1" ClipToBounds="True"/>
+      </Grid>
+      <Border x:Name="BrowserLayer" Grid.RowSpan="2" IsVisible="False" ZIndex="40"/>
+      <Grid x:Name="ModalLayer" Grid.RowSpan="2" IsVisible="False" ZIndex="50"/>
+      <Grid x:Name="MenuLayer" Grid.RowSpan="2" IsVisible="False" ZIndex="55"/>
+      <!-- 4.9.0 — top-most layer hosting the native Android-style Welcome screen overlay -->
+      <Grid x:Name="WelcomeLayer" Grid.RowSpan="2" IsVisible="False" ZIndex="60"/>
+      <!-- 5.4.0 — launch splash layer: native motion logo plays on every launch, then cross-fades out -->
+      <Grid x:Name="LaunchLogoLayer" Grid.RowSpan="2" IsVisible="False" ZIndex="70"/>
+    </Grid>
+  </LayoutTransformControl>
+</Window>

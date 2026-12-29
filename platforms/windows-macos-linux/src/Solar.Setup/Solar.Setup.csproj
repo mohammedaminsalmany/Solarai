@@ -1,0 +1,45 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>Solar-Setup-6.1.0</AssemblyName>
+    <RootNamespace>Solar.Setup</RootNamespace>
+    <ApplicationIcon>Assets\solar.ico</ApplicationIcon>
+    <!-- 4.8.0 — same Windows manifest as Solar.exe (supportedOS list + PerMonitorV2 DPI). -->
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <AvaloniaUseCompiledBindingsByDefault>false</AvaloniaUseCompiledBindingsByDefault>
+    <Version>6.1.0.0</Version>
+    <AssemblyVersion>6.1.0.0</AssemblyVersion>
+    <FileVersion>6.1.0.0</FileVersion>
+    <Product>Solar</Product>
+    <Company>Ranfeld R&amp;D Group</Company>
+    <AssemblyTitle>Solar Setup</AssemblyTitle>
+    <Description>Solar setup installer</Description>
+    <Copyright>Ranfeld R&amp;D Group</Copyright>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <PublishSingleFile Condition="'$(RuntimeIdentifier)' != ''">true</PublishSingleFile>
+    <IncludeNativeLibrariesForSelfExtract Condition="'$(RuntimeIdentifier)' != ''">true</IncludeNativeLibrariesForSelfExtract>
+    <EnableCompressionInSingleFile Condition="'$(RuntimeIdentifier)' != ''">true</EnableCompressionInSingleFile>
+    <DebugType Condition="'$(RuntimeIdentifier)' != ''">none</DebugType>
+    <DefineConstants>$(DefineConstants);SOLAR_SETUP</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="11.3.24" />
+    <PackageReference Include="Avalonia.Desktop" Version="11.3.24" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="11.3.24" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Solar.Core\Solar.Core.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <AvaloniaResource Include="Assets/**" Exclude="Assets/*.mp3" />
+    <EmbeddedResource Include="Assets\solar-motion-reel.mp3" LogicalName="Solar.Setup.music.mp3" />
+    <EmbeddedResource Include="payload.zip" LogicalName="Solar.Setup.payload.zip" Condition="Exists('payload.zip')" />
+    <Compile Remove="Assets/**" />
+    <!-- 5.6.0 — the shared atmospheric surface (mesh + dot grain) is compiled into the Setup too. -->
+    <Compile Include="..\Solar.Desktop\Theme\AmbientSurface.cs" Link="Theme\AmbientSurface.cs" />
+  </ItemGroup>
+</Project>

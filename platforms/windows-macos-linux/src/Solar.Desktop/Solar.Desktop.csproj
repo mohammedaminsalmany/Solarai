@@ -1,0 +1,45 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>Solar</AssemblyName>
+    <RootNamespace>Solar.Desktop</RootNamespace>
+    <ApplicationIcon>Assets\solar.ico</ApplicationIcon>
+    <!-- 5.0.0 — full Windows manifest: supportedOS list + PerMonitorV2 DPI + longPathAware + asInvoker.
+         Avalonia's Win32 NativeControlHost (WebView2 browser surface) requires the
+         supportedOS list in RT_MANIFEST. -->
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <AvaloniaUseCompiledBindingsByDefault>false</AvaloniaUseCompiledBindingsByDefault>
+    <Version>6.1.0</Version>
+    <AssemblyVersion>6.1.0.0</AssemblyVersion>
+    <FileVersion>6.1.0.0</FileVersion>
+    <Product>Solar</Product>
+    <Company>Ranfeld R&amp;D Group</Company>
+    <AssemblyTitle>Solar</AssemblyTitle>
+    <Description>Solar — native AI workspace for Windows</Description>
+    <Copyright>Ranfeld R&amp;D Group</Copyright>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <NoWarn>$(NoWarn);CS8618</NoWarn>
+    <MSBuildWarningsAsMessages>$(MSBuildWarningsAsMessages);MSB3277</MSBuildWarningsAsMessages>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="11.3.24" />
+    <PackageReference Include="Avalonia.Desktop" Version="11.3.24" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="11.3.24" />
+    <PackageReference Include="System.Speech" Version="8.0.0" />
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4443.33" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Solar.Core\Solar.Core.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <AvaloniaResource Include="Assets/**" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Remove="Assets/**" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="darlex_bg">#0a0a0c</color>
+    <color name="darlex_accent">#FF6D4D</color>
+    <!-- v2.5.2 — warm coral splash / cold-start window colour (replaces the old black launch screen) -->
+    <color name="darlex_splash">#F66740</color>
+</resources>

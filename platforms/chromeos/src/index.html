@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Solar — ChromeOS</title>
+  <meta name="application-version" content="1.0.0" />
+  <meta name="description" content="Solar for ChromeOS — a Chromebook-native Material You AI assistant with a 3-pane adaptive layout, Navigation Rail, Glance Panel, Launcher (Ctrl+K), live search, weather, markets, headlines, tasks and Coding Studio." />
+  <!-- social link preview card (Open Graph + X/Twitter): 1200×630 og-image.png sits beside index.html -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Solar" />
+  <meta property="og:title" content="Solar — ChromeOS" />
+  <meta property="og:description" content="Chromebook-native Material You AI assistant — 3-pane adaptive layout, Navigation Rail, Glance Panel, Launcher (Ctrl+K), live answers and 19-engine web search." />
+  <meta property="og:image" content="./og-image.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Solar — ChromeOS Material You AI assistant preview card" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Solar — ChromeOS" />
+  <meta name="twitter:description" content="Chromebook-native Material You AI assistant — 3-pane adaptive layout, Navigation Rail, Glance Panel, Launcher (Ctrl+K), live answers and 19-engine web search." />
+  <meta name="twitter:image" content="./og-image.png" />
+  <meta name="twitter:image:alt" content="Solar — ChromeOS Material You AI assistant preview card" />
+  <meta name="theme-color" content="#EFF2F7" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#111318" media="(prefers-color-scheme: dark)" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Solar" />
+  <!-- sync the theme + launch backdrop before CSS paints (zero flash). The UI is always English (lang="en" dir="ltr"). -->
+  <script src="js/prepaint.js"></script>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/png" href="assets/icons/favicon-32.png" />
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" />
+  <link rel="stylesheet" href="styles/app.css" />
+  <link rel="stylesheet" href="styles/chromeos.css" />
+</head>
+<body data-layout="desktop" data-view="chat" data-mode="full">
+  <!-- launch motion logo: shown on every fresh load before Welcome / Chat -->
+  <div id="launch-splash" data-splash-state="run" aria-hidden="true">
+    <div class="ls-halo" aria-hidden="true"></div>
+    <div class="ls-stage">
+      <div class="ls-mark-wrap">
+        <svg class="ls-ring" viewBox="0 0 132 132" aria-hidden="true">
+          <circle class="ls-ring-track" cx="66" cy="66" r="63" />
+          <circle class="ls-ring-sweep" cx="66" cy="66" r="63" />
+        </svg>
+        <div class="ls-mark"><img id="ls-emblem" src="assets/icons/app_icon.svg" width="92" height="92" alt="" draggable="false" /></div>
+      </div>
+      <div class="ls-word">Solar</div>
+      <div class="ls-tag">for ChromeOS</div>
+    </div>
+  </div>
+
+  <div id="app" class="cos-shell">
+    <!-- ============ ChromeOS top app bar (Window-Controls-Overlay-aware) ============ -->
+    <header id="cos-appbar" class="cos-appbar">
+      <div class="cos-appbar-left">
+        <button id="cos-rail-toggle" class="cos-icon-btn" type="button" title="Expand navigation" aria-label="Expand navigation" aria-expanded="false">
+          <span class="cos-ico" data-ico="k-sidebar_open_linear"></span>
+        </button>
+        <button class="cos-brand" type="button" data-nav="chat" aria-label="Solar home">
+          <span class="cos-brand-mark"><img src="assets/icons/icon-192.png" alt="" draggable="false" /></span>
+          <span class="cos-brand-text"><span class="cos-brand-name">Solar</span><span class="cos-brand-sub">ChromeOS</span></span>
+        </button>
+      </div>
+      <div class="cos-appbar-center">
+        <button id="cos-emblem" class="cos-emblem" type="button" title="Anonymous chat" aria-label="Enter anonymous chat mode"></button>
+        <div class="cos-title-wrap">
+          <span class="cos-eyebrow">SOLAR FOR CHROMEOS</span>
+          <h1 id="cos-view-title" class="cos-view-title">Chat</h1>
+        </div>
+        <div id="cos-status" class="cos-status" hidden><span class="cos-status-dot" aria-hidden="true"></span><span id="cos-status-text">Solar</span></div>
+      </div>
+      <div class="cos-appbar-right">
+        <button id="cos-launch-btn" class="cos-launch-pill" type="button" aria-label="Search or jump to (Ctrl+K)" title="Search or jump to (Ctrl+K)">
+          <span class="cos-ico" data-ico="i-search"></span>
+          <span class="cos-launch-label">Search or jump to…</span>
+          <kbd class="cos-kbd">Ctrl K</kbd>
+        </button>
+        <button id="cos-theme-btn" class="cos-icon-btn" type="button" aria-label="Toggle light or dark theme" title="Toggle light or dark theme">
+          <span class="cos-ico" data-ico="i-moon"></span>
+        </button>
+        <button id="cos-glance-btn" class="cos-icon-btn" type="button" aria-label="Toggle Glance Panel" title="Toggle Glance Panel (Ctrl+.)" aria-pressed="true">
+          <span class="cos-ico" data-ico="k-sidebar_minimalistic_linear"></span>
+        </button>
+        <button id="cos-anon-btn" class="cos-icon-btn anon-btn" type="button" aria-label="Anonymous chat" title="Anonymous chat">
+          <span class="cos-ico" data-ico="i-ghost"></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ============ Left Navigation Rail (72 px compact → 232 px expanded) ============ -->
+    <aside id="cos-rail" class="cos-rail" aria-label="Main navigation">
+      <div class="cos-rail-head">
+        <button class="cos-new-btn" type="button" data-act="new-chat" title="New chat (Ctrl+N)" aria-label="New chat">
+          <span class="cos-ico" data-ico="i-chatPlus"></span>
+          <span class="cos-rail-label">New chat</span>
+        </button>
+      </div>
+      <nav class="cos-rail-nav" aria-label="Views">
+        <button class="cos-rail-item" type="button" data-nav="chat" title="Chat (Ctrl+1)" aria-label="Chat">
+          <span class="cos-pill" aria-hidden="true"></span><span class="cos-ico" data-ico="i-tabChat"></span><span class="cos-rail-label">Chat</span>
+        </button>
+        <button class="cos-rail-item" type="button" data-nav="explore" title="Explore (Ctrl+2)" aria-label="Explore">
+          <span class="cos-pill" aria-hidden="true"></span><span class="cos-ico" data-ico="i-widget"></span><span class="cos-rail-label">Explore</span>
+        </button>
+        <button class="cos-rail-item" type="button" data-nav="headlines" title="Headlines (Ctrl+3)" aria-label="Headlines">
+          <span class="cos-pill" aria-hidden="true"></span><span class="cos-ico" data-ico="i-tabNews"></span><span class="cos-rail-label">Headlines</span>
+        </button>
+        <button class="cos-rail-item" type="button" data-nav="markets" title="Markets (Ctrl+4)" aria-label="Markets">
+          <span class="cos-pill" aria-hidden="true"></span><span class="cos-ico" data-ico="i-chart"></span><span class="cos-rail-label">Markets</span>
+        </button>
+        <button class="cos-rail-item" type="button" data-nav="weather" title="Weather (Ctrl+5)" aria-label="Weather">
+          <span class="cos-pill" aria-hidden="true"></span><span class="cos-ico" data-ico="i-sun"></span><span class="cos-rail-label">Weather</span>
+        </button>
+        <button class="cos-rail-item" type="button" data-nav="tasks" title="Tasks (Ctrl+6)" aria-label="Tasks">
+          <span class="cos-pill" aria-hidden="true"></span><span class="cos-ico" data-ico="i-tabTasks"></span><span class="cos-rail-label">Tasks</span>
+        </button>
+        <button class="cos-rail-item" type="button" data-nav="ideas" title="Ideas (Ctrl+7)" aria-label="Ideas">
+          <span class="cos-pill" aria-hidden="true"></span><span class="cos-ico" data-ico="i-tabIdeas"></span><span class="cos-rail-label">Ideas</span>
+        </button>
+        <button class="cos-rail-item" type="button" data-nav="coding" title="Coding" aria-label="Coding">
+          <span class="cos-pill" aria-hidden="true"></span><span class="cos-ico" data-ico="i-code"></span><span class="cos-rail-label">Coding</span>
+        </button>
+        <button class="cos-rail-item" type="button" data-nav="history" title="History" aria-label="History">
+          <span class="cos-pill" aria-hidden="true"></span><span class="cos-ico" data-ico="i-history"></span><span class="cos-rail-label">History</span>
+        </button>
+      </nav>
+      <div class="cos-rail-foot">
+        <button class="cos-rail-item" type="button" data-nav="settings" title="Settings" aria-label="Settings">
+          <span class="cos-pill" aria-hidden="true"></span><span class="cos-ico" data-ico="i-settings"></span><span class="cos-rail-label">Settings</span>
+        </button>
+        <div class="cos-rail-user" aria-hidden="true">
+          <span class="cos-avatar"><img src="assets/icons/app_icon.svg" alt="" draggable="false" /></span>
+          <span class="cos-rail-label cos-user-text"><b>Solar</b><small>ChromeOS 1.0.0</small></span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ============ Center Workspace Canvas ============ -->
+    <main id="main" class="cos-workspace">
+      <section id="view-chat" class="view view-chat" aria-label="Chat"></section>
+      <section id="view-explore" class="view view-explore" aria-label="Explore"></section>
+      <section id="view-headlines" class="view view-headlines" aria-label="Headlines"></section>
+      <section id="view-markets" class="view view-markets" aria-label="Markets"></section>
+      <section id="view-weather" class="view view-weather" aria-label="Weather"></section>
+      <section id="view-tasks" class="view view-tasks" aria-label="Tasks"></section>
+      <section id="view-ideas" class="view view-ideas" aria-label="Ideas"></section>
+      <section id="view-coding" class="view view-coding" aria-label="Coding"></section>
+      <section id="view-history" class="view view-history" aria-label="History"></section>
+      <section id="view-settings" class="view view-settings" aria-label="Settings"></section>
+    </main>
+
+    <!-- ============ Right Collapsible Glance Panel (304 px) ============ -->
+    <aside id="cos-glance" class="cos-glance" aria-label="Glance panel">
+      <div class="cos-glance-head">
+        <div class="cos-glance-title-wrap">
+          <span class="cos-glance-eyebrow">GLANCE</span>
+          <span class="cos-glance-title">Today at a glance</span>
+        </div>
+        <span id="cos-glance-date" class="cos-glance-date"></span>
+      </div>
+      <div class="cos-glance-scroll">
+        <section class="glance-card" id="glance-weather" aria-label="Live weather"></section>
+        <section class="glance-card" id="glance-markets" aria-label="Live markets"></section>
+        <section class="glance-card" id="glance-tasks" aria-label="Active tasks"></section>
+      </div>
+    </aside>
+
+    <!-- ============ Tablet / Convertible touch bottom navigation ============ -->
+    <nav id="cos-bottomnav" class="cos-bottomnav" aria-label="Primary views">
+      <button class="cos-bn-item" type="button" data-nav="chat" aria-label="Chat">
+        <span class="cos-pill" aria-hidden="true"></span><span class="cos-ico" data-ico="i-tabChat"></span><span class="cos-bn-label">Chat</span>
+      </button>
+      <button class="cos-bn-item" type="button" data-nav="explore" aria-label="Explore">
+        <span class="cos-pill" aria-hidden="true"></span><span class="cos-ico" data-ico="i-widget"></span><span class="cos-bn-label">Explore</span>
+      </button>
+      <button class="cos-bn-item" type="button" data-nav="headlines" aria-label="Headlines">
+        <span class="cos-pill" aria-hidden="true"></span><span class="cos-ico" data-ico="i-tabNews"></span><span class="cos-bn-label">Headlines</span>
+      </button>
+      <button class="cos-bn-item" type="button" data-nav="tasks" aria-label="Tasks">
+        <span class="cos-pill" aria-hidden="true"></span><span class="cos-ico" data-ico="i-tabTasks"></span><span class="cos-bn-label">Tasks</span>
+      </button>
+      <button class="cos-bn-item" type="button" id="cos-more-btn" data-act="open-drawer" aria-label="All views">
+        <span class="cos-pill" aria-hidden="true"></span><span class="cos-ico" data-ico="k-hamburger_menu_linear"></span><span class="cos-bn-label">More</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- tablet / compact navigation drawer (all 10 routes) -->
+  <div id="cos-drawer" class="cos-drawer-scrim" hidden>
+    <aside class="cos-drawer" role="dialog" aria-modal="true" aria-label="All views">
+      <div class="cos-drawer-head">
+        <span class="cos-brand-mark"><img src="assets/icons/icon-192.png" alt="" draggable="false" /></span>
+        <div class="cos-drawer-title"><b>Solar</b><small>ChromeOS 1.0.0</small></div>
+        <button id="cos-drawer-close" class="cos-icon-btn" type="button" aria-label="Close navigation">
+          <span class="cos-ico" data-ico="i-close"></span>
+        </button>
+      </div>
+      <nav id="cos-drawer-nav" class="cos-drawer-nav" aria-label="All views"></nav>
+    </aside>
+  </div>
+
+  <div id="cos-launcher-root"></div>
+  <div id="welcome-root"></div>
+  <div id="studio-root"></div>
+  <div id="sources-root"></div>
+  <div id="notice-root" aria-live="assertive"></div>
+
+  <script defer src="js/data/icons.js"></script>
+  <script defer src="js/data/poses.js"></script>
+  <script defer src="js/data/ideas.js"></script>
+  <script defer src="js/data/news.js"></script>
+  <script defer src="js/data/prompts.js"></script>
+  <script defer src="js/data/i18n.js"></script>
+  <script defer src="js/util.js"></script>
+  <script defer src="js/store.js"></script>
+  <script defer src="js/ui.js"></script>
+  <script defer src="js/services/ai.js"></script>
+  <script defer src="js/services/weather.js"></script>
+  <script defer src="js/services/markets.js"></script>
+  <script defer src="js/services/news.js"></script>
+  <script defer src="js/services/search.js"></script>
+  <script defer src="js/services/vision.js"></script>
+  <script defer src="js/services/images.js"></script>
+  <script defer src="js/services/tts.js"></script>
+  <script defer src="js/services/coding.js"></script>
+  <script defer src="js/views/cards.js"></script>
+  <script defer src="js/views/chat.js"></script>
+  <script defer src="js/views/explore.js"></script>
+  <script defer src="js/views/headlines.js"></script>
+  <script defer src="js/views/markets.js"></script>
+  <script defer src="js/views/weather.js"></script>
+  <script defer src="js/views/ideas.js"></script>
+  <script defer src="js/views/tasks.js"></script>
+  <script defer src="js/views/coding.js"></script>
+  <script defer src="js/views/history.js"></script>
+  <script defer src="js/views/settings.js"></script>
+  <script defer src="js/views/welcome.js"></script>
+  <script defer src="js/views/studio.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>

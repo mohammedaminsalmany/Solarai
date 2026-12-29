@@ -1,0 +1,44 @@
+{
+ "object": "chat.completion",
+ "created": 1798536923,
+ "choices": [
+  {
+   "index": 0,
+   "finish_reason": "stop",
+   "message": {
+    "role": "assistant",
+    "content": "Here is a clean JavaScript function that reverses any string:\n\n```javascript\nfunction reverseString(str) {\n  return str.split(\"\").reverse().join(\"\");\n}\n\nconst original = \"Solar\";\nconst reversed = reverseString(original);\nconsole.log(reversed); // \"raloS\"\n```\n\nHow it works:\n\n1. `split(\"\")` turns the string into an array of single characters.\n2. `reverse()` reverses that array in place.\n3. `join(\"\")` joins the characters back into a new string.\n\nYou can also write it as an arrow function: `const reverse = (s) => [...s].reverse().join(\"\");`.",
+    "reasoning_content": "The user wants a JavaScript function that reverses a string. I will give a short working example with split, reverse and join, plus a brief explanation."
+   }
+  }
+ ],
+ "usage": {
+  "prompt_tokens": 2965,
+  "completion_tokens": 43,
+  "total_tokens": 3008
+ },
+ "rate_limit": {
+  "scope": "ip",
+  "requests": {
+   "minute": {
+    "limit": 60,
+    "remaining": 59,
+    "reset_seconds": 95
+   },
+   "day": {
+    "limit": 20000,
+    "remaining": 19982,
+    "reset_seconds": 51875
+   }
+  },
+  "tokens": {
+   "day": {
+    "limit": 10000000,
+    "remaining": 9954630,
+    "reset_seconds": 51875
+   }
+  },
+  "max_input_tokens": 65536,
+  "max_output_tokens": 8192
+ }
+}

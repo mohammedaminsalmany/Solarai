@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- v2.5.2 — Android 12+ system splash: solid warm coral bare background, transparent animated icon
+         (so the OS never stamps a boxed launcher icon over the coral before our animated Compose splash opens). -->
+    <style name="Theme.Darlex" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/darlex_splash</item>
+        <item name="android:colorBackground">@color/darlex_splash</item>
+        <item name="android:windowSplashScreenBackground">@color/darlex_splash</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/splash_transparent</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:colorAccent">@color/darlex_accent</item>
+    </style>
+</resources>

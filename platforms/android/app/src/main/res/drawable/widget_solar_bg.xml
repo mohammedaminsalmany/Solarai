@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Solar 3.0.0 — flat soft-gray quick bar background (same #E9E9EC family as the header buttons) -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="#FFE9E9EC" />
+    <corners android:radius="26dp" />
+</shape>

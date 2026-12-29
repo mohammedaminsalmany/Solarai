@@ -1,0 +1,231 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <!-- Rounded square app icon mask -->
+    <clipPath id="icon-clip">
+      <rect x="0" y="0" width="512" height="512" rx="115" ry="115" />
+    </clipPath>
+
+    <!-- Coral/peach top background gradient (original) -->
+    <linearGradient id="bg-grad" x1="0%" y1="0%" x2="0%" y2="55%">
+      <stop offset="0%" stop-color="#FF8364" />
+      <stop offset="100%" stop-color="#FF6D4D" />
+    </linearGradient>
+
+    <!-- Dark espresso-to-mahogany head gradient (original) -->
+    <linearGradient id="head-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0E0505" />
+      <stop offset="48%" stop-color="#1E0807" />
+      <stop offset="85%" stop-color="#3B0D0B" />
+      <stop offset="100%" stop-color="#4A110E" />
+    </linearGradient>
+
+    <!-- Subtle warm highlight along the top edge of the hair -->
+    <filter id="hair-glow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="6" flood-color="#FF6D4D" flood-opacity="0.35" />
+    </filter>
+
+    <!-- Smile gradient -->
+    <linearGradient id="smile-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#E2DADB" />
+    </linearGradient>
+
+    <!-- Smokey charcoal glasses frame gradient -->
+    <linearGradient id="frame-smokey" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#4A4443" />
+      <stop offset="35%" stop-color="#2A2524" />
+      <stop offset="75%" stop-color="#1C1817" />
+      <stop offset="100%" stop-color="#36302F" />
+    </linearGradient>
+
+    <!-- Opaque dark smokey lens gradient (eyes hidden) -->
+    <linearGradient id="lens-opaque" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3A3433" />
+      <stop offset="40%" stop-color="#1F1A19" />
+      <stop offset="100%" stop-color="#0D0909" />
+    </linearGradient>
+
+    <!-- Soft glare reflection on dark lenses -->
+    <linearGradient id="lens-glare" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.28" />
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.06" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+    </linearGradient>
+
+    <!-- Card & document gradients -->
+    <linearGradient id="card-glow-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF7EC" />
+      <stop offset="100%" stop-color="#FFE6CE" />
+    </linearGradient>
+
+    <linearGradient id="doc-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF3EE" />
+      <stop offset="100%" stop-color="#FFD4C6" />
+    </linearGradient>
+
+    <linearGradient id="folder-peach" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFE0AC" />
+      <stop offset="100%" stop-color="#F7BC7D" />
+    </linearGradient>
+
+    <linearGradient id="folder-coral" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFA58C" />
+      <stop offset="100%" stop-color="#F47A5E" />
+    </linearGradient>
+
+    <linearGradient id="folder-taupe" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#DFB8AA" />
+      <stop offset="100%" stop-color="#B98A7A" />
+    </linearGradient>
+
+    <!-- Clip paths for diagonal lens shine -->
+    <clipPath id="left-lens-clip">
+      <circle cx="154" cy="316" r="64" />
+    </clipPath>
+    <clipPath id="right-lens-clip">
+      <circle cx="358" cy="316" r="64" />
+    </clipPath>
+
+    <!-- Soft drop shadows -->
+    <filter id="float-shadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#5C1808" flood-opacity="0.28" />
+    </filter>
+
+    <filter id="card-glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="0" stdDeviation="10" flood-color="#FFE3B8" flood-opacity="0.85" />
+    </filter>
+
+    <filter id="face-shadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#000000" flood-opacity="0.45" />
+    </filter>
+
+    <filter id="glasses-shadow" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="7" stdDeviation="6" flood-color="#000000" flood-opacity="0.58" />
+    </filter>
+  </defs>
+
+  <g clip-path="url(#icon-clip)">
+    <!-- Original Coral Background -->
+    <rect x="0" y="0" width="512" height="512" fill="url(#bg-grad)" />
+
+    <!-- Subtle Orbit Arcs behind files -->
+    <g fill="none" stroke="#FFE0C8" stroke-linecap="round" opacity="0.38">
+      <path d="M 30 165 A 225 110 -5 0 1 482 185" stroke-width="2.5" />
+      <path d="M 65 130 A 190 90 -7 0 1 445 148" stroke-width="2" />
+    </g>
+
+    <!-- Floating Files Around Character (Upper Coral Space) -->
+    <!-- Back Folder (Top Left) -->
+    <g transform="translate(36, 98) rotate(-14)" filter="url(#float-shadow)">
+      <path d="M 0 10 C 0 5, 4 2, 9 2 L 26 2 C 30 2, 33 5, 36 8 L 62 8 C 67 8, 70 11, 70 16 L 70 46 C 70 51, 66 54, 61 54 L 9 54 C 4 54, 0 50, 0 45 Z" fill="#F2AA6A" />
+      <rect x="7" y="10" width="54" height="16" rx="2.5" fill="#FFFFFF" />
+      <rect x="0" y="17" width="70" height="37" rx="7" fill="url(#folder-peach)" />
+    </g>
+
+    <!-- Glowing Line-Chart Card (Upper Left) -->
+    <g transform="translate(104, 34) rotate(-8)" filter="url(#card-glow)">
+      <rect x="0" y="0" width="84" height="54" rx="10" fill="url(#card-glow-grad)" />
+      <polyline points="16,38 34,26 52,32 68,14" fill="none" stroke="#F0A54B" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+      <circle cx="16" cy="38" r="5" fill="#F0A54B" />
+      <circle cx="68" cy="14" r="5" fill="#F0A54B" />
+    </g>
+
+    <!-- Floating Document Sheet (Top Right) -->
+    <g transform="translate(358, 30) rotate(12)" filter="url(#float-shadow)">
+      <path d="M 0 8 C 0 3, 3 0, 8 0 L 50 0 L 72 20 L 72 86 C 72 91, 68 94, 63 94 L 8 94 C 3 94, 0 91, 0 86 Z" fill="url(#doc-grad)" />
+      <path d="M 50 0 L 50 15 C 50 18, 52 20, 55 20 L 72 20 Z" fill="#F3B9A6" />
+      <rect x="12" y="26" width="32" height="6" rx="3" fill="#E39784" />
+      <rect x="12" y="39" width="46" height="6" rx="3" fill="#E39784" />
+      <rect x="12" y="52" width="40" height="6" rx="3" fill="#E39784" />
+      <rect x="12" y="65" width="36" height="6" rx="3" fill="#E39784" />
+    </g>
+
+    <!-- Floating Folder (Mid Right - Coral) -->
+    <g transform="translate(402, 108) rotate(10)" filter="url(#float-shadow)">
+      <path d="M 0 10 C 0 5, 4 2, 9 2 L 26 2 C 30 2, 33 5, 36 8 L 68 8 C 73 8, 76 11, 76 16 L 76 48 C 76 53, 72 56, 67 56 L 9 56 C 4 56, 0 52, 0 47 Z" fill="#EC6D52" />
+      <rect x="8" y="10" width="58" height="17" rx="2.5" fill="#FFFFFF" />
+      <rect x="0" y="17" width="76" height="39" rx="7" fill="url(#folder-coral)" />
+    </g>
+
+    <!-- Original Character Silhouette & Hair Tuft -->
+    <path
+      d="M -10 218
+         C 35 162, 102 126, 178 122
+         C 182 88, 198 44, 232 42
+         C 256 41, 270 60, 272 78
+         C 286 68, 308 66, 326 84
+         C 340 99, 344 124, 344 148
+         C 418 164, 474 198, 522 252
+         L 522 522
+         L -10 522
+         Z"
+      fill="url(#head-grad)"
+      filter="url(#hair-glow)"
+    />
+
+    <!-- Small Original Smile -->
+    <path
+      d="M 234 366
+         C 238 384, 274 384, 278 366"
+      fill="none"
+      stroke="url(#smile-grad)"
+      stroke-width="17"
+      stroke-linecap="round"
+      filter="url(#face-shadow)"
+    />
+
+    <!-- Round Opaque Smokey Glasses (Eyes Not Visible Behind Glasses) -->
+    <g filter="url(#glasses-shadow)">
+      <!-- Left & Right Temple Arms -->
+      <path d="M 52 296 L 90 306" stroke="url(#frame-smokey)" stroke-width="13" stroke-linecap="round" />
+      <path d="M 460 296 L 422 306" stroke="url(#frame-smokey)" stroke-width="13" stroke-linecap="round" />
+
+      <!-- Center Bridge -->
+      <path
+        d="M 222 308
+           C 236 292, 276 292, 290 308"
+        fill="none"
+        stroke="url(#frame-smokey)"
+        stroke-width="14"
+        stroke-linecap="round"
+      />
+
+      <!-- Left Opaque Dark Lens -->
+      <circle cx="154" cy="316" r="64" fill="url(#lens-opaque)" />
+      <g clip-path="url(#left-lens-clip)">
+        <polygon points="90,240 142,240 76,392 24,392" fill="url(#lens-glare)" />
+        <polygon points="158,240 178,240 112,392 92,392" fill="url(#lens-glare)" />
+      </g>
+      <circle cx="154" cy="316" r="66" fill="none" stroke="url(#frame-smokey)" stroke-width="14" />
+      <circle cx="154" cy="316" r="59" fill="none" stroke="#6E6665" stroke-width="1.8" opacity="0.4" />
+
+      <!-- Right Opaque Dark Lens -->
+      <circle cx="358" cy="316" r="64" fill="url(#lens-opaque)" />
+      <g clip-path="url(#right-lens-clip)">
+        <polygon points="294,240 346,240 280,392 228,392" fill="url(#lens-glare)" />
+        <polygon points="362,240 382,240 316,392 296,392" fill="url(#lens-glare)" />
+      </g>
+      <circle cx="358" cy="316" r="66" fill="none" stroke="url(#frame-smokey)" stroke-width="14" />
+      <circle cx="358" cy="316" r="59" fill="none" stroke="#6E6665" stroke-width="1.8" opacity="0.4" />
+    </g>
+
+    <!-- Lower Left Floating Document Sheet -->
+    <g transform="translate(20, 412) rotate(-16)" filter="url(#float-shadow)">
+      <path d="M 0 8 C 0 3, 3 0, 8 0 L 46 0 L 66 18 L 66 76 C 66 81, 62 84, 57 84 L 8 84 C 3 84, 0 81, 0 76 Z" fill="url(#doc-grad)" />
+      <path d="M 46 0 L 46 14 C 46 16, 48 18, 50 18 L 66 18 Z" fill="#F3B9A6" />
+      <rect x="10" y="24" width="30" height="5" rx="2.5" fill="#E39784" />
+      <rect x="10" y="36" width="42" height="5" rx="2.5" fill="#E39784" />
+      <rect x="10" y="48" width="36" height="5" rx="2.5" fill="#E39784" />
+    </g>
+
+    <!-- Lower Right Glowing Pie-Chart Card -->
+    <g transform="translate(396, 416) rotate(12)" filter="url(#card-glow)">
+      <rect x="0" y="0" width="84" height="52" rx="10" fill="url(#card-glow-grad)" />
+      <circle cx="24" cy="26" r="13" fill="#F0B17A" />
+      <path d="M 24 26 L 24 13 A 13 13 0 0 1 36 21 Z" fill="#FFF7EC" />
+      <rect x="44" y="18" width="26" height="5" rx="2.5" fill="#E3AE88" />
+      <rect x="44" y="29" width="20" height="5" rx="2.5" fill="#E3AE88" />
+    </g>
+  </g>
+</svg>
+

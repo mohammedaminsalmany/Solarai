@@ -1,0 +1,176 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <!-- Rounded square app icon mask -->
+    <clipPath id="icon-clip">
+      <rect x="0" y="0" width="512" height="512" rx="115" ry="115" />
+    </clipPath>
+
+    <!-- Original coral/peach top background gradient -->
+    <linearGradient id="bg-grad" x1="0%" y1="0%" x2="0%" y2="55%">
+      <stop offset="0%" stop-color="#FF8364" />
+      <stop offset="100%" stop-color="#FF6D4D" />
+    </linearGradient>
+
+    <!-- Original dark espresso-to-mahogany head gradient -->
+    <linearGradient id="head-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0E0505" />
+      <stop offset="48%" stop-color="#1E0807" />
+      <stop offset="85%" stop-color="#3B0D0B" />
+      <stop offset="100%" stop-color="#4A110E" />
+    </linearGradient>
+
+    <!-- Subtle warm highlight along the top edge of the hair -->
+    <filter id="hair-glow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="6" flood-color="#FF6D4D" flood-opacity="0.35" />
+    </filter>
+
+    <!-- Original eye / smile gradient -->
+    <linearGradient id="eye-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#E2DADB" />
+    </linearGradient>
+
+    <!-- Subtle laptop screen glow -->
+    <radialGradient id="screen-glow" cx="50%" cy="100%" r="70%">
+      <stop offset="0%" stop-color="#FFF3E0" stop-opacity="0.35" />
+      <stop offset="50%" stop-color="#FFD1B3" stop-opacity="0.12" />
+      <stop offset="100%" stop-color="#FF6D4D" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Laptop metal casing gradient -->
+    <linearGradient id="laptop-lid" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#B0B9C2" />
+      <stop offset="55%" stop-color="#838D96" />
+      <stop offset="100%" stop-color="#586068" />
+    </linearGradient>
+
+    <linearGradient id="laptop-base" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#9CA5AE" />
+      <stop offset="100%" stop-color="#69717A" />
+    </linearGradient>
+
+    <!-- Hand / arm gradient matching original character -->
+    <linearGradient id="hand-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3D1D19" />
+      <stop offset="50%" stop-color="#24100E" />
+      <stop offset="100%" stop-color="#160605" />
+    </linearGradient>
+
+    <!-- Depth shadows -->
+    <filter id="face-shadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#000000" flood-opacity="0.45" />
+    </filter>
+
+    <filter id="laptop-shadow" x="-20%" y="-20%" width="145%" height="145%">
+      <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#000000" flood-opacity="0.52" />
+    </filter>
+  </defs>
+
+  <g clip-path="url(#icon-clip)">
+    <!-- Original Coral Background -->
+    <rect x="0" y="0" width="512" height="512" fill="url(#bg-grad)" />
+
+    <!-- Original Character Silhouette & Hair Tuft -->
+    <path
+      d="M -10 218
+         C 35 162, 102 126, 178 122
+         C 182 88, 198 44, 232 42
+         C 256 41, 270 60, 272 78
+         C 286 68, 308 66, 326 84
+         C 340 99, 344 124, 344 148
+         C 418 164, 474 198, 522 252
+         L 522 522
+         L -10 522
+         Z"
+      fill="url(#head-grad)"
+      filter="url(#hair-glow)"
+    />
+
+    <!-- Subtle Glow Reflected from Laptop Screen onto Face -->
+    <ellipse cx="256" cy="360" rx="180" ry="120" fill="url(#screen-glow)" />
+
+    <!-- Original Facial Features (Looking down at laptop) -->
+    <g filter="url(#face-shadow)">
+      <!-- Left Eye (half-moon) -->
+      <path
+        d="M 88 268
+           C 84 260, 92 252, 104 252
+           L 198 252
+           C 210 252, 218 260, 214 270
+           C 206 306, 180 328, 148 328
+           C 118 328, 94 302, 88 268
+           Z"
+        fill="url(#eye-grad)"
+      />
+
+      <!-- Right Eye (half-moon) -->
+      <path
+        d="M 298 270
+           C 294 260, 302 252, 314 252
+           L 408 252
+           C 420 252, 428 260, 424 268
+           C 418 302, 394 328, 364 328
+           C 332 328, 306 306, 298 270
+           Z"
+        fill="url(#eye-grad)"
+      />
+
+      <!-- Original Small Smile -->
+      <path
+        d="M 236 312
+           C 238 328, 274 328, 276 312"
+        fill="none"
+        stroke="url(#eye-grad)"
+        stroke-width="16"
+        stroke-linecap="round"
+      />
+    </g>
+
+    <!-- Character Hands Typing Behind the Laptop -->
+    <g filter="url(#laptop-shadow)">
+      <!-- Left Hand peeking over left side of keyboard -->
+      <path
+        d="M 118 386
+           C 122 362, 148 352, 168 362
+           C 182 370, 186 388, 180 404
+           Z"
+        fill="url(#hand-grad)"
+      />
+      <path d="M 134 364 C 148 358, 164 362, 172 374" fill="none" stroke="#6E433B" stroke-width="3.5" stroke-linecap="round" opacity="0.45" />
+
+      <!-- Right Hand peeking over right side of keyboard -->
+      <path
+        d="M 394 386
+           C 390 362, 364 352, 344 362
+           C 330 370, 326 388, 332 404
+           Z"
+        fill="url(#hand-grad)"
+      />
+      <path d="M 378 364 C 364 358, 348 362, 340 374" fill="none" stroke="#6E433B" stroke-width="3.5" stroke-linecap="round" opacity="0.45" />
+    </g>
+
+    <!-- Open Laptop Facing Character (Back of Lid Facing Camera) -->
+    <g filter="url(#laptop-shadow)">
+      <!-- Laptop Base Edge -->
+      <path
+        d="M 102 478
+           L 410 478
+           C 418 478, 424 484, 422 490
+           C 420 496, 412 500, 402 500
+           L 110 500
+           C 100 500, 92 496, 90 490
+           C 88 484, 94 478, 102 478
+           Z"
+        fill="url(#laptop-base)"
+      />
+
+      <!-- Laptop Lid (Sleek Aluminum Back) -->
+      <rect x="116" y="346" width="280" height="140" rx="16" fill="url(#laptop-lid)" />
+      <!-- Subtle top chamfer highlight -->
+      <path d="M 134 348 L 378 348" stroke="#E0E6EB" stroke-width="2.5" stroke-linecap="round" opacity="0.6" />
+      <!-- Minimal glowing solar emblem on back of laptop -->
+      <circle cx="256" cy="416" r="14" fill="#FF8364" opacity="0.9" />
+      <circle cx="256" cy="416" r="21" fill="none" stroke="#FFE5D4" stroke-width="2" opacity="0.5" />
+    </g>
+  </g>
+</svg>

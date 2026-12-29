@@ -1,0 +1,96 @@
+<symbol id="ic-mark" viewBox="0 0 512 512">
+  <defs>
+    <!-- Rounded square app icon mask -->
+    <clipPath id="mark-clip">
+      <rect x="0" y="0" width="512" height="512" rx="115" ry="115" />
+    </clipPath>
+
+    <!-- Coral/peach top background gradient -->
+    <linearGradient id="mark-bg" x1="0%" y1="0%" x2="0%" y2="55%">
+      <stop offset="0%" stop-color="#FF8364" />
+      <stop offset="100%" stop-color="#FF6D4D" />
+    </linearGradient>
+
+    <!-- Dark espresso-to-mahogany head gradient -->
+    <linearGradient id="mark-head" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0E0505" />
+      <stop offset="48%" stop-color="#1E0807" />
+      <stop offset="85%" stop-color="#3B0D0B" />
+      <stop offset="100%" stop-color="#4A110E" />
+    </linearGradient>
+
+    <!-- Subtle warm highlight along the top edge of the hair -->
+    <filter id="mark-glow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="6" flood-color="#FF6D4D" flood-opacity="0.35" />
+    </filter>
+
+    <!-- Eye gradient -->
+    <linearGradient id="mark-eye" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#E2DADB" />
+    </linearGradient>
+
+    <!-- Subtle depth shadow for eyes and smile -->
+    <filter id="mark-face" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#000000" flood-opacity="0.45" />
+    </filter>
+  </defs>
+
+  <g clip-path="url(#mark-clip)">
+    <!-- Coral Background -->
+    <rect x="0" y="0" width="512" height="512" fill="url(#mark-bg)" />
+
+    <!-- Character Silhouette & Hair Tuft -->
+    <path
+      d="M -10 218
+         C 35 162, 102 126, 178 122
+         C 182 88, 198 44, 232 42
+         C 256 41, 270 60, 272 78
+         C 286 68, 308 66, 326 84
+         C 340 99, 344 124, 344 148
+         C 418 164, 474 198, 522 252
+         L 522 522
+         L -10 522
+         Z"
+      fill="url(#mark-head)"
+      filter="url(#mark-glow)"
+    />
+
+    <!-- Facial Features -->
+    <g filter="url(#mark-face)">
+      <!-- Left Eye (half-moon) -->
+      <path
+        d="M 88 308
+           C 84 300, 92 292, 104 292
+           L 198 292
+           C 210 292, 218 300, 214 310
+           C 206 346, 180 368, 148 368
+           C 118 368, 94 342, 88 308
+           Z"
+        fill="url(#mark-eye)"
+      />
+
+      <!-- Right Eye (half-moon) -->
+      <path
+        d="M 298 310
+           C 294 300, 302 292, 314 292
+           L 408 292
+           C 420 292, 428 300, 424 308
+           C 418 342, 394 368, 364 368
+           C 332 368, 306 346, 298 310
+           Z"
+        fill="url(#mark-eye)"
+      />
+
+      <!-- Small Smile -->
+      <path
+        d="M 236 355
+           C 238 372, 274 372, 276 355"
+        fill="none"
+        stroke="url(#mark-eye)"
+        stroke-width="17"
+        stroke-linecap="round"
+      />
+    </g>
+  </g>
+</symbol>

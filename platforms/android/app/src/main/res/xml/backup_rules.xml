@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Solar 3.4.6 — legacy Auto Backup rules for Android 8–11 (API 26–30), wired via
+     android:fullBackupContent. Defense in depth on top of android:allowBackup="false":
+     no app data may leave this device through Google's backup service. (Cache and WebView
+     data are never backed up by the platform; the app_webview folder is also excluded
+     explicitly below.) -->
+<full-backup-content>
+    <exclude domain="root" path="." />
+    <exclude domain="file" path="." />
+    <exclude domain="database" path="." />
+    <exclude domain="sharedpref" path="." />
+    <exclude domain="external" path="." />
+    <!-- Named private data, excluded explicitly as well. -->
+    <exclude domain="file" path="darlex_data.json" />
+    <exclude domain="file" path="reports" />
+    <exclude domain="file" path="attachments" />
+    <exclude domain="file" path="generated" />
+    <exclude domain="root" path="app_webview" />
+    <exclude domain="root" path="cache" />
+</full-backup-content>

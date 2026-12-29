@@ -1,0 +1,142 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="Solar.Desktop.App"
+             RequestedThemeVariant="Light">
+  <Application.Resources>
+    <SolidColorBrush x:Key="SolarText" Color="#111111"/>
+    <SolidColorBrush x:Key="SolarCoralSoft" Color="#FFEBE5"/>
+    <SolidColorBrush x:Key="SolarCoral" Color="#FF6D4D"/>
+    <SolidColorBrush x:Key="SolarBg" Color="#FAF9F6"/>
+    <SolidColorBrush x:Key="SolarSurface" Color="#FFFFFF"/>
+  </Application.Resources>
+  <Application.Styles>
+    <FluentTheme />
+
+    <!-- Solar buttons: flat pill with a single template -->
+    <Style Selector="Button.solar">
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Border Name="bd" Background="{TemplateBinding Background}" CornerRadius="{TemplateBinding CornerRadius}"
+                  Padding="{TemplateBinding Padding}" BorderBrush="{TemplateBinding BorderBrush}"
+                  BorderThickness="{TemplateBinding BorderThickness}">
+            <!-- 4.5.0 — transitions.dev-style tactile feedback: opacity/colour ease only, never movement -->
+            <Border.Transitions>
+              <Transitions>
+                <DoubleTransition Property="Opacity" Duration="0:0:0.12"/>
+                <BrushTransition Property="Background" Duration="0:0:0.12"/>
+                <BrushTransition Property="BorderBrush" Duration="0:0:0.12"/>
+              </Transitions>
+            </Border.Transitions>
+            <ContentPresenter Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}"
+                              HorizontalAlignment="Center" VerticalAlignment="Center"/>
+          </Border>
+        </ControlTemplate>
+      </Setter>
+    </Style>
+    <Style Selector="Button.solar:pointerover /template/ Border#bd">
+      <Setter Property="Opacity" Value="0.86"/>
+    </Style>
+    <!-- 5.5.0 — CTA polish (cta.gallery): primary coral pills carry a subtle inner top-highlight
+         sheen (paint only — no border, no shadow, zero movement on hover). -->
+    <Style Selector="Button.cta">
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Border Name="bd" Background="{TemplateBinding Background}" CornerRadius="{TemplateBinding CornerRadius}"
+                  Padding="{TemplateBinding Padding}" BorderBrush="{TemplateBinding BorderBrush}"
+                  BorderThickness="{TemplateBinding BorderThickness}" ClipToBounds="True">
+            <Border.Transitions>
+              <Transitions>
+                <DoubleTransition Property="Opacity" Duration="0:0:0.12"/>
+                <BrushTransition Property="Background" Duration="0:0:0.12"/>
+              </Transitions>
+            </Border.Transitions>
+            <Grid>
+              <Border Name="sheen" IsHitTestVisible="False" CornerRadius="{TemplateBinding CornerRadius}">
+                <Border.Background>
+                  <LinearGradientBrush StartPoint="0%,0%" EndPoint="0%,100%">
+                    <GradientStop Color="#3DFFFFFF" Offset="0"/>
+                    <GradientStop Color="#00FFFFFF" Offset="0.52"/>
+                    <GradientStop Color="#14FFFFFF" Offset="1"/>
+                  </LinearGradientBrush>
+                </Border.Background>
+              </Border>
+              <ContentPresenter Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}"
+                                HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Grid>
+          </Border>
+        </ControlTemplate>
+      </Setter>
+    </Style>
+    <Style Selector="Button.cta:pointerover /template/ Border#bd">
+      <Setter Property="Opacity" Value="0.86"/>
+    </Style>
+    <Style Selector="Button.cta:pressed /template/ Border#bd">
+      <Setter Property="Opacity" Value="0.70"/>
+    </Style>
+    <Style Selector="Button.cta:disabled">
+      <Setter Property="Opacity" Value="0.45"/>
+    </Style>
+    <!-- 4.4.0 — Windows 11 caption buttons: hover is a pure background tint (no dimming, no movement) -->
+    <Style Selector="Button.caption:pointerover /template/ Border#bd">
+      <Setter Property="Opacity" Value="1"/>
+    </Style>
+    <Style Selector="Button.caption:pressed /template/ Border#bd">
+      <Setter Property="Opacity" Value="0.9"/>
+    </Style>
+    <Style Selector="Button.solar:pressed /template/ Border#bd">
+      <Setter Property="Opacity" Value="0.70"/>
+    </Style>
+    <Style Selector="Button.solar:disabled">
+      <Setter Property="Opacity" Value="0.45"/>
+    </Style>
+
+    <!-- Pill switch + segment toggles -->
+    <Style Selector="ToggleButton.pill">
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Border Background="{TemplateBinding Background}" CornerRadius="15" Width="64" Height="28" Padding="3">
+            <Border Width="38.5" Height="23.5" CornerRadius="12" Background="#FFFFFF" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                     VerticalAlignment="Center"/>
+          </Border>
+        </ControlTemplate>
+      </Setter>
+    </Style>
+    <Style Selector="ToggleButton.seg">
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Border Background="{TemplateBinding Background}" CornerRadius="16" Padding="{TemplateBinding Padding}">
+            <ContentPresenter Content="{TemplateBinding Content}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+          </Border>
+        </ControlTemplate>
+      </Setter>
+    </Style>
+    <Style Selector="ToggleButton.seg:pointerover /template/ Border">
+      <Setter Property="Opacity" Value="0.85"/>
+    </Style>
+
+    <!-- Flat text boxes -->
+    <Style Selector="TextBox.solar">
+      <Setter Property="BorderThickness" Value="0"/>
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="Foreground" Value="{DynamicResource SolarText}"/>
+      <Setter Property="CaretBrush" Value="{DynamicResource SolarText}"/>
+      <Setter Property="SelectionBrush" Value="{DynamicResource SolarCoralSoft}"/>
+      <Setter Property="CornerRadius" Value="14"/>
+    </Style>
+    <Style Selector="TextBox.solar /template/ Border#PART_BorderElement">
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="BorderThickness" Value="0"/>
+    </Style>
+    <Style Selector="TextBox.solar:pointerover /template/ Border#PART_BorderElement">
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="BorderThickness" Value="0"/>
+    </Style>
+    <Style Selector="TextBox.solar:focus /template/ Border#PART_BorderElement">
+      <Setter Property="BorderThickness" Value="0"/>
+    </Style>
+
+    <Style Selector="ScrollViewer">
+      <Setter Property="Background" Value="Transparent"/>
+    </Style>
+  </Application.Styles>
+</Application>

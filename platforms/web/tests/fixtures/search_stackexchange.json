@@ -1,0 +1,1 @@
+{"items":[{"title":"What's new in Swift 6.4 for migrating a package?","link":"https://stackoverflow.com/questions/79000001/swift-64-migration","body":"<p>Swift 6.4 makes Swift Build the default in Swift Package Manager and adds Subprocess 1.0. Here is how to migrate an existing package.</p>","score":14,"answer_count":2,"creation_date":1798520000}]}

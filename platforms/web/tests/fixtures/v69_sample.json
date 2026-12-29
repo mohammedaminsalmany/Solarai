@@ -1,0 +1,15 @@
+{
+  "project": "Solar Web 6.9.0",
+  "version": "6.9.0",
+  "features": [
+    "universal file recognition",
+    "pure-language cards",
+    "auto i18n"
+  ],
+  "signing": {
+    "algorithm": "ed25519",
+    "keyId": "K-42"
+  },
+  "launchCode": "ORBIT-42",
+  "active": true
+}

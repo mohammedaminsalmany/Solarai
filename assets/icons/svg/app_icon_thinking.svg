@@ -1,0 +1,230 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <!-- Rounded square app icon mask -->
+    <clipPath id="icon-clip">
+      <rect x="0" y="0" width="512" height="512" rx="115" ry="115" />
+    </clipPath>
+
+    <!-- Coral/peach top background gradient -->
+    <linearGradient id="bg-grad" x1="0%" y1="0%" x2="0%" y2="55%">
+      <stop offset="0%" stop-color="#FF8364" />
+      <stop offset="100%" stop-color="#FF6D4D" />
+    </linearGradient>
+
+    <!-- Dark espresso-to-mahogany head gradient -->
+    <linearGradient id="head-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0E0505" />
+      <stop offset="48%" stop-color="#1E0807" />
+      <stop offset="85%" stop-color="#3B0D0B" />
+      <stop offset="100%" stop-color="#4A110E" />
+    </linearGradient>
+
+    <!-- Subtle warm highlight along the top edge of the hair -->
+    <filter id="hair-glow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="6" flood-color="#FF6D4D" flood-opacity="0.35" />
+    </filter>
+
+    <!-- Eye / smile gradient -->
+    <linearGradient id="eye-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#E2DADB" />
+    </linearGradient>
+
+    <!-- Magnifying glass metallic rim gradient -->
+    <linearGradient id="rim-outer-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F2EAE4" />
+      <stop offset="35%" stop-color="#B8A39A" />
+      <stop offset="70%" stop-color="#8C756B" />
+      <stop offset="100%" stop-color="#DFD2C9" />
+    </linearGradient>
+
+    <linearGradient id="rim-inner-grad" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#4A3A34" />
+      <stop offset="50%" stop-color="#CBB9AE" />
+      <stop offset="100%" stop-color="#6B564E" />
+    </linearGradient>
+
+    <!-- Handle gradient -->
+    <linearGradient id="handle-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#3A2824" />
+      <stop offset="50%" stop-color="#5E453E" />
+      <stop offset="100%" stop-color="#241614" />
+    </linearGradient>
+
+    <!-- Hand / arm gradient -->
+    <linearGradient id="hand-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4A2D28" />
+      <stop offset="45%" stop-color="#281210" />
+      <stop offset="100%" stop-color="#170706" />
+    </linearGradient>
+
+    <!-- Lens tint & reflection -->
+    <radialGradient id="lens-tint" cx="45%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.22" />
+      <stop offset="55%" stop-color="#E6D8D3" stop-opacity="0.06" />
+      <stop offset="100%" stop-color="#210B0A" stop-opacity="0.22" />
+    </radialGradient>
+
+    <linearGradient id="lens-glare" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.55" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.0" />
+    </linearGradient>
+
+    <!-- Drop shadows -->
+    <filter id="face-shadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#000000" flood-opacity="0.45" />
+    </filter>
+
+    <filter id="glass-shadow" x="-20%" y="-20%" width="150%" height="150%">
+      <feDropShadow dx="-4" dy="10" stdDeviation="8" flood-color="#000000" flood-opacity="0.55" />
+    </filter>
+
+    <filter id="hand-shadow" x="-20%" y="-20%" width="150%" height="150%">
+      <feDropShadow dx="-2" dy="6" stdDeviation="7" flood-color="#000000" flood-opacity="0.6" />
+    </filter>
+
+    <!-- Clip path for lens interior -->
+    <clipPath id="lens-clip">
+      <circle cx="386" cy="306" r="82" />
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#icon-clip)">
+    <!-- Coral Background -->
+    <rect x="0" y="0" width="512" height="512" fill="url(#bg-grad)" />
+
+    <!-- Character Silhouette & Hair Tuft -->
+    <path
+      d="M -10 218
+         C 35 162, 102 126, 178 122
+         C 182 88, 198 44, 232 42
+         C 256 41, 270 60, 272 78
+         C 286 68, 308 66, 326 84
+         C 340 99, 344 124, 344 148
+         C 418 164, 474 198, 522 252
+         L 522 522
+         L -10 522
+         Z"
+      fill="url(#head-grad)"
+      filter="url(#hair-glow)"
+    />
+
+    <!-- Facial Features (Left Eye & Smile) -->
+    <g filter="url(#face-shadow)">
+      <!-- Left Eye (half-moon) -->
+      <path
+        d="M 74 308
+           C 70 300, 78 292, 90 292
+           L 196 292
+           C 208 292, 216 300, 212 310
+           C 204 346, 176 368, 142 368
+           C 110 368, 82 342, 74 308
+           Z"
+        fill="url(#eye-grad)"
+      />
+
+      <!-- Small Smile -->
+      <path
+        d="M 226 355
+           C 228 372, 266 372, 268 355"
+        fill="none"
+        stroke="url(#eye-grad)"
+        stroke-width="17"
+        stroke-linecap="round"
+      />
+    </g>
+
+    <!-- Magnified Right Eye (slightly enlarged & shifted inside lens) -->
+    <g clip-path="url(#lens-clip)">
+      <path
+        d="M 310 306
+           C 306 296, 314 288, 328 288
+           L 442 288
+           C 454 288, 462 296, 458 308
+           C 450 348, 420 374, 384 374
+           C 348 374, 318 346, 310 306
+           Z"
+        fill="url(#eye-grad)"
+      />
+    </g>
+
+    <!-- Magnifying Glass & Handle -->
+    <g filter="url(#glass-shadow)">
+      <!-- Metallic Neck Connector -->
+      <g transform="rotate(18 354 398)">
+        <rect x="342" y="382" width="24" height="32" rx="4" fill="url(#rim-outer-grad)" />
+        <rect x="339" y="408" width="30" height="8" rx="3" fill="url(#rim-inner-grad)" />
+        <!-- Handle extending down -->
+        <rect x="340" y="416" width="28" height="120" rx="10" fill="url(#handle-grad)" />
+        <!-- Handle subtle rim highlight -->
+        <rect x="345" y="418" width="4" height="114" rx="2" fill="#FFFFFF" opacity="0.16" />
+      </g>
+
+      <!-- Lens Glass Interior -->
+      <circle cx="386" cy="306" r="82" fill="url(#lens-tint)" />
+
+      <!-- Top Curved Lens Reflection -->
+      <g clip-path="url(#lens-clip)">
+        <path
+          d="M 316 266
+             C 340 230, 408 220, 454 252
+             C 430 242, 366 244, 324 278
+             Z"
+          fill="url(#lens-glare)"
+        />
+        <ellipse
+          cx="362"
+          cy="256"
+          rx="28"
+          ry="11"
+          transform="rotate(-18 362 256)"
+          fill="#FFFFFF"
+          opacity="0.32"
+        />
+      </g>
+
+      <!-- Outer Beveled Metallic Frame -->
+      <circle
+        cx="386"
+        cy="306"
+        r="86"
+        fill="none"
+        stroke="url(#rim-outer-grad)"
+        stroke-width="14"
+      />
+      <!-- Inner Beveled Ring Detail -->
+      <circle
+        cx="386"
+        cy="306"
+        r="79"
+        fill="none"
+        stroke="url(#rim-inner-grad)"
+        stroke-width="3"
+      />
+    </g>
+
+    <!-- Character Hand Holding Handle -->
+    <g filter="url(#hand-shadow)">
+      <!-- Forearm / Hand Base -->
+      <path
+        d="M 294 522
+           C 292 480, 304 440, 336 432
+           C 362 426, 384 440, 402 464
+           C 420 486, 434 504, 444 522
+           Z"
+        fill="url(#hand-grad)"
+      />
+      <!-- Subtle warm rim highlight on top edge of hand -->
+      <path
+        d="M 304 470
+           C 312 444, 332 434, 356 434
+           C 374 434, 388 446, 398 462"
+        fill="none"
+        stroke="#785046"
+        stroke-width="3.5"
+        stroke-linecap="round"
+        opacity="0.4"
+      />
+    </g>
+  </g>
+</svg>

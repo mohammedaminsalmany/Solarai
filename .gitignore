@@ -1,0 +1,31 @@
+# Build output & caches
+.gradle/
+.kotlin/
+build/
+bin/
+obj/
+tmp/
+node_modules/
+__pycache__/
+*.pyc
+*.class
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+*.user
+
+# Local SDK paths and signing secrets — never commit these
+local.properties
+*.jks
+*.keystore
+key.properties
+keypass.txt
+.env
+.env.*
+
+# Local web/chromeos build outputs
+platforms/web/release-out/
+platforms/chromeos/release-out/

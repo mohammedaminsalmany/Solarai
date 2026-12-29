@@ -1,0 +1,232 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <!-- Rounded square app icon mask -->
+    <clipPath id="icon-clip">
+      <rect x="0" y="0" width="512" height="512" rx="115" ry="115" />
+    </clipPath>
+
+    <!-- Original coral/peach top background gradient -->
+    <linearGradient id="bg-grad" x1="0%" y1="0%" x2="0%" y2="55%">
+      <stop offset="0%" stop-color="#FF8364" />
+      <stop offset="100%" stop-color="#FF6D4D" />
+    </linearGradient>
+
+    <!-- Original dark espresso-to-mahogany head gradient -->
+    <linearGradient id="head-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0E0505" />
+      <stop offset="48%" stop-color="#1E0807" />
+      <stop offset="85%" stop-color="#3B0D0B" />
+      <stop offset="100%" stop-color="#4A110E" />
+    </linearGradient>
+
+    <!-- Subtle warm highlight along the top edge of the hair -->
+    <filter id="hair-glow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="6" flood-color="#FF6D4D" flood-opacity="0.35" />
+    </filter>
+
+    <!-- Eye / smile gradient -->
+    <linearGradient id="eye-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#E2DADB" />
+    </linearGradient>
+
+    <!-- Beret gradient -->
+    <linearGradient id="beret-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4D4444" />
+      <stop offset="45%" stop-color="#2B2424" />
+      <stop offset="100%" stop-color="#171212" />
+    </linearGradient>
+
+    <!-- Wood easel & brush handle gradient -->
+    <linearGradient id="wood-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#C98A55" />
+      <stop offset="50%" stop-color="#9A5C30" />
+      <stop offset="100%" stop-color="#693A1A" />
+    </linearGradient>
+
+    <!-- Raw canvas back & wooden stretcher bar gradients -->
+    <linearGradient id="canvas-back-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#EFE4D2" />
+      <stop offset="100%" stop-color="#D7C3A5" />
+    </linearGradient>
+
+    <linearGradient id="stretcher-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#D8B384" />
+      <stop offset="100%" stop-color="#B08454" />
+    </linearGradient>
+
+    <!-- Wooden palette gradient -->
+    <linearGradient id="palette-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E0AE7E" />
+      <stop offset="60%" stop-color="#BD814F" />
+      <stop offset="100%" stop-color="#8F592E" />
+    </linearGradient>
+
+    <!-- Hand / arm gradient -->
+    <linearGradient id="hand-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4A2B26" />
+      <stop offset="50%" stop-color="#26110E" />
+      <stop offset="100%" stop-color="#160605" />
+    </linearGradient>
+
+    <!-- Drop shadows -->
+    <filter id="face-shadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#000000" flood-opacity="0.45" />
+    </filter>
+
+    <filter id="prop-shadow" x="-20%" y="-20%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="8" stdDeviation="7" flood-color="#000000" flood-opacity="0.52" />
+    </filter>
+  </defs>
+
+  <g clip-path="url(#icon-clip)">
+    <!-- Original Coral Background -->
+    <rect x="0" y="0" width="512" height="512" fill="url(#bg-grad)" />
+
+    <!-- Original Character Silhouette & Hair Tuft -->
+    <path
+      d="M -10 218
+         C 35 162, 102 126, 178 122
+         C 182 88, 198 44, 232 42
+         C 256 41, 270 60, 272 78
+         C 286 68, 308 66, 326 84
+         C 340 99, 344 124, 344 148
+         C 418 164, 474 198, 522 252
+         L 522 522
+         L -10 522
+         Z"
+      fill="url(#head-grad)"
+      filter="url(#hair-glow)"
+    />
+
+    <!-- Painter Beret (Tilted on Upper Left) -->
+    <g transform="translate(116, 118) rotate(-22)" filter="url(#prop-shadow)">
+      <ellipse cx="0" cy="0" rx="86" ry="38" fill="url(#beret-grad)" />
+      <path d="M -68 -8 C -44 -34, 40 -34, 68 -8" fill="none" stroke="#6B6060" stroke-width="3" opacity="0.45" />
+      <path d="M -2 -34 C -4 -48, -10 -56, -14 -58" fill="none" stroke="#2B2424" stroke-width="9" stroke-linecap="round" />
+      <path d="M -62 20 C -20 34, 20 34, 62 20" fill="none" stroke="#120D0D" stroke-width="8" stroke-linecap="round" />
+    </g>
+
+    <!-- Happy Painting Eyes & Smile -->
+    <g filter="url(#face-shadow)">
+      <!-- Left Happy Eye -->
+      <path
+        d="M 104 276
+           C 110 236, 140 214, 174 218
+           C 202 222, 222 246, 224 276
+           C 204 260, 180 256, 158 260
+           C 138 264, 120 272, 104 276
+           Z"
+        fill="url(#eye-grad)"
+      />
+      <!-- Right Happy Eye -->
+      <path
+        d="M 294 266
+           C 298 228, 326 206, 358 210
+           C 386 214, 406 238, 408 268
+           C 388 252, 366 248, 344 252
+           C 324 256, 308 262, 294 266
+           Z"
+        fill="url(#eye-grad)"
+      />
+      <!-- Small Smile -->
+      <path
+        d="M 232 288
+           C 238 304, 274 304, 280 288"
+        fill="none"
+        stroke="url(#eye-grad)"
+        stroke-width="15"
+        stroke-linecap="round"
+      />
+    </g>
+
+    <!-- Small Paint Smudge on Cheek -->
+    <g transform="translate(114, 308) rotate(12)">
+      <ellipse cx="0" cy="0" rx="14" ry="8" fill="#FF73A1" />
+      <circle cx="-14" cy="-4" r="5" fill="#FFD166" />
+      <circle cx="16" cy="8" r="4" fill="#FFD166" />
+    </g>
+
+    <!-- Paint Cup at Bottom Center-Left -->
+    <g transform="translate(186, 464)" filter="url(#prop-shadow)">
+      <path d="M -26 0 L -22 48 L 22 48 L 26 0 Z" fill="#C98D5B" />
+      <ellipse cx="0" cy="0" rx="26" ry="9" fill="#8C532A" />
+      <ellipse cx="0" cy="2" rx="21" ry="6" fill="#FF6D4D" />
+      <path d="M 14 4 C 14 14, 20 18, 22 10 Z" fill="#FF9F68" />
+    </g>
+
+    <!-- Artist's Wooden Palette (Lower Right, angled toward character) -->
+    <g transform="translate(432, 396) rotate(-14)" filter="url(#prop-shadow)">
+      <path
+        d="M -68 -10
+           C -64 -48, -12 -64, 34 -52
+           C 72 -42, 88 -10, 74 22
+           C 62 48, 22 60, -18 52
+           C -34 48, -38 32, -26 24
+           C -14 16, -24 6, -42 12
+           C -58 18, -70 8, -68 -10
+           Z"
+        fill="url(#palette-grad)"
+      />
+      <ellipse cx="-26" cy="-14" rx="11" ry="8" fill="#1E0807" />
+      <circle cx="6" cy="-32" r="10" fill="#FF6D4D" />
+      <circle cx="40" cy="-26" r="10" fill="#C77DFF" />
+      <circle cx="52" cy="4" r="10" fill="#4CC9F0" />
+      <circle cx="32" cy="32" r="10" fill="#FFD166" />
+      <circle cx="2" cy="34" r="9" fill="#FFFFFF" />
+    </g>
+
+    <!-- Wooden Easel & Canvas Back (Facing Character, showing wooden stretcher bars to camera) -->
+    <g filter="url(#prop-shadow)">
+      <!-- Canvas Back Frame (Raw Canvas & Stretcher Bars) -->
+      <g transform="translate(296, 306) skewY(-8)">
+        <!-- Back of raw canvas cloth -->
+        <rect x="0" y="0" width="144" height="150" rx="5" fill="url(#canvas-back-grad)" />
+        <!-- Wooden Stretcher Bar Perimeter Frame -->
+        <rect x="0" y="0" width="144" height="150" rx="5" fill="none" stroke="url(#stretcher-grad)" stroke-width="18" />
+        <!-- Inner Bevel Line -->
+        <rect x="9" y="9" width="126" height="132" fill="none" stroke="#9D7246" stroke-width="2" opacity="0.55" />
+        <!-- Cross Center Stretcher Bar -->
+        <rect x="9" y="68" width="126" height="14" fill="url(#stretcher-grad)" />
+      </g>
+
+      <!-- Easel Back Frame / Support Legs (in front of the canvas back) -->
+      <!-- Left Back Leg -->
+      <rect x="316" y="290" width="16" height="232" rx="4" transform="rotate(14 324 400)" fill="url(#wood-grad)" />
+      <!-- Right Back Leg -->
+      <rect x="406" y="290" width="16" height="232" rx="4" transform="rotate(-14 414 400)" fill="url(#wood-grad)" />
+      <!-- Center Rear Spine Support -->
+      <rect x="366" y="266" width="16" height="252" rx="4" fill="#A86839" />
+      <!-- Horizontal Cross Brace -->
+      <rect x="330" y="346" width="88" height="14" rx="3" fill="#8C532A" />
+      <!-- Lower Shelf Ledge -->
+      <rect x="288" y="450" width="162" height="16" rx="4" transform="skewY(-8)" fill="#8C532A" />
+    </g>
+
+    <!-- Hand Holding Paintbrush Reaching Toward the Front of the Canvas -->
+    <g filter="url(#prop-shadow)">
+      <g transform="translate(158, 368) rotate(22)">
+        <!-- Brush Handle -->
+        <path d="M -96 -6 L 56 -11 L 56 11 L -96 6 Z" fill="url(#wood-grad)" />
+        <!-- Metal Ferrule -->
+        <rect x="54" y="-11" width="28" height="22" rx="3" fill="#CFC8C4" />
+        <!-- Bristles with Warm Paint -->
+        <path d="M 82 -11 C 102 -12, 122 -4, 134 2 C 118 14, 98 16, 82 11 Z" fill="#4A342A" />
+        <path d="M 106 -5 C 120 -2, 130 2, 134 2 C 122 10, 112 11, 102 8 Z" fill="#FF6D4D" />
+        <path d="M 118 0 C 126 1, 131 2, 134 2 C 128 6, 122 8, 116 7 Z" fill="#FFD166" />
+      </g>
+
+      <!-- Character Hand / Arm Gripping Brush -->
+      <path
+        d="M 28 398
+           C 38 430, 88 456, 136 446
+           C 162 440, 178 418, 172 396
+           C 166 376, 144 368, 122 374
+           C 96 382, 74 398, 52 384
+           Z"
+        fill="url(#hand-grad)"
+      />
+      <path d="M 116 378 C 138 370, 162 376, 168 394" fill="none" stroke="#6B423A" stroke-width="3.5" stroke-linecap="round" opacity="0.45" />
+    </g>
+  </g>
+</svg>

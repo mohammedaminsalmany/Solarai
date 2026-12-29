@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Solar — Private, Thoughtful AI</title>
+  <meta name="application-version" content="7.1.0" />
+  <meta name="description" content="Solar is a private, thoughtful AI assistant with live web search, image and file recognition, voice input, news, ideas, tasks, and coding — built for web and every device." />
+  <!-- 6.8.0 — social link preview card (Open Graph + X/Twitter): 1200×630 og-image.png sits beside index.html -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Solar" />
+  <meta property="og:title" content="Solar — Private, Thoughtful AI" />
+  <meta property="og:description" content="Live answers, 19-engine web search, image & file recognition, voice input, news, ideas, tasks, and coding in one calm, private interface." />
+  <meta property="og:image" content="./og-image.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Solar — Private, Thoughtful AI assistant preview card" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Solar — Private, Thoughtful AI" />
+  <meta name="twitter:description" content="Live answers, 19-engine web search, image & file recognition, voice input, news, ideas, tasks, and coding in one calm, private interface." />
+  <meta name="twitter:image" content="./og-image.png" />
+  <meta name="twitter:image:alt" content="Solar — Private, Thoughtful AI assistant preview card" />
+  <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0A0A0C" media="(prefers-color-scheme: dark)" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Solar" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <!-- 7.0.0 — sync the theme + launch backdrop before CSS paints (zero flash). The UI is always English (lang="en" dir="ltr"). -->
+  <script>
+    (function () {
+      try {
+        var raw = localStorage.getItem('solar-web-7.1.0') || localStorage.getItem('solar-web-7.0.0') || localStorage.getItem('solar-web-6.9.0') || localStorage.getItem('solar-web-6.8.0') || localStorage.getItem('solar-web-6.7.0');
+        var st = raw ? JSON.parse(raw) : null;
+        var t = (st && st.theme) || 'system';
+        var dark = t === 'dark' || (t === 'system' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+        document.documentElement.style.backgroundColor = dark ? '#0A0A0C' : '#FFFFFF';
+        if (st && st.settings && st.settings.reduceMotion) document.documentElement.dataset.reduceMotion = '1';
+      } catch (e) {}
+      document.documentElement.lang = 'en';
+      document.documentElement.dir = 'ltr';
+    })();
+  </script>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/png" href="assets/icons/favicon-32.png" />
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" />
+  <link rel="stylesheet" href="styles/app.css" />
+</head>
+<body data-layout="desktop" data-view="chat">
+  <!-- 6.8.0 — launch motion logo: shown on every fresh load (mobile + desktop) before Welcome / Chat -->
+  <div id="launch-splash" data-splash-state="run" aria-hidden="true">
+    <div class="ls-halo" aria-hidden="true"></div>
+    <div class="ls-stage">
+      <div class="ls-mark-wrap">
+        <svg class="ls-ring" viewBox="0 0 132 132" aria-hidden="true">
+          <circle class="ls-ring-track" cx="66" cy="66" r="63" />
+          <circle class="ls-ring-sweep" cx="66" cy="66" r="63" />
+        </svg>
+        <div class="ls-mark"><img id="ls-emblem" src="assets/icons/app_icon.svg" width="92" height="92" alt="" draggable="false" /></div>
+      </div>
+      <div class="ls-word">Solar</div>
+      <div class="ls-tag" data-i18n="app.tagline">Private, thoughtful AI</div>
+    </div>
+  </div>
+
+  <div id="app">
+    <!-- Desktop top header -->
+    <header id="topbar-desk" class="topbar-desk">
+      <div class="brand-slot"><span class="brand" data-i18n="app.brand">Solar</span></div>
+      <div class="topbar-right">
+        <button id="anon-btn-desk" class="icon-btn anon-btn" type="button" title="Anonymous chat" aria-label="Anonymous chat" data-i18n-title="app.anon" data-i18n-aria="app.anon"></button>
+      </div>
+    </header>
+
+    <!-- Desktop 64px flush rail -->
+    <aside id="rail" class="rail" aria-label="Main navigation" data-i18n-aria="app.mainNav">
+      <div class="rail-top">
+        <button class="rail-new" type="button" data-act="new-chat" title="New chat" aria-label="New chat" data-i18n-title="app.newChat" data-i18n-aria="app.newChat"></button>
+        <button class="rail-btn" type="button" data-nav="chat" title="Chat" aria-label="Chat" data-i18n-title="nav.chat" data-i18n-aria="nav.chat"></button>
+        <button class="rail-btn" type="button" data-nav="explore" title="Explore" aria-label="Explore" data-i18n-title="nav.explore" data-i18n-aria="nav.explore"></button>
+        <button class="rail-btn" type="button" data-nav="ideas" title="Ideas" aria-label="Ideas" data-i18n-title="nav.ideas" data-i18n-aria="nav.ideas"></button>
+        <button class="rail-btn" type="button" data-nav="tasks" title="Tasks" aria-label="Tasks" data-i18n-title="nav.tasks" data-i18n-aria="nav.tasks"></button>
+        <button class="rail-btn" type="button" data-nav="history" title="History" aria-label="History" data-i18n-title="nav.history" data-i18n-aria="nav.history"></button>
+      </div>
+      <div class="rail-bottom">
+        <button class="rail-btn" type="button" data-nav="settings" title="Settings" aria-label="Settings" data-i18n-title="nav.settings" data-i18n-aria="nav.settings"></button>
+      </div>
+    </aside>
+
+    <!-- Mobile header (Android 3.4.7 Chat home chrome: menu circle · Solar mark + status capsule · New chat pen) -->
+    <header id="topbar-mob" class="topbar-mob">
+      <div class="mob-mist" aria-hidden="true"></div>
+      <div class="mob-left">
+        <button id="mob-history" class="mob-circle" type="button" data-nav="history" title="Open chat history and menu" aria-label="Open chat history and menu" data-i18n-title="app.openHistoryMenu" data-i18n-aria="app.openHistoryMenu"></button>
+      </div>
+      <div class="mob-center">
+        <button class="mob-char" id="mob-char" type="button" aria-label="Enter anonymous chat mode" title="Anonymous chat" data-i18n-aria="app.enterAnon" data-i18n-title="app.anon"></button>
+        <div class="mob-capsule" id="mob-capsule"><span class="cap-dot" aria-hidden="true"></span><span class="cap-text" id="mob-capsule-text">Solar</span></div>
+      </div>
+      <div class="mob-right">
+        <button id="mob-new" class="mob-circle" type="button" title="New chat" aria-label="New chat" data-i18n-title="app.newChat" data-i18n-aria="app.newChat"></button>
+      </div>
+    </header>
+
+    <main id="main">
+      <section id="view-chat" class="view view-chat" aria-label="Chat" data-i18n-aria="nav.chat"></section>
+      <section id="view-explore" class="view view-explore" aria-label="Explore" data-i18n-aria="nav.explore"></section>
+      <section id="view-news" class="view view-news" aria-label="News" data-i18n-aria="nav.news"></section>
+      <section id="view-ideas" class="view view-ideas" aria-label="Ideas" data-i18n-aria="nav.ideas"></section>
+      <section id="view-tasks" class="view view-tasks" aria-label="Tasks" data-i18n-aria="nav.tasks"></section>
+      <section id="view-history" class="view view-history" aria-label="History" data-i18n-aria="nav.history"></section>
+      <section id="view-settings" class="view view-settings" aria-label="Settings" data-i18n-aria="nav.settings"></section>
+    </main>
+
+    <!-- Mobile bottom 4-tab bar (Android 3.4.7: icon-only Chat · News · Ideas · Tasks, 54 dp, 28 dp fog, no dot) -->
+    <nav id="tabbar" class="tabbar" aria-label="Tabs" data-i18n-aria="app.tabs">
+      <button class="tab-btn" type="button" data-nav="chat" aria-label="Chat" data-i18n-aria="nav.chat"><span class="tab-ico"></span><span class="tab-lbl sr-only" data-i18n="nav.chat">Chat</span></button>
+      <button class="tab-btn" type="button" data-nav="news" aria-label="News" data-i18n-aria="nav.news"><span class="tab-ico"></span><span class="tab-lbl sr-only" data-i18n="nav.news">News</span></button>
+      <button class="tab-btn" type="button" data-nav="ideas" aria-label="Ideas" data-i18n-aria="nav.ideas"><span class="tab-ico"></span><span class="tab-lbl sr-only" data-i18n="nav.ideas">Ideas</span></button>
+      <button class="tab-btn" type="button" data-nav="tasks" aria-label="Tasks" data-i18n-aria="nav.tasks"><span class="tab-ico"></span><span class="tab-lbl sr-only" data-i18n="nav.tasks">Tasks</span></button>
+    </nav>
+  </div>
+
+  <div id="welcome-root"></div>
+  <div id="studio-root"></div>
+  <div id="sources-root"></div>
+  <div id="notice-root" aria-live="assertive"></div>
+
+  <script defer src="js/data/icons.js"></script>
+  <script defer src="js/data/poses.js"></script>
+  <script defer src="js/data/ideas.js"></script>
+  <script defer src="js/data/news.js"></script>
+  <script defer src="js/data/prompts.js"></script>
+  <script defer src="js/data/i18n.js"></script>
+  <script defer src="js/util.js"></script>
+  <script defer src="js/store.js"></script>
+  <script defer src="js/ui.js"></script>
+  <script defer src="js/services/ai.js"></script>
+  <script defer src="js/services/weather.js"></script>
+  <script defer src="js/services/markets.js"></script>
+  <script defer src="js/services/news.js"></script>
+  <script defer src="js/services/search.js"></script>
+  <script defer src="js/services/vision.js"></script>
+  <script defer src="js/services/images.js"></script>
+  <script defer src="js/services/tts.js"></script>
+  <script defer src="js/services/coding.js"></script>
+  <script defer src="js/views/cards.js"></script>
+  <script defer src="js/views/chat.js"></script>
+  <script defer src="js/views/explore.js"></script>
+  <script defer src="js/views/news.js"></script>
+  <script defer src="js/views/ideas.js"></script>
+  <script defer src="js/views/tasks.js"></script>
+  <script defer src="js/views/history.js"></script>
+  <script defer src="js/views/settings.js"></script>
+  <script defer src="js/views/welcome.js"></script>
+  <script defer src="js/views/studio.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Solar</string>
+    <string name="widget_quickbar_label">Solar Quick Bar</string>
+    <string name="widget_quickbar_desc">Solar character with quick actions: New chat, News, Voice input and Take photo.</string>
+    <string name="widget_usage_label">Solar Daily Usage</string>
+    <string name="widget_usage_desc" formatted="false">Live Daily usage limit card with used %, remaining % and the 4 AM reset, plus New chat and News.</string>
+    <string name="shortcut_new_chat_short">New chat</string>
+    <string name="shortcut_new_chat_long">Start a new chat with Solar</string>
+    <string name="shortcut_news_short">News</string>
+    <string name="shortcut_news_long">Open Solar Daily News</string>
+    <string name="widget_news_label">News</string>
+    <string name="shortcut_voice_short">Voice input</string>
+    <string name="shortcut_voice_long">Start voice input in the composer</string>
+    <string name="shortcut_photo_short">Take photo</string>
+    <string name="shortcut_photo_long">Open Solar camera and take a photo</string>
+</resources>

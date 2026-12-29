@@ -1,0 +1,14 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="Solar.Desktop.Views.UninstallWindow"
+        Width="520" Height="420" CanResize="False"
+        WindowStartupLocation="CenterScreen"
+        SystemDecorations="None"
+        TransparencyLevelHint="Transparent"
+        Background="Transparent"
+        Title="Uninstall Solar"
+        FontFamily="avares://Solar/Assets/Fonts#Instrument Sans, $Default">
+  <Border x:Name="ShellBorder" Margin="12" CornerRadius="26" Background="#FAF9F6" Padding="28" BoxShadow="0 20 60 0 #44000000">
+    <Grid x:Name="Root" RowDefinitions="*"/>
+  </Border>
+</Window>

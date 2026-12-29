@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Solar 3.4.6 — strict transport & trust policy (wired via android:networkSecurityConfig).
+     * Cleartext HTTP is refused globally (cleartextTrafficPermitted="false"); every request
+       must use TLS.
+     * Trust anchors: the device's built-in SYSTEM certificate store only. User-installed CA
+       certificates are NOT trusted — this file declares no user certificate entries.
+     * There is no relaxed debug trust block, so even debuggable builds keep the same strict
+       system-only trust. -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

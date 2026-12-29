@@ -1,0 +1,8 @@
+<Project>
+  <PropertyGroup>
+    <!-- Sandbox build environment has no /etc/passwd; this skips NuGet's username-dependent warning task. -->
+    <DisableWarnForInvalidRestoreProjects>true</DisableWarnForInvalidRestoreProjects>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <NoWarn>$(NoWarn);CS8600;CS8602;CS8603;CS8604;CS8618;CS8625;CS0168;CS0219</NoWarn>
+  </PropertyGroup>
+</Project>

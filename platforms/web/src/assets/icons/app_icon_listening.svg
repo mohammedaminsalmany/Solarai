@@ -1,0 +1,182 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <!-- Rounded square app icon mask -->
+    <clipPath id="icon-clip">
+      <rect x="0" y="0" width="512" height="512" rx="115" ry="115" />
+    </clipPath>
+
+    <!-- Original coral/peach top background gradient -->
+    <linearGradient id="bg-grad" x1="0%" y1="0%" x2="0%" y2="55%">
+      <stop offset="0%" stop-color="#FF8364" />
+      <stop offset="100%" stop-color="#FF6D4D" />
+    </linearGradient>
+
+    <!-- Original dark espresso-to-mahogany head gradient -->
+    <linearGradient id="head-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0E0505" />
+      <stop offset="48%" stop-color="#1E0807" />
+      <stop offset="85%" stop-color="#3B0D0B" />
+      <stop offset="100%" stop-color="#4A110E" />
+    </linearGradient>
+
+    <!-- Subtle warm highlight along the top edge of the hair -->
+    <filter id="hair-glow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="6" flood-color="#FF6D4D" flood-opacity="0.35" />
+    </filter>
+
+    <!-- Original eye / smile gradient -->
+    <linearGradient id="eye-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#E2DADB" />
+    </linearGradient>
+
+    <!-- Hand gradient matching original character -->
+    <linearGradient id="hand-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3D1D19" />
+      <stop offset="45%" stop-color="#24100E" />
+      <stop offset="100%" stop-color="#160605" />
+    </linearGradient>
+
+    <!-- Sound wave glow gradient -->
+    <linearGradient id="wave-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFF7EE" />
+      <stop offset="100%" stop-color="#FFD4BC" />
+    </linearGradient>
+
+    <!-- Subtle depth shadows & glow -->
+    <filter id="face-shadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#000000" flood-opacity="0.45" />
+    </filter>
+
+    <filter id="wave-glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="2" stdDeviation="6" flood-color="#FFE8CC" flood-opacity="0.7" />
+    </filter>
+
+    <filter id="hand-shadow" x="-20%" y="-20%" width="145%" height="145%">
+      <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#000000" flood-opacity="0.52" />
+    </filter>
+  </defs>
+
+  <g clip-path="url(#icon-clip)">
+    <!-- Original Coral Background -->
+    <rect x="0" y="0" width="512" height="512" fill="url(#bg-grad)" />
+
+    <!-- Ambient Sound Waves Radiating Around Him (Left) -->
+    <g fill="none" stroke="url(#wave-grad)" stroke-linecap="round" filter="url(#wave-glow)">
+      <path d="M 104 128 C 76 164, 68 206, 78 248" stroke-width="7" opacity="0.92" />
+      <path d="M 74 102 C 36 150, 26 208, 40 264" stroke-width="6" opacity="0.68" />
+      <path d="M 46 78 C 4 136, -8 208, 8 278" stroke-width="5" opacity="0.42" />
+    </g>
+
+    <!-- Ambient Sound Waves Radiating Around Him (Right) -->
+    <g fill="none" stroke="url(#wave-grad)" stroke-linecap="round" filter="url(#wave-glow)">
+      <path d="M 408 128 C 436 164, 444 206, 434 248" stroke-width="7" opacity="0.92" />
+      <path d="M 438 102 C 476 150, 486 208, 472 264" stroke-width="6" opacity="0.68" />
+      <path d="M 466 78 C 508 136, 520 208, 504 278" stroke-width="5" opacity="0.42" />
+    </g>
+
+    <!-- Floating Subtle Sound Sparkles / Equalizer Dots -->
+    <g fill="#FFF5EA" filter="url(#wave-glow)" opacity="0.85">
+      <circle cx="118" cy="96" r="4.5" />
+      <circle cx="394" cy="96" r="4.5" />
+      <circle cx="446" cy="218" r="3.5" />
+      <circle cx="66" cy="218" r="3.5" />
+    </g>
+
+    <!-- Original Character Silhouette & Hair Tuft -->
+    <path
+      d="M -10 218
+         C 35 162, 102 126, 178 122
+         C 182 88, 198 44, 232 42
+         C 256 41, 270 60, 272 78
+         C 286 68, 308 66, 326 84
+         C 340 99, 344 124, 344 148
+         C 418 164, 474 198, 522 252
+         L 522 522
+         L -10 522
+         Z"
+      fill="url(#head-grad)"
+      filter="url(#hair-glow)"
+    />
+
+    <!-- Original Half-Moon Eyes & Smile (No Pupils) -->
+    <g filter="url(#face-shadow)">
+      <!-- Left Eye (original half-moon) -->
+      <path
+        d="M 88 286
+           C 84 278, 92 270, 104 270
+           L 198 270
+           C 210 270, 218 278, 214 288
+           C 206 324, 180 346, 148 346
+           C 118 346, 94 320, 88 286
+           Z"
+        fill="url(#eye-grad)"
+      />
+
+      <!-- Right Eye (original half-moon) -->
+      <path
+        d="M 298 288
+           C 294 278, 302 270, 314 270
+           L 408 270
+           C 420 270, 428 278, 424 286
+           C 418 320, 394 346, 364 346
+           C 332 346, 306 324, 298 288
+           Z"
+        fill="url(#eye-grad)"
+      />
+
+      <!-- Original Small Smile -->
+      <path
+        d="M 236 333
+           C 238 350, 274 350, 276 333"
+        fill="none"
+        stroke="url(#eye-grad)"
+        stroke-width="17"
+        stroke-linecap="round"
+      />
+    </g>
+
+    <!-- Symmetrical Hands Cupped Slightly Outward in a Listening Pose -->
+    <g filter="url(#hand-shadow)">
+      <!-- Left Hand -->
+      <path
+        d="M 16 408
+           C 34 388, 66 382, 92 396
+           C 114 408, 126 436, 118 468
+           C 110 494, 88 512, 64 522
+           L -6 522
+           C -4 476, -2 428, 16 408
+           Z"
+        fill="url(#hand-grad)"
+      />
+      <path
+        d="M 28 412 C 48 394, 78 392, 98 408"
+        fill="none"
+        stroke="#6E433B"
+        stroke-width="3.5"
+        stroke-linecap="round"
+        opacity="0.45"
+      />
+
+      <!-- Right Hand (Exact Mirror) -->
+      <path
+        d="M 496 408
+           C 478 388, 446 382, 420 396
+           C 398 408, 386 436, 394 468
+           C 402 494, 424 512, 448 522
+           L 518 522
+           C 516 476, 514 428, 496 408
+           Z"
+        fill="url(#hand-grad)"
+      />
+      <path
+        d="M 484 412 C 464 394, 434 392, 414 408"
+        fill="none"
+        stroke="#6E433B"
+        stroke-width="3.5"
+        stroke-linecap="round"
+        opacity="0.45"
+      />
+    </g>
+  </g>
+</svg>

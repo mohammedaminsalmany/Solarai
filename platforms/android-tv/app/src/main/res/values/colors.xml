@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="solar_bg">#0B0B0D</color>
+    <color name="solar_surface">#16161A</color>
+    <color name="solar_surface_high">#202026</color>
+    <color name="solar_accent">#FF6D4D</color>
+    <color name="solar_text">#F5F5F7</color>
+    <color name="solar_user_bubble">#1E3A5F</color>
+    <color name="darlex_accent">#FF6D4D</color>
+</resources>

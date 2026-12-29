@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<rss version="2.0"><channel>
+<title>Bing: Latest Swift release news</title>
+<link>http://www.bing.com/search?q=Latest+Swift+release+news</link>
+<description>Search results</description>
+<item>
+  <title>Apple touts simpler and clearer code with Swift 6.4</title>
+  <link>https://www.infoworld.com/article/swift-6-4-released</link>
+  <description>Apple released Swift 6.4 with simpler code, faster builds and new C++ interoperability. Developers can try it today.</description>
+  <pubDate>Mon, 29 Dec 2026 08:00:00 GMT</pubDate>
+</item>
+<item>
+  <title>Swift 6.4 Released</title>
+  <link>https://www.swift.org/blog/swift-6.4-released/</link>
+  <description>Swift 6.4 is now available. Swift Build is the default build system in Swift Package Manager across Linux, macOS and Windows.</description>
+  <pubDate>Mon, 29 Dec 2026 07:10:00 GMT</pubDate>
+</item>
+<item>
+  <title>Releases · swiftlang/swift</title>
+  <link>https://github.com/swiftlang/swift/releases/tag/swift-6.4</link>
+  <description>The Swift 6.4 release includes Subprocess 1.0, Embedded Swift improvements and faster WebAssembly support.</description>
+  <pubDate>Mon, 29 Dec 2026 06:30:00 GMT</pubDate>
+</item>
+<item>
+  <title>Swift (programming language)</title>
+  <link>https://en.wikipedia.org/wiki/Swift_(programming_language)</link>
+  <description>Swift is a high-level general-purpose programming language created by Chris Lattner for Apple Inc.</description>
+</item>
+</channel></rss>

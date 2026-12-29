@@ -1,0 +1,74 @@
+Solar — Cover Letter & Product Introduction
+Version: 3.4.7 (Build 84) · Android App
+Developed by Ranfeld R&D Group, Manhattan, New York City
+
+------------------------------------------------------------------------
+
+Dear Reviewer / Partner / Reader,
+
+We are proud to introduce Solar — a fast, private, all-in-one AI workspace
+designed and built natively for Android by the Ranfeld R&D Group in
+Manhattan, New York City. Powered by Solar Ultra, Solar brings everyday
+intelligence, global information, offline document and image understanding,
+and practical device tools together inside one calm, minimalist interface.
+
+Most AI apps feel like crowded chatbots. Solar was designed from the ground
+up to feel like a clean, responsive companion that gets out of the way and
+simply gets things done:
+
+  - Intelligent Chat & Memory
+    Natural, grounded conversations with swipe-to-reply, persistent
+    on-device memory (with secret scrubbing), a dedicated Anonymous mode
+    that keeps sensitive chats strictly in memory, and English natural
+    read-aloud paired with voice input.
+
+  - Live Worldwide News
+    Built-in access to 525 curated direct feeds across 311 publishers,
+    73 countries, and 22 languages — balanced evenly across every world
+    region — alongside global news aggregators, 79 regional editions,
+    worldwide keyword search, real favicons, and an internal in-app
+    browser.
+
+  - Smart Weather Experience
+    Ask about the weather in any city and receive an interactive card
+    featuring day/night iconography, instant °C / °F switching,
+    Temperature / Precipitation / Wind tabs, a 24-hour scrollable
+    forecast, air quality (US AQI / PM2.5), and a 7-day outlook.
+
+  - Offline Vision, OCR & Deep File Intelligence
+    Five bundled on-device vision engines (OCR, image labeling, object
+    detection, QR/barcode scanning, and privacy-safe face detection) work
+    together with high-resolution preprocessing and rich parsing for PDFs
+    (including scanned-page OCR), Office documents, spreadsheets,
+    presentations, EPUBs, CSVs, JSON, logs, archives, source code, and
+    media metadata.
+
+  - Daily Productivity & Device Tools
+    Dedicated Chat, News, Ideas, and Tasks tabs, home screen widgets,
+    quick-access launcher shortcuts, optional on-demand phone controls
+    (calls, SMS, calendar, alarms, timers, flashlight), and an optional
+    incoming call-screening assistant.
+
+  - Security, Privacy & Universal Compatibility
+    Solar 3.4.7 enforces strict HTTPS with system-CA-only network
+    security, disables unencrypted backup/data extraction, hardens every
+    WebView and manifest component, and ships all four Android CPU
+    architectures (arm64-v8a, armeabi-v7a, x86, x86_64) with optional
+    hardware flags — supporting Android 8.0 through Android 16 across
+    phones, tablets, and Chromebooks. Both a signed universal APK and a
+    Google Play-ready App Bundle (.aab) are included.
+
+Every detail of Solar — from its flat borderless cards, foggy headers and
+tab bar, and floating rounded modal sheets to its expressive character
+states and spring animations — was crafted to make advanced AI feel
+approachable, trustworthy, and effortless to use every day.
+
+We welcome your review and feedback, and we look forward to sharing what
+Solar brings to Android users worldwide.
+
+Warm regards,
+
+The Solar Team
+Ranfeld R&D Group
+Manhattan, New York City
+Release: Solar 3.4.7 (Build 84)

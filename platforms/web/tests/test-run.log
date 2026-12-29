@@ -1,0 +1,816 @@
+PASS  6.6.0: ZERO banned text/image provider references in src/ and dist/ (case-insensitive tree scan)
+PASS  6.6.0: ZERO canned/local shortcut answer code in src/js (no tryLocalAnswer/trySolveMath/localAnswer)
+PASS  6.6.0: ai.js has no local answer helper and chat.js has no local shortcut call
+PASS  6.6.0: chat.js carries the rebuilt Android 3.4.7 voice engine (SpeechRecognition + AnalyserNode + VoiceCapsule)
+PASS  6.6.0 single-file: ZERO relative pose/icon/font paths left (all inlined)
+PASS  6.6.0 single-file: all 7 Solar poses present on disk — ['solar_pose_acorn.png', 'solar_pose_back.png', 'solar_pose_jump.png', 'solar_pose_sleep.png', 'solar_pose_think.png', 'solar_pose_walk.png', 'solar_pose_wave.png']
+PASS  6.6.0 single-file: every pose PNG embedded as a data URI (acorn/back/think/sleep/wave/walk/jump)
+PASS  6.6.0 single-file: listening icon (cupped hands + sound waves) embedded as a data URI
+PASS  6.6.0 PWA: service worker precaches the listening icon and uses the 6.6.0 shell cache
+PASS  6.6.0 single-file + PWA: all 10 Android 3.4.7 header state SVGs are embedded as data URIs and precached
+PASS  6.6.0 PWA: service worker precaches the new vision.js service and uses the 6.6.0 shell cache
+PASS  6.6.0 Vision: all 10 app_icon SVG copies are byte-identical to Solar Android 3.4.7 sources
+PASS  6.6.0: all JS pose/icon references go through the Solar.pose()/Solar.asset() registry
+PASS  6.7.0 CSS: @keyframes tdotWave exists
+PASS  6.7.0 CSS: @keyframes tdotWaveDark exists
+PASS  6.7.0 CSS: @keyframes bubbleEnter exists
+PASS  6.7.0 CSS: @keyframes pillEnter exists
+PASS  6.7.0 CSS: @keyframes capIn exists
+PASS  6.7.0 CSS: @keyframes capOut exists
+PASS  6.7.0 CSS: @keyframes capPulse exists
+PASS  6.7.0 CSS: @keyframes tabBounce exists
+PASS  6.7.0 CSS: @keyframes viewInRight exists
+PASS  6.7.0 CSS: @keyframes viewInLeft exists
+PASS  6.7.0 CSS: @keyframes sheetDown exists
+PASS  6.7.0 CSS: @keyframes scrimOut exists
+PASS  6.7.0 CSS: @keyframes drawerOut exists
+PASS  6.7.0 CSS: @keyframes composerIn exists
+PASS  6.7.0 CSS: @keyframes cursorBlink exists
+PASS  6.7.0 CSS: @keyframes skShimmer exists
+PASS  6.7.0 CSS: @keyframes wSlideNext exists
+PASS  6.7.0 CSS: @keyframes wSlidePrev exists
+PASS  6.7.0 CSS: @keyframes ch-look exists
+PASS  6.7.0 CSS: @keyframes ch-blink exists
+PASS  6.7.0 CSS: @keyframes ch-smile exists
+PASS  6.7.0 CSS: Android 3.4.7 motion tokens defined (Snappy / Gentle / Bouncy / FastOutSlowIn, 180 ms fade, 280 ms slide)
+PASS  6.7.0 CSS: loading pill carries ONLY dots (no [data-typing-status] text span rules remain)
+PASS  6.7.0 CSS: switch thumb slide + track colour 200 ms tween (SolarSwitchSpec.ANIM_MS)
+PASS  6.7.0 CSS: reduced-motion honored both via prefers-reduced-motion and html[data-reduce-motion="1"]
+PASS  6.7.0 CSS: mobile hides Coding Studio root / coding card / Open pill
+PASS  6.7.0: ZERO pollinations matches anywhere in src/, dist/, single-file HTML and zip (names + bytes, case-insensitive)
+PASS  6.7.0: version strings bumped to 7.1.0 everywhere (manifest, index meta, sw cache, store key, about)
+PASS  6.7.0: Solar-Web-7.1.0.html (dist) and downloads copy are byte-identical; zip present — ee062aba9fd8 4336388
+PASS  7.0.0 CSS: @keyframes lsHalo exists
+PASS  7.0.0 CSS: @keyframes lsSweep exists
+PASS  7.0.0 CSS: @keyframes lsMarkIn exists
+PASS  7.0.0 CSS: @keyframes lsWordIn exists
+PASS  7.0.0 CSS: @keyframes lsTagIn exists
+PASS  7.0.0 CSS: #launch-splash overlay rules exist (fixed full-screen z-index 10000, light #FFFFFF / dark #0A0A0C backdrop, .ls-out fade + pointer-events none)
+PASS  7.0.0 CSS: splash motion is disabled under prefers-reduced-motion and html[data-reduce-motion="1"] (static frame + 180 ms calm fade)
+PASS  7.0.0 CSS: .ai-card is a centred flex column with symmetric 16px 18px padding + !important first/last + list-item margin zeroing
+PASS  7.0.0 index.html: title, SEO description, all og:* + twitter:* metas and both media-scoped theme-color metas present
+PASS  7.0.0: the same meta tags are preserved in dist/index.html and the single-file Solar-Web-7.1.0.html
+PASS  7.0.0 index.html: #launch-splash markup with ring sweep, emblem (registered as `emblem` in poses.js), wordmark + tagline, and early inline theme script
+PASS  7.0.0 app.js: App.runSplash holds 1350 ms / fades 320 ms, then sets display:none + pointerEvents none + aria-hidden + dataset.splash=done
+PASS  7.0.0 og-image.png: valid 1200×630 PNG at src/assets/, dist/assets/ and dist/og-image.png (identical bytes) — (1200, 630) 381463
+PASS  7.0.0 PWA: service worker precaches ./og-image.png and ./assets/og-image.png in the 7.0.0 shell cache
+PASS  7.0.0 zip: includes dist/og-image.png + dist/assets/og-image.png and the single-file build — 63
+PASS  7.0.0: ZERO pollinations matches anywhere in src/, dist/, single-file HTML and zip (names + bytes, case-insensitive)
+PASS  7.0.0: version strings bumped to 7.1.0 everywhere (manifest, index meta, sw cache, store key)
+PASS  7.0.0: Solar-Web-7.1.0.html (dist) and downloads copy byte-identical; zip > 1 MB — ee062aba9fd8 4336388
+PASS  7.0.0: no relative assets/ path survives in the single-file HTML (splash emblem is base64-inlined)
+PASS  7.0.0 i18n: src/js/data/i18n.js is ONE compact English dictionary + runtime (< 60 KB; only "en", no other language dictionaries, Solar.I18n + speechLocale + t) — 38785
+PASS  7.0.0 i18n: no automatic UI language detection and no IP lookup — no geojs.io, no navigator.languages, no timezone map, no langOfText/detect(); lang fixed to en / ltr
+PASS  7.0.0 i18n: dist copy + single-file Solar-Web-7.1.0.html + downloads copy all carry the English-only runtime and the new LANGUAGE RULE (and no CRITICAL LANGUAGE RULE)
+PASS  7.0.0 index.html: <html lang="en" dir="ltr">; inline script no longer detects navigator.languages/timezone; loads js/data/i18n.js before util.js; sw.js precaches it in the 7.0.0 shell
+PASS  7.0.0 language rule: prompts.js replaces CRITICAL LANGUAGE RULE with the English-output LANGUAGE RULE (understands every language, ALWAYS answers in clear natural English, mentions relevant English words)
+PASS  7.0.0 ai.js: removes the 6.9.0 detected-language hint; adds an English-output reminder for non-English messages; multi-file budget kept (48,000 cap, 64,000 total)
+PASS  7.0.0 chat.js: 6.9.0 non-Latin guard removed (no strayLatin / sanitizeNonLatinReply / langOfText); AI cards dir=ltr lang=en; user bubbles dir=auto
+PASS  7.0.0 Settings: ZERO language-change controls in settings.js (no <select>, no voiceLang, no “Speech language”, no VOICE_LANGS picker) and the Device language row always shows English
+PASS  7.0.0 CSS: RTL mirroring and non-Latin font stacks removed (no html[dir="rtl"], no html[lang="fa"]/Vazirmatn); file-type badges + .msg-files kept
+PASS  7.0.0 vision.js: universal analyzer handles ODT/ODS/ODP, DOCX tables/headings, XLSX sheet names + cell rows, CSV stats, JSON structure, RTF, HTML stripped text, source symbols, ZIP text preview, audio/video metadata
+PASS  7.0.0 zip: downloads/Solar-Web-7.1.0.zip contains dist/js/data/i18n.js, dist/Solar-Web-7.1.0.html and README with “What changed in 7.1.0” — 63
+PASS  7.0.0: chat.js removes the accept="image/*" restriction for general file picking and shows file-type badges
+FAIL  7.0.0: ZERO geojs.io references anywhere in src/, dist/, single-file HTML and zip (names + bytes, case-insensitive) — ['zip:Solar-Web-7.1.0/README.md']
+PASS  7.0.0 bundle: dramatically smaller than 6.9.0 — single-file HTML < 3.4 MB (6.9.0: 3,596,255) and zip < 4.6 MB (6.9.0: 4,643,938) after the 569 KB → 39 KB English-only i18n — 3058478 / 4336388
+PASS  7.1.0 rule (prompts.js): LANGUAGE_RULE adds OTHER-LANGUAGE REQUESTS — asks for another language → politely reply in English that Solar is unable to speak in other languages yet and its language model is still learning other languages; never switches; still answers the underlying question in English
+PASS  7.1.0 rule (prompts.js): Identity prompt Language bullet carries the same other-language refusal; 7.0.0 English-only LANGUAGE RULE still intact (understands every language, ALWAYS answers in clear natural English)
+PASS  7.1.0 rule (ai.js): final OUTPUT LANGUAGE directive includes the verbatim other-language refusal in BOTH branches (foreign-script and default) via otherLangRule
+PASS  7.1.0 rule (built dist): dist/js/data/prompts.js + dist/js/services/ai.js match src and contain the rule; single-file Solar-Web-7.1.0.html and downloads copy carry the rule verbatim
+PASS  7.1.0 rule (zip): downloads/Solar-Web-7.1.0.zip carries the rule verbatim in dist prompts.js, ai.js and the single-file HTML, and README has “What changed in 7.1.0” describing the other-language refusal
+PASS  7.1.0 version: manifest + index meta + sw cache solar-web-7.1.0-shell-v1 + store key solar-web-7.1.0 (migrates 7.0.0 → 6.1.0) + About Solar 7.1.0 + backup solar-backup-7.1.0.json + i18n whereData
+PASS  7.1.0: dist and downloads single-file HTML are byte-identical and contain the 7.1.0 version marker
+PASS  7.1.0: 7.0.0 rules kept intact — English-only lang=en dir=ltr, zero geojs, zero language pickers, no non-Latin reply guard, English OUTPUT LANGUAGE reminder
+PASS  7.1.0: ZERO pollinations matches anywhere in src/, dist/, single-file HTML and zip (names + bytes, case-insensitive)
+PASS  D: welcome onboarding visible on first visit
+PASS  D-welcome (step 1, wave pose): every visible image loaded (complete && naturalWidth > 0) — checked=2 broken=[]
+PASS  D-welcome (step 1, wave pose): zero off-screen controls + zero button overlaps + no page overflow — interactive=2 offscreen=[] overlaps=[] overflow=False
+PASS  D: welcome has 4 steps
+PASS  D: welcome last step shows Get started
+PASS  D: welcome closes after Get started
+PASS  D-chat-empty (desktop): every visible image loaded (complete && naturalWidth > 0) — checked=0 broken=[]
+PASS  D-chat-empty (desktop): zero off-screen controls + zero button overlaps + no page overflow — interactive=12 offscreen=[] overlaps=[] overflow=False
+PASS  D: desktop layout active (1280x800) — desktop
+PASS  6.6.0 D: header Solar wordmark centered above the rail (x≈32) and Anonymous toggle at right — brand={'x': 14.484375, 'y': 10.765625, 'width': 35.015625, 'height': 22.46875} anon={'x': 1234, 'y': 4, 'width': 36, 'height': 36}
+PASS  6.6.0 D: every rail button is centered in the 64 px rail (x=32) — [32, 32, 32, 32, 32, 32, 32]
+PASS  6.6.0 D: rail order New chat · Chat · Explore · Ideas · Tasks · History · Settings
+PASS  D: flush 64px sidebar rail — {'x': 0, 'y': 44, 'width': 64, 'height': 756}
+PASS  D: Solar wordmark in header
+PASS  D: desktop topbar has no chat title/status capsule
+PASS  D: Anonymous toggle is icon-only
+PASS  D: mobile tab bar hidden on desktop
+PASS  D: rail has New chat + Chat/Explore/Ideas/Tasks/History + Settings
+PASS  D: empty chat shows greeting — Ready when you are.
+PASS  D: composer has + on the left and coral Send on the right
+PASS  D: composer placeholder is Message Solar
+PASS  D: markdown ordered list with blank lines stays ONE <ol> — <ol>
+<li>First</li>
+<li>Second</li>
+<li>Third</li>
+<li>Fourth</li>
+<li>Fifth</li>
+</ol>
+PASS  D: ordered list CSS uses decimal numbering
+PASS  D: chat send works (user bubble)
+PASS  D: AI response rendered from live cascade — The CEO of Apple is Tim Cook. He has led the company since 2011, overseeing its 
+PASS  D: response actions present (Reply/Copy/Read aloud/Regenerate)
+PASS  6.6.0 D: collapsible "Thought for X.Xs" pill rendered from real reasoning — Thought for 0.0s
+PASS  6.6.0 D: reasoning never leaks into the answer body (no <think>, no trace text) — The CEO of Apple is Tim Cook. He has led the company since 2011, overseeing its growth into services, wearables, and new
+PASS  6.6.0 D: tapping the Thought pill expands the reasoning trace
+PASS  6.6.0 D: tapping again collapses the reasoning trace
+PASS  D-chat-answer: every visible image loaded (complete && naturalWidth > 0) — checked=0 broken=[]
+PASS  D-chat-answer: zero off-screen controls + zero button overlaps + no page overflow — interactive=17 offscreen=[] overlaps=[] overflow=False
+PASS  D: factual query runs smart-gated multi-engine search — {'q': 'CEO of Apple', 'ok': 4, 'phases': ['Thinking…', 'Searching web…', 'Thinking…', 'Writing…'], 'note': 'No live web results were found for this query.'}
+PASS  D: empty live search is honest (no fake sources, note shown) — {'q': 'CEO of Apple', 'ok': 4, 'phases': ['Thinking…', 'Searching web…', 'Thinking…', 'Writing…'], 'note': 'No live web results were found for this query.'}
+PASS  6.6.0 D: no local shortcut API exists in the browser (Solar.AI.tryLocalAnswer/trySolveMath undefined)
+PASS  6.7.0 D: "Who are you?" shows the dots-only loading pill (3 animated dots, zero text inside) while the AI processes — {'pill': '', 'pillText': '', 'status': 'Thinking…', 'dots': 3}
+PASS  6.6.0 D: "Who are you?" fired a real AI request (flm cascade route) — never a local shortcut — ['https://flm.stonech.at/v1/chat/completions']
+PASS  6.6.0 D: identity reply is the live AI answer
+PASS  6.6.0 D: identity reply carries the collapsible "Thought for X.Xs" pill — Thought for 0.7s
+PASS  6.6.0 D: expanding the identity Thought pill shows the real phase timeline — Solar worked through the question for 0.7 s · Thinking… → Writing….
+screenshot: desktop-chat-light.png
+PASS  D: Explore weather card renders temperature — 41°
+PASS  D: weather card shows all 6 stock tiles
+PASS  D: stock tile shows price + change pill
+PASS  D: FX card shows 6 pairs
+PASS  D: FX tile shows 4-decimal rate
+PASS  D: news cards rendered — 16
+PASS  D: news card opens original article in new tab
+PASS  D: live chips show no source names
+PASS  D: ZERO data-source labels on Weather/Stock/FX cards + tooltips
+PASS  D: weather Precipitation tab draws bars
+PASS  D: °C/°F toggle changes temperature — 41° -> 5°
+PASS  D: weather chart hover tooltip shows exact value — 2 PM · 44°F
+PASS  D: Show all 7 days expands forecast — 7
+PASS  D: Explore category popup lists 8 categories
+PASS  D: Explore search pill expands
+PASS  D: Explore search shows result list
+PASS  D-explore (Weather → Stocks → FX → News): every visible image loaded (complete && naturalWidth > 0) — checked=0 broken=[]
+PASS  D-explore (Weather → Stocks → FX → News): zero off-screen controls + zero button overlaps + no page overflow — interactive=29 offscreen=[] overlaps=[] overflow=False
+PASS  D-explore-news (16 cards with thumbnails): every visible image loaded (complete && naturalWidth > 0) — checked=4 broken=[]
+PASS  D-explore-news (16 cards with thumbnails): zero off-screen controls + zero button overlaps + no page overflow — interactive=31 offscreen=[] overlaps=[] overflow=False
+PASS  6.6.0 D: Explore order Weather → Stock Market → Currency Prices → News — [132, 983, 1387, 1733]
+screenshot: desktop-explore-light.png
+PASS  D: settings has vertical category list
+PASS  D: settings categories match Windows 6.1.0
+PASS  D: pill switch is 64x28 — {'x': 1058, 'y': 252.375, 'width': 64, 'height': 28}
+PASS  D: pill switch toggles state
+PASS  D: About Solar footer exact text — Solar · Ranfeld R&D Group · Manhattan, New York
+PASS  D: About Solar shows version 7.1.0 — Solar 7.1.0 | Ranfeld R&D Group · Manhattan, New York City | Your calm AI assistant for the web.
+PASS  D-settings-about (Solar icon): every visible image loaded (complete && naturalWidth > 0) — checked=1 broken=[]
+PASS  D-settings-about (Solar icon): zero off-screen controls + zero button overlaps + no page overflow — interactive=21 offscreen=[] overlaps=[] overflow=False
+screenshot: desktop-settings-light.png
+PASS  D-settings (Appearance): every visible image loaded (complete && naturalWidth > 0) — checked=0 broken=[]
+PASS  D-settings (Appearance): zero off-screen controls + zero button overlaps + no page overflow — interactive=24 offscreen=[] overlaps=[] overflow=False
+PASS  6.6.0 D: Settings category list shows 11 items with icons
+PASS  D: Dark theme applies
+screenshot: desktop-explore-dark.png
+PASS  D: Light theme restores
+PASS  D-ideas: every visible image loaded (complete && naturalWidth > 0) — checked=0 broken=[]
+PASS  D-ideas: zero off-screen controls + zero button overlaps + no page overflow — interactive=34 offscreen=[] overlaps=[] overflow=False
+PASS  D: Ideas shows 36 cards — 36
+PASS  D: Ideas category popup lists 7 categories
+PASS  D: Ideas category filter (Coding) — 6
+PASS  D: Ideas search filters cards
+PASS  D: idea bookmark toggles
+PASS  D-tasks: every visible image loaded (complete && naturalWidth > 0) — checked=0 broken=[]
+PASS  D-tasks: zero off-screen controls + zero button overlaps + no page overflow — interactive=18 offscreen=[] overlaps=[] overflow=False
+PASS  D: task added via Enter
+PASS  D: task added via Add button
+PASS  D: donut + breakdown bar + filters present
+PASS  D: task hero says 0 of 2 done
+PASS  D: task checkbox completes (1 of 2 done, 50%)
+PASS  D: task filter Active shows 1
+PASS  D: task filter Done shows 1
+PASS  D: task delete works
+PASS  D: Clear completed removes done tasks
+PASS  D-history: every visible image loaded (complete && naturalWidth > 0) — checked=0 broken=[]
+PASS  D-history: zero off-screen controls + zero button overlaps + no page overflow — interactive=12 offscreen=[] overlaps=[] overflow=False
+PASS  D: History lists saved chats
+PASS  D: History status line
+PASS  D: History search filters chats — 1
+PASS  D: History filter popup has 4 options
+PASS  D: History ⋯ menu has Pin/Rename/Export/Delete
+PASS  D: History Pin works (Pinned chip)
+PASS  D: History Rename works
+PASS  D: History Export Markdown downloads — Apple CEO chat.md
+PASS  D: History Delete removes chat
+PASS  D: Ctrl+N starts a new chat
+PASS  D: coding card flips to Open pill
+PASS  D: Coding Studio opens
+PASS  D: Coding Studio has 3 files in explorer — 3
+PASS  D: live iframe preview rendered project DOM — 0 AC % ± ÷ 7 8 9 × 4 5 6 − 1 2 3 + 0 . =
+PASS  D: console/output lines rendered
+PASS  D: device toggle switches preview to mobile
+PASS  D: Export .zip downloads a zip — Simple Interactive Calculator.zip
+screenshot: desktop-coding-studio.png
+PASS  D: Escape closes Coding Studio
+PASS  D: image generation card renders image
+PASS  D: image card has caption + download
+PASS  D: chat renders inline live weather card
+PASS  D: chat renders inline stock market card
+PASS  D: inline market card has no provider labels
+PASS  D: news answer shows Sources pill
+PASS  D: Sources pill opens floating Sources drawer
+PASS  D: Sources drawer lists source rows — 6
+PASS  D: Escape closes the Sources drawer
+PASS  D: multi-engine web search fan-out fires — {'phases': ['Thinking…', 'Searching web…', 'Reading pages…', 'Thinking…', 'Writing…'], 'sources': 11, 'ok': 12, 'pr': 6, 'readItems': 6, 'items': 11, 'live': True}
+PASS  D: deep page reader reads top results (up to 6) — {'phases': ['Thinking…', 'Searching web…', 'Reading pages…', 'Thinking…', 'Writing…'], 'sources': 11, 'ok': 12, 'pr': 6, 'readItems': 6, 'items': 11, 'live': True}
+PASS  D: live phases Searching web… → Reading pages… → Writing… — ['Thinking…', 'Searching web…', 'Reading pages…', 'Thinking…', 'Writing…']
+PASS  D: grounded AI answer rendered
+PASS  D: Sources · N pill shows source count — I S B Sources · 11
+PASS  D: floating Sources drawer lists every source — 11
+PASS  D: desktop Sources drawer is a side card — {'x': 840, 'y': 18, 'width': 440, 'height': 764}
+PASS  D: source rows have favicon, title, domain, snippet and new-tab link — I | Apple touts simpler and clearer code with Swift 6.4 | Infoworld · infoworld.com | Apple released Swift 6.4 with simpler co
+PASS  D: source favicons use Google s2 favicon extraction — ['https://www.google.com/s2/favicons?domain=infoworld.com&sz=32', 'https://www.google.com/s2/favicons?domain=swift.org&sz=32', 'https://www.google.com/s2/favicons?domain=bbc.com&sz=32']
+PASS  D: Escape closes search Sources drawer
+PASS  6.7.0 D: "Hello" shows the dots-only loading pill (3 dots, zero text) and waits for the AI (no instant canned reply) — {'pill': '', 'pillText': '', 'status': 'Thinking…', 'dots': 3, 'pending': True, 'empty': True}
+PASS  6.6.0 D: "Hello" fired a real AI request to the live cascade — ['https://flm.stonech.at/v1/chat/completions']
+PASS  6.6.0 D: "Hello" reply is the live model answer with no sources card — Hello! I'm Solar. What would you like to look into today?
+PASS  6.6.0 D: "Hello" reply shows the collapsible "Thought for X.Xs" pill — Thought for 0.8s
+screenshot: v65-desktop-check.png
+PASS  6.6.0 D: "What is 18 * 24?" fired a real AI request (no local math evaluator) — ['https://flm.stonech.at/v1/chat/completions']
+PASS  6.6.0 D: math reply is the live AI answer and carries the "Thought for X.Xs" pill — Thought for 0.0s
+PASS  6.6.0 D: "What time is it?" also goes to the live AI (no local date/time shortcut, no canned “local time.” reply) — the ceo of apple is tim cook. he has led the company since 2
+PASS  D: Anonymous toggle turns on
+PASS  D: anonymous empty chat note
+PASS  D: Ctrl+2 jumps to Explore
+PASS  D: Ctrl+K opens command palette
+PASS  D: Escape closes command palette
+PASS  D: reload skips welcome (welcomed persisted)
+PASS  D: chats persisted across reload
+PASS  D: projects persisted across reload
+PASS  D: ZERO console errors (desktop)
+PASS  D: ZERO page errors (desktop)
+PASS  D: no unhandled external requests
+PASS  D: no 4xx/5xx responses
+==== chunk ['static', 'desktop_flow']: 233/234 passed ====
+ FAIL 7.0.0: ZERO geojs.io references anywhere in src/, dist/, single-file HTML and zip (names + bytes, case-insensitive) :: ['zip:Solar-Web-7.1.0/README.md']
+PASS  6.6.0: ZERO banned text/image provider references in src/ and dist/ (case-insensitive tree scan)
+PASS  6.6.0: ZERO canned/local shortcut answer code in src/js (no tryLocalAnswer/trySolveMath/localAnswer)
+PASS  6.6.0: ai.js has no local answer helper and chat.js has no local shortcut call
+PASS  6.6.0: chat.js carries the rebuilt Android 3.4.7 voice engine (SpeechRecognition + AnalyserNode + VoiceCapsule)
+PASS  6.6.0 single-file: ZERO relative pose/icon/font paths left (all inlined)
+PASS  6.6.0 single-file: all 7 Solar poses present on disk — ['solar_pose_acorn.png', 'solar_pose_back.png', 'solar_pose_jump.png', 'solar_pose_sleep.png', 'solar_pose_think.png', 'solar_pose_walk.png', 'solar_pose_wave.png']
+PASS  6.6.0 single-file: every pose PNG embedded as a data URI (acorn/back/think/sleep/wave/walk/jump)
+PASS  6.6.0 single-file: listening icon (cupped hands + sound waves) embedded as a data URI
+PASS  6.6.0 PWA: service worker precaches the listening icon and uses the 6.6.0 shell cache
+PASS  6.6.0 single-file + PWA: all 10 Android 3.4.7 header state SVGs are embedded as data URIs and precached
+PASS  6.6.0 PWA: service worker precaches the new vision.js service and uses the 6.6.0 shell cache
+PASS  6.6.0 Vision: all 10 app_icon SVG copies are byte-identical to Solar Android 3.4.7 sources
+PASS  6.6.0: all JS pose/icon references go through the Solar.pose()/Solar.asset() registry
+PASS  6.7.0 CSS: @keyframes tdotWave exists
+PASS  6.7.0 CSS: @keyframes tdotWaveDark exists
+PASS  6.7.0 CSS: @keyframes bubbleEnter exists
+PASS  6.7.0 CSS: @keyframes pillEnter exists
+PASS  6.7.0 CSS: @keyframes capIn exists
+PASS  6.7.0 CSS: @keyframes capOut exists
+PASS  6.7.0 CSS: @keyframes capPulse exists
+PASS  6.7.0 CSS: @keyframes tabBounce exists
+PASS  6.7.0 CSS: @keyframes viewInRight exists
+PASS  6.7.0 CSS: @keyframes viewInLeft exists
+PASS  6.7.0 CSS: @keyframes sheetDown exists
+PASS  6.7.0 CSS: @keyframes scrimOut exists
+PASS  6.7.0 CSS: @keyframes drawerOut exists
+PASS  6.7.0 CSS: @keyframes composerIn exists
+PASS  6.7.0 CSS: @keyframes cursorBlink exists
+PASS  6.7.0 CSS: @keyframes skShimmer exists
+PASS  6.7.0 CSS: @keyframes wSlideNext exists
+PASS  6.7.0 CSS: @keyframes wSlidePrev exists
+PASS  6.7.0 CSS: @keyframes ch-look exists
+PASS  6.7.0 CSS: @keyframes ch-blink exists
+PASS  6.7.0 CSS: @keyframes ch-smile exists
+PASS  6.7.0 CSS: Android 3.4.7 motion tokens defined (Snappy / Gentle / Bouncy / FastOutSlowIn, 180 ms fade, 280 ms slide)
+PASS  6.7.0 CSS: loading pill carries ONLY dots (no [data-typing-status] text span rules remain)
+PASS  6.7.0 CSS: switch thumb slide + track colour 200 ms tween (SolarSwitchSpec.ANIM_MS)
+PASS  6.7.0 CSS: reduced-motion honored both via prefers-reduced-motion and html[data-reduce-motion="1"]
+PASS  6.7.0 CSS: mobile hides Coding Studio root / coding card / Open pill
+PASS  6.7.0: ZERO pollinations matches anywhere in src/, dist/, single-file HTML and zip (names + bytes, case-insensitive)
+PASS  6.7.0: version strings bumped to 7.1.0 everywhere (manifest, index meta, sw cache, store key, about)
+PASS  6.7.0: Solar-Web-7.1.0.html (dist) and downloads copy are byte-identical; zip present — ee062aba9fd8 4336383
+PASS  7.0.0 CSS: @keyframes lsHalo exists
+PASS  7.0.0 CSS: @keyframes lsSweep exists
+PASS  7.0.0 CSS: @keyframes lsMarkIn exists
+PASS  7.0.0 CSS: @keyframes lsWordIn exists
+PASS  7.0.0 CSS: @keyframes lsTagIn exists
+PASS  7.0.0 CSS: #launch-splash overlay rules exist (fixed full-screen z-index 10000, light #FFFFFF / dark #0A0A0C backdrop, .ls-out fade + pointer-events none)
+PASS  7.0.0 CSS: splash motion is disabled under prefers-reduced-motion and html[data-reduce-motion="1"] (static frame + 180 ms calm fade)
+PASS  7.0.0 CSS: .ai-card is a centred flex column with symmetric 16px 18px padding + !important first/last + list-item margin zeroing
+PASS  7.0.0 index.html: title, SEO description, all og:* + twitter:* metas and both media-scoped theme-color metas present
+PASS  7.0.0: the same meta tags are preserved in dist/index.html and the single-file Solar-Web-7.1.0.html
+PASS  7.0.0 index.html: #launch-splash markup with ring sweep, emblem (registered as `emblem` in poses.js), wordmark + tagline, and early inline theme script
+PASS  7.0.0 app.js: App.runSplash holds 1350 ms / fades 320 ms, then sets display:none + pointerEvents none + aria-hidden + dataset.splash=done
+PASS  7.0.0 og-image.png: valid 1200×630 PNG at src/assets/, dist/assets/ and dist/og-image.png (identical bytes) — (1200, 630) 381463
+PASS  7.0.0 PWA: service worker precaches ./og-image.png and ./assets/og-image.png in the 7.0.0 shell cache
+PASS  7.0.0 zip: includes dist/og-image.png + dist/assets/og-image.png and the single-file build — 63
+PASS  7.0.0: ZERO pollinations matches anywhere in src/, dist/, single-file HTML and zip (names + bytes, case-insensitive)
+PASS  7.0.0: version strings bumped to 7.1.0 everywhere (manifest, index meta, sw cache, store key)
+PASS  7.0.0: Solar-Web-7.1.0.html (dist) and downloads copy byte-identical; zip > 1 MB — ee062aba9fd8 4336383
+PASS  7.0.0: no relative assets/ path survives in the single-file HTML (splash emblem is base64-inlined)
+PASS  7.0.0 i18n: src/js/data/i18n.js is ONE compact English dictionary + runtime (< 60 KB; only "en", no other language dictionaries, Solar.I18n + speechLocale + t) — 38785
+PASS  7.0.0 i18n: no automatic UI language detection and no IP lookup — no geojs.io, no navigator.languages, no timezone map, no langOfText/detect(); lang fixed to en / ltr
+PASS  7.0.0 i18n: dist copy + single-file Solar-Web-7.1.0.html + downloads copy all carry the English-only runtime and the new LANGUAGE RULE (and no CRITICAL LANGUAGE RULE)
+PASS  7.0.0 index.html: <html lang="en" dir="ltr">; inline script no longer detects navigator.languages/timezone; loads js/data/i18n.js before util.js; sw.js precaches it in the 7.0.0 shell
+PASS  7.0.0 language rule: prompts.js replaces CRITICAL LANGUAGE RULE with the English-output LANGUAGE RULE (understands every language, ALWAYS answers in clear natural English, mentions relevant English words)
+PASS  7.0.0 ai.js: removes the 6.9.0 detected-language hint; adds an English-output reminder for non-English messages; multi-file budget kept (48,000 cap, 64,000 total)
+PASS  7.0.0 chat.js: 6.9.0 non-Latin guard removed (no strayLatin / sanitizeNonLatinReply / langOfText); AI cards dir=ltr lang=en; user bubbles dir=auto
+PASS  7.0.0 Settings: ZERO language-change controls in settings.js (no <select>, no voiceLang, no “Speech language”, no VOICE_LANGS picker) and the Device language row always shows English
+PASS  7.0.0 CSS: RTL mirroring and non-Latin font stacks removed (no html[dir="rtl"], no html[lang="fa"]/Vazirmatn); file-type badges + .msg-files kept
+PASS  7.0.0 vision.js: universal analyzer handles ODT/ODS/ODP, DOCX tables/headings, XLSX sheet names + cell rows, CSV stats, JSON structure, RTF, HTML stripped text, source symbols, ZIP text preview, audio/video metadata
+PASS  7.0.0 zip: downloads/Solar-Web-7.1.0.zip contains dist/js/data/i18n.js, dist/Solar-Web-7.1.0.html and README with “What changed in 7.1.0” — 63
+PASS  7.0.0: chat.js removes the accept="image/*" restriction for general file picking and shows file-type badges
+PASS  7.0.0: ZERO geojs.io references anywhere in src/, dist/, single-file HTML and zip (names + bytes, case-insensitive)
+PASS  7.0.0 bundle: dramatically smaller than 6.9.0 — single-file HTML < 3.4 MB (6.9.0: 3,596,255) and zip < 4.6 MB (6.9.0: 4,643,938) after the 569 KB → 39 KB English-only i18n — 3058478 / 4336383
+PASS  7.1.0 rule (prompts.js): LANGUAGE_RULE adds OTHER-LANGUAGE REQUESTS — asks for another language → politely reply in English that Solar is unable to speak in other languages yet and its language model is still learning other languages; never switches; still answers the underlying question in English
+PASS  7.1.0 rule (prompts.js): Identity prompt Language bullet carries the same other-language refusal; 7.0.0 English-only LANGUAGE RULE still intact (understands every language, ALWAYS answers in clear natural English)
+PASS  7.1.0 rule (ai.js): final OUTPUT LANGUAGE directive includes the verbatim other-language refusal in BOTH branches (foreign-script and default) via otherLangRule
+PASS  7.1.0 rule (built dist): dist/js/data/prompts.js + dist/js/services/ai.js match src and contain the rule; single-file Solar-Web-7.1.0.html and downloads copy carry the rule verbatim
+PASS  7.1.0 rule (zip): downloads/Solar-Web-7.1.0.zip carries the rule verbatim in dist prompts.js, ai.js and the single-file HTML, and README has “What changed in 7.1.0” describing the other-language refusal
+PASS  7.1.0 version: manifest + index meta + sw cache solar-web-7.1.0-shell-v1 + store key solar-web-7.1.0 (migrates 7.0.0 → 6.1.0) + About Solar 7.1.0 + backup solar-backup-7.1.0.json + i18n whereData
+PASS  7.1.0: dist and downloads single-file HTML are byte-identical and contain the 7.1.0 version marker
+PASS  7.1.0: 7.0.0 rules kept intact — English-only lang=en dir=ltr, zero geojs, zero language pickers, no non-Latin reply guard, English OUTPUT LANGUAGE reminder
+PASS  7.1.0: ZERO pollinations matches anywhere in src/, dist/, single-file HTML and zip (names + bytes, case-insensitive)
+==== chunk ['static']: 84/84 passed ====
+PASS  M: welcome onboarding visible on first visit (390x844)
+PASS  M: mobile welcome is pure white
+PASS  M: mobile welcome text-only (no character image shown)
+PASS  M: mobile welcome first step Meet Solar
+PASS  M: mobile welcome step 1 subtitle exact Android copy
+PASS  M: mobile welcome has 4 dots + black Next pill
+PASS  M: mobile welcome has NO Skip button
+PASS  M: mobile welcome Next pill is full width 54 px — {'x': 24, 'y': 770, 'width': 342, 'height': 54}
+PASS  M-welcome (step 1): every visible image loaded (complete && naturalWidth > 0) — checked=1 broken=[]
+PASS  M-welcome (step 1): zero off-screen controls + zero button overlaps + no page overflow — interactive=1 offscreen=[] overlaps=[] overflow=False
+screenshot: v65-mobile-welcome.png
+PASS  M: mobile welcome step 2 title + exact Android subtitle — Google, Yahoo, and trusted sources in one place.
+PASS  M: mobile welcome step 3 title — Right on your home screen
+PASS  M: mobile welcome final step Get started
+PASS  M: welcome closes
+PASS  M: mobile layout active
+PASS  M: desktop rail hidden
+PASS  M: canvas is Android #F0F0F0
+PASS  M: bottom 4-tab bar visible
+PASS  M: tabs are icon-only Chat / News / Ideas / Tasks (News, not Explore) — ['Chat', 'News', 'Ideas', 'Tasks']
+PASS  M: tab bar is 54 px tall with transparent bg (no labels) — {'x': 0, 'y': 790, 'width': 390, 'height': 54}
+PASS  M: active tab is crisp black #111111 (Android), no dot
+PASS  M: inactive tab tint #8E8E93
+PASS  M: tab icons are 26 px
+PASS  M: mobile header has circular menu, animated Solar character (eyes+smile in still frame), status capsule and New chat pen
+PASS  M: Android header has NO extra ghost/settings buttons
+PASS  M: header buttons are 48 dp circles — ({'x': 16, 'y': 10, 'width': 48, 'height': 48}, {'x': 326, 'y': 10, 'width': 48, 'height': 48})
+PASS  6.6.0 M: header row aligned — menu x=16, pen right=374, same y=10, avatar + capsule centered at x=195 — menu={'x': 16, 'y': 10, 'width': 48, 'height': 48} pen={'x': 326, 'y': 10, 'width': 48, 'height': 48} char={'x': 179.5, 'y': 10, 'width': 31, 'height': 31} cap={'x': 172, 'y': 47, 'width': 46, 'height': 19.171875}
+PASS  6.6.0 M: bottom tab bar — 4 equal widths, icon centers evenly spaced at 48.8/146.3/243.8/341.3 — centers=[48.8, 146.3, 243.8, 341.3] widths=[97.5, 97.5, 97.5, 97.5]
+PASS  6.6.0 M: every tab icon is centered inside its button — [0, 0, 0, 0]
+PASS  M: mobile chat shows acorn pose (132 dp) + rotating greeting
+PASS  M: tapping the greeting cycles to another line — Good evening -> What's on your mind?
+PASS  M: Android composer — 44 dp + left, 15.2 sp field, mic right (send hidden while empty)
+PASS  M: composer pill is #E9E9EC with 32 px radius — {'x': 20, 'y': 720, 'width': 350, 'height': 56}
+PASS  6.6.0 M: composer controls — 44 dp + at left (center x=50), 44 dp mic at right (center x=340), same y center, pill 350 wide at x=20 — plus={'x': 28, 'y': 726, 'width': 44, 'height': 44} mic={'x': 318, 'y': 726, 'width': 44, 'height': 44} composer={'x': 20, 'y': 720, 'width': 350, 'height': 56}
+PASS  M-chat-empty (acorn pose): every visible image loaded (complete && naturalWidth > 0) — checked=1 broken=[]
+PASS  M-chat-empty (acorn pose): zero off-screen controls + zero button overlaps + no page overflow — interactive=11 offscreen=[] overlaps=[] overflow=False
+PASS  6.6.0 M: anonymous mode shows the Back pose and it loads — {'src': 'assets/poses/solar_pose_back.png', 'ok': True, 'w': 443, 'alt': 'Solar from behind in anonymous mode'}
+PASS  6.6.0 M: anonymous mode notes active + not saved
+PASS  M-chat-anonymous (back pose): every visible image loaded (complete && naturalWidth > 0) — checked=2 broken=[]
+PASS  M-chat-anonymous (back pose): zero off-screen controls + zero button overlaps + no page overflow — interactive=11 offscreen=[] overlaps=[] overflow=False
+PASS  6.6.0 M: toggling anonymous off returns to the Acorn pose (loaded)
+screenshot: test-mobile-chat-empty.png
+PASS  M: typing swaps mic for the 40 dp coral send circle
+PASS  6.7.0 M: Thinking… sits in the header status capsule while the loading pill shows ONLY 3 dots (zero text inside) — {'pillVisible': True, 'pillText': '', 'pillStatus': 'Thinking…', 'dots': 3, 'capsule': 'Thinking…', 'capsuleActive': True}
+PASS  6.6.0 M: Stop button stays at the right side of the composer while generating (center x≈342, 40 dp) — {'x': 342, 'y': 748, 'w': 40, 'h': 40, 'plusY': 748, 'plusRight': 72, 'stopClass': 'send-btn stop', 'micHidden': True}
+screenshot: test-mobile-chat-thinking.png
+PASS  M: mobile chat send + AI response
+PASS  6.6.0 M: collapsible "Thought for X.Xs" pill rendered (fixture reasoning) — Thought for 0.9s
+PASS  6.6.0 M: no <think> or raw reasoning inside the answer card — The CEO of Apple is Tim Cook. He has led the company since 2011, overseeing its growth into services
+PASS  6.6.0 M: tapping the Thought pill expands the reasoning trace
+PASS  6.6.0 M: tapping again collapses the reasoning trace
+PASS  6.6.0 M: Copy · Read aloud · Regenerate aligned in one row (same y, 34 px targets) — [{'cx': 33, 'cy': 391.1, 'w': 34}, {'cx': 67, 'cy': 391.1, 'w': 34}, {'cx': 101, 'cy': 391.1, 'w': 34}]
+PASS  M: user bubble is sky-blue #B9E0FD 24 px radius
+PASS  M: AI answer is a white borderless 24 px card
+PASS  M: Android inline icon-only actions (Copy · Read aloud · Regenerate)
+PASS  M: header capsule returns to Solar after the reply
+PASS  M-chat-answer: every visible image loaded (complete && naturalWidth > 0) — checked=0 broken=[]
+PASS  M-chat-answer: zero off-screen controls + zero button overlaps + no page overflow — interactive=14 offscreen=[] overlaps=[] overflow=False
+screenshot: test-mobile-chat-answer.png
+PASS  6.7.0 M: "Hello" shows the dots-only loading pill + Thinking… in the mobile header capsule (no instant reply) — {'pillVisible': True, 'pillText': '', 'pillStatus': 'Thinking…', 'dots': 3, 'capsule': 'Thinking…', 'capsuleActive': True, 'hasCard': False}
+screenshot: v65-mobile-hello-thinking.png
+PASS  6.6.0 M: "Hello" fired a real AI request to the live cascade — ['https://flm.stonech.at/v1/chat/completions']
+PASS  6.6.0 M: "Hello" answer is the live model reply with the Thought for X.Xs pill and no sources card — Thought for 1.2s
+PASS  6.6.0 M: header capsule returns to Solar and the reply shows no leaked <think>
+PASS  M-hello-answer: every visible image loaded (complete && naturalWidth > 0) — checked=0 broken=[]
+PASS  M-hello-answer: zero off-screen controls + zero button overlaps + no page overflow — interactive=14 offscreen=[] overlaps=[] overflow=False
+screenshot: v65-mobile-hello-answer.png
+PASS  M: mobile web search answer + Sources pill
+PASS  M: Sources pill carries the coral globe + Sources · N label
+PASS  M: mobile Sources sheet is a floating 34 px card (#FFFFFF) — 34px {'x': 10, 'y': 105.171875, 'width': 370, 'height': 725.828125}
+PASS  M: Sources sheet subtitle is Android "N sources" — 11 sources
+PASS  M: mobile Sources drawer rows — 11
+PASS  M: Sources sheet has no close X (scrim/handle/Escape dismiss on Android)
+PASS  M: Escape closes mobile Sources drawer
+PASS  M: Android weather card sits INSIDE the AI reply card
+PASS  M: ZERO data-source labels on mobile inline Weather card
+PASS  M: mobile inline stock market card (6 tiles)
+PASS  M: ZERO data-source labels on mobile inline Stock card
+PASS  M: News tab header title + subtitle
+PASS  M: News search bar placeholder Android
+PASS  M: News 8 category chips (Top · World · Tech · Business · Science · Sports · Health · Culture)
+PASS  M: active News chip is black
+PASS  M: Android news cards render (favicon pill + time + 46 dp thumb + Ask Solar + Read in Solar)
+PASS  M: news cards carry no Region/World pills
+PASS  6.6.0 M: News card — Ask Solar left + Read in Solar right aligned on the same line, 46 dp thumbnail, favicon loaded — {'askLeft': 30, 'cardLeft': 16, 'cardRight': 374, 'askCy': 341.1875, 'readCy': 341.1796875, 'readRight': 360, 'thumb': [46, 46], 'favLoaded': True}
+PASS  M-news: every visible image loaded (complete && naturalWidth > 0) — checked=11 broken=[]
+PASS  M-news: zero off-screen controls + zero button overlaps + no page overflow — interactive=19 offscreen=[] overlaps=[] overflow=False
+PASS  M: News loading shows exactly 5 shimmer skeleton cards
+screenshot: v65-mobile-news.png
+PASS  M: tapping World chip activates it and reloads stories
+PASS  M: worldwide News search runs and shows World search subtitle — Worldwide search · 525 feeds · 311 publishers · 73 countries
+PASS  M: mobile Ideas header title + subtitle + thinking pose
+PASS  M: Ideas shows all 30 Android catalog cards in 6 sections — 30
+PASS  M: Ideas section titles match Android catalog
+PASS  M: pinning an idea adds the Pinned section
+PASS  6.6.0 M: Ideas — thinking pose loaded (58 dp), coral icon box 34×34, bookmark pin inside card top-right — {'pose': {'ok': True, 'w': 58}, 'box': [34, 34], 'pinInside': True, 'boxRadius': '12px'}
+PASS  M-ideas (thinking pose): every visible image loaded (complete && naturalWidth > 0) — checked=1 broken=[]
+PASS  M-ideas (thinking pose): zero off-screen controls + zero button overlaps + no page overflow — interactive=18 offscreen=[] overlaps=[] overflow=False
+screenshot: test-mobile-ideas.png
+PASS  M-tasks-empty (sleep pose): every visible image loaded (complete && naturalWidth > 0) — checked=1 broken=[]
+PASS  M-tasks-empty (sleep pose): zero off-screen controls + zero button overlaps + no page overflow — interactive=11 offscreen=[] overlaps=[] overflow=False
+PASS  M: mobile Tasks header title + subtitle + counter pill
+PASS  M: Tasks filters are All / Active / Done
+PASS  M: add button turns coral when text is typed
+PASS  6.6.0 M: Tasks add button is the 44 dp circle when active (0.92 scale while empty, as on Android) — {'x': 330, 'y': 70.6875, 'width': 44, 'height': 44}
+PASS  M: mobile task added via the 44 dp + circle
+PASS  M: priority pill cycles Normal -> High
+PASS  M: due pill cycles to Due Today
+PASS  M: second task added with High + Today meta
+PASS  M: check circle completes a task (1 active · 1 done) + Clear completed appears
+PASS  6.6.0 M: Tasks card — 40 dp check circle, Ask Solar + delete aligned on one line inside the card — {'check': [40, 40], 'askCy': 244.6875, 'delCy': 244.6875, 'askRight': 332, 'delLeft': 332, 'delRight': 370, 'cardRight': 374, 'askLeft': 248, 'chkRight': 64}
+PASS  M-tasks (with cards): every visible image loaded (complete && naturalWidth > 0) — checked=0 broken=[]
+PASS  M-tasks (with cards): zero off-screen controls + zero button overlaps + no page overflow — interactive=17 offscreen=[] overlaps=[] overflow=False
+screenshot: test-mobile-tasks.png
+PASS  M: Done filter shows the completed task
+PASS  M: Clear completed removes done tasks — cards=0 counter='1 active · 0 done'
+PASS  M: All filter still shows the one active task
+PASS  M: mobile History is the Android full-screen overlay
+PASS  M-history overlay: every visible image loaded (complete && naturalWidth > 0) — checked=0 broken=[]
+PASS  M-history overlay: zero off-screen controls + zero button overlaps + no page overflow — interactive=16 offscreen=[] overlaps=[] overflow=False
+PASS  M: History top has Search + Close circles and bottom Settings circle + blue Chat pill
+PASS  M: History lists saved chats with active coral row
+PASS  M: History search bar opens
+PASS  M: Close returns to tabbed chat
+PASS  M: mobile Settings full-screen with centered title + back circle
+PASS  M: Settings starts with Daily usage limit card
+PASS  M: Android grouped cards (Connections & channels, App & security, Shopping & wallet, Data & support)
+PASS  M: Settings Android rows (Connectors, Permissions, Memory, Voice, Call assistant, App lock, Data controls, Legal info)
+PASS  M: Settings group cards are 22 px rounded white
+PASS  M-settings index: every visible image loaded (complete && naturalWidth > 0) — checked=0 broken=[]
+PASS  M-settings index: zero off-screen controls + zero button overlaps + no page overflow — interactive=14 offscreen=[] overlaps=[] overflow=False
+screenshot: test-mobile-settings.png
+PASS  M: Voice sub-page opens with centered foggy header
+PASS  M: pill switch is exact 64x28 with #0061D2 ON — {'x': 294, 'y': 190.78125, 'width': 64, 'height': 28}
+PASS  M: pill switch toggles state on mobile
+PASS  M: Voice sliders (Speech rate / Pitch / Volume) + Test voice
+PASS  M: back returns to Settings index
+PASS  M: Memory sub-page shows Enable memory / Remember from chats switches
+PASS  M: Appearance sub-page has Light/Dark/System chips
+PASS  M: mobile About Solar shows Solar 7.1.0
+PASS  M-settings about (Solar icon): every visible image loaded (complete && naturalWidth > 0) — checked=1 broken=[]
+PASS  M-settings about (Solar icon): zero off-screen controls + zero button overlaps + no page overflow — interactive=3 offscreen=[] overlaps=[] overflow=False
+PASS  M: Settings back returns to chat with tab bar
+PASS  M: floating modal card is 34 px rounded with #FFFFFF surface
+PASS  M: ZERO console errors (mobile)
+PASS  M: ZERO page errors (mobile)
+PASS  M: no unhandled external requests (mobile)
+PASS  6.6.0 M voice: mock SpeechRecognition installed before boot
+PASS  6.6.0 M voice: composer shows the mic and the voice capsule is hidden while idle — {'micVisible': True, 'capsuleDisplay': 'none'}
+PASS  6.6.0 M voice: mic starts Web SpeechRecognition with interimResults + continuous and the configured language — {'count': 1, 'lang': 'en-US', 'interimResults': True, 'continuous': True, 'started': True, 'gum': 1, 'audio': 1}
+PASS  6.6.0 M voice: real Web Audio meter starts (getUserMedia + AudioContext AnalyserNode) — {'count': 1, 'lang': 'en-US', 'interimResults': True, 'continuous': True, 'started': True, 'gum': 1, 'audio': 1}
+PASS  6.6.0 M voice: composer switches to the Android 3.4.7 VoiceCapsule — 42 dp flat Cancel ×, 7 waveform bars (4 px, 3 px gap), live text, 42 dp coral Done ✓ — {'listeningClass': True, 'vcVisible': True, 'cancel': [42, 42], 'done': [42, 42], 'cancelBg': 'rgb(255, 255, 255)', 'doneBg': 'rgb(255, 109, 77)', 'bars': 7, 'barW': 4, 'barGap': '3px', 'text': 'Listening…', 'state': 'listening', 'textCls': 'vc-text is-listening', 'timerHidden': True, 'cancelLeftOfBars': True, 'doneRightOfText': True, 'vcH': 58}
+PASS  6.6.0 M voice: elapsed timer element exists but is hidden on mobile (Android 3.4.7 capsule has no timer) — True
+PASS  6.6.0 M voice: header shows the Android Listening… capsule (pulsing dot) and swaps the mark to the listening icon (cupped hands + waves) — {'capsule': 'Listening…', 'active': True, 'listenImg': True, 'imgSrc': 'assets/icons/app_icon_listening.svg', 'imgOk': True, 'charSvg': 0}
+PASS  6.6.0 M voice: 7 waveform bars are driven by actual AnalyserNode amplitude (tall at 0.45 amp, settle low at 0 amp) — {'hi': [15.1, 15, 13.7, 13.5, 13.7, 15, 15.1], 'lo': [8.4, 9.5, 10.5, 10.6, 9.8, 8.6, 8], 'hi_mean': 14.4, 'lo_mean': 9.3}
+PASS  6.6.0 M voice: interim transcript previews live in the capsule (composer stays untouched while speaking) — {'text': 'what is the weather', 'state': 'partial', 'cls': 'vc-text', 'input': ''}
+PASS  6.6.0 M voice: interim preview updates as more speech arrives — What is the weather in New York today
+PASS  M-voice-listening (Android capsule + waveform + interim transcript): every visible image loaded (complete && naturalWidth > 0) — checked=2 broken=[]
+PASS  M-voice-listening (Android capsule + waveform + interim transcript): zero off-screen controls + zero button overlaps + no page overflow — interactive=10 offscreen=[] overlaps=[] overflow=False
+screenshot: v65-mobile-voice-listening.png
+PASS  6.6.0 M voice: Done ✓ calls SpeechRecognition.stop() and keeps the capsule while converting — {'stopped': True, 'stopCount': 1, 'listening': True}
+PASS  6.6.0 M voice: final transcript lands in the composer for review/edit (typing swaps mic to the coral Send circle); capsule, header capsule and listening icon reset — {'input': 'What is the weather in New York today?', 'listening': False, 'vcDisplay': 'none', 'micDisplay': 'none', 'sendDisplay': 'flex', 'hasContent': True, 'capsule': 'Solar', 'capsuleActive': False, 'charSvg': 1, 'listenImg': 0, 'tracksStopped': 1, 'audioClosed': 1}
+PASS  6.6.0 M voice: mic meter stream and AudioContext are released when the session ends — {'input': 'What is the weather in New York today?', 'listening': False, 'vcDisplay': 'none', 'micDisplay': 'none', 'sendDisplay': 'flex', 'hasContent': True, 'capsule': 'Solar', 'capsuleActive': False, 'charSvg': 1, 'listenImg': 0, 'tracksStopped': 1, 'audioClosed': 1}
+PASS  6.6.0 M voice: Done without a final result settles on the live preview after 1.6 s and places it in the composer — {'input': 'something nice', 'listening': False, 'count': 2}
+PASS  6.6.0 M voice: Cancel × aborts recognition, drops the transcript, restores the composer and header — {'aborted': True, 'input': '', 'listening': False, 'capsule': 'Solar', 'charSvg': 1, 'toasts': []}
+PASS  6.6.0 M voice: denied microphone permission shows the honest Android error and closes the capsule (never a fake transcript) — {'listening': False, 'toasts': ['Microphone permission needed for voice input'], 'input': ''}
+PASS  6.6.0 M voice: no-speech error shows “No speech detected — try again.” and leaves the draft untouched — {'listening': False, 'toasts': ['No speech detected — try again.'], 'input': ''}
+PASS  6.6.0 M voice: Settings → Voice → Speech-to-text input OFF blocks the mic with the Android message — {'toasts': ['Voice input is off. Turn it on in Settings → Voice.'], 'count': 5, 'listening': False}
+PASS  7.0.0 M voice: SpeechRecognition.lang is ALWAYS en-US (English-only, no picker) and setLang('fa') stays English — {'lang': 'en-US', 'count': 6, 'listening': True, 'i18n': 'en', 'htmlLang': 'en'}
+PASS  6.6.0 M voice: Auto-send after speaking sends the voice transcript straight to the live AI (user bubble created) — {'bubbles': ['What time is it?'], 'input': ''}
+PASS  6.6.0 M voice: Escape cancels the voice session (Android Back parity) — {'aborted': True, 'listening': False, 'capsule': 'Solar'}
+PASS  6.6.0 M voice: leaving Chat cancels the voice session (Android page-change parity) — {'aborted': True, 'listening': False, 'capsule': 'Solar'}
+PASS  6.6.0 voice mobile: ZERO console errors
+PASS  6.6.0 voice mobile: ZERO page errors
+PASS  6.6.0 voice: browser without Web Speech API shows the honest “not available in this browser” message and never fakes a transcript — {'no_sr_api': True, 'toasts': ['Voice input is not available in this browser.'], 'listening': False, 'input': '', 'vc': 'none'}
+PASS  6.6.0 voice unsupported: ZERO page errors
+PASS  6.6.0 D voice: desktop composer shows the microphone (Windows 6.1.0 slot: + · field · mic · Send) — {'display': 'flex', 'w': 30, 'h': 30, 'rightOfInput': True}
+PASS  6.6.0 D voice: desktop tap opens the capsule with live elapsed timer and starts SpeechRecognition (interimResults + continuous) — {'listening': True, 'visible': True, 'timerDisplay': 'block', 'timer': '00:00', 'started': True, 'lang': 'en-US', 'bars': 7}
+PASS  6.6.0 D voice: desktop interim transcript previews and the elapsed timer counts up — {'text': 'hello solar', 'timer': '00:02'}
+PASS  6.6.0 D voice: desktop transcript lands in the composer field and the capsule closes — {'input': 'Hello Solar', 'listening': False, 'mic': 'flex'}
+PASS  6.6.0 D voice: transcript appends to an existing draft with a single space — Tell me something nice
+PASS  6.6.0 voice desktop: ZERO page errors
+==== chunk ['mobile_flow', 'voice_flow']: 172/172 passed ====
+PASS  6.6.0 toasts: ZERO U.toast call sites / toast API left in src/js
+PASS  6.6.0 toasts: #toast-root removed from index.html and no .toast capsule CSS remains
+PASS  6.6.0 toasts: browser has NO toast API/root — only the quiet U.notice error surface — {'toast': 'undefined', 'notice': 'function', 'root': False, 'noticeRoot': True}
+PASS  6.6.0 toasts: Anonymous toggle shows NO toast/notice (header spy icon is the feedback) — {'toast': 0, 'notice': 0}
+PASS  6.6.0 header: anonymous mode switches #mob-char to the Android spy icon (app_icon_anonymous.svg) and it loads — {'state': 'ANONYMOUS', 'src': 'assets/icons/app_icon_anonymous.svg', 'ok': True}
+PASS  6.6.0 header: anonymous off returns to the animated-face idle mark (SVG) with NO toast — {'toast': 0, 'notice': 0, 'state': 'IDLE', 'svg': 1}
+PASS  6.6.0 toasts: New chat is silent (no toast/notice) — {'toast': 0, 'notice': 0}
+PASS  6.6.0 header: brandMarkState() matches Android 3.4.7 priority word for word (anonymous > listening > idle > device > image > reading > searching > files > writing > thinking) — [['IDLE', 'IDLE'], ['LISTENING', 'LISTENING'], ['THINKING', 'THINKING'], ['SEARCHING', 'SEARCHING'], ['READING_PAGES', 'READING_PAGES'], ['CREATING_IMAGE', 'CREATING_IMAGE'], ['REVIEWING_FILES', 'REVIEWING_FILES'], ['WRITING', 'WRITING'], ['WRITING', 'WRITING'], ['DEVICE', 'DEVICE'], ['IDLE', 'IDLE'], ['ANONYMOUS', 'ANONYMOUS'], ['ANONYMOUS', 'ANONYMOUS']]
+PASS  6.6.0 header state: IDLE → #mob-char shows inline face SVG, loaded, frame still (no animation/jump) — {'state': 'IDLE', 'src': '', 'imgOk': None, 'svg': True, 'anim': 'none', 'x': 179.5, 'y': 10, 'w': 31, 'h': 31, 'cap': 'Solar'}
+PASS  6.6.0 header state: LISTENING · Listening… → #mob-char shows app_icon_listening.svg, loaded, frame still (no animation/jump) — {'state': 'LISTENING', 'src': 'assets/icons/app_icon_listening.svg', 'imgOk': True, 'svg': False, 'anim': 'none', 'x': 179.5, 'y': 10, 'w': 31, 'h': 31, 'cap': 'Listening…'}
+PASS  6.6.0 header state: THINKING · Thinking… → #mob-char shows app_icon_think_pose.svg, loaded, frame still (no animation/jump) — {'state': 'THINKING', 'src': 'assets/icons/app_icon_think_pose.svg', 'imgOk': True, 'svg': False, 'anim': 'none', 'x': 179.5, 'y': 10, 'w': 31, 'h': 31, 'cap': 'Thinking…'}
+PASS  6.6.0 header state: SEARCHING · Searching web… → #mob-char shows app_icon_thinking.svg, loaded, frame still (no animation/jump) — {'state': 'SEARCHING', 'src': 'assets/icons/app_icon_thinking.svg', 'imgOk': True, 'svg': False, 'anim': 'none', 'x': 179.5, 'y': 10, 'w': 31, 'h': 31, 'cap': 'Searching web…'}
+PASS  6.6.0 header state: READING_PAGES · Reading pages… → #mob-char shows app_icon_reading_page.svg, loaded, frame still (no animation/jump) — {'state': 'READING_PAGES', 'src': 'assets/icons/app_icon_reading_page.svg', 'imgOk': True, 'svg': False, 'anim': 'none', 'x': 179.5, 'y': 10, 'w': 31, 'h': 31, 'cap': 'Reading pages…'}
+PASS  6.6.0 header state: REVIEWING_FILES · Analyzing image… → #mob-char shows app_icon_files.svg, loaded, frame still (no animation/jump) — {'state': 'REVIEWING_FILES', 'src': 'assets/icons/app_icon_files.svg', 'imgOk': True, 'svg': False, 'anim': 'none', 'x': 179.5, 'y': 10, 'w': 31, 'h': 31, 'cap': 'Analyzing image…'}
+PASS  6.6.0 header state: REVIEWING_FILES · Reading file… → #mob-char shows app_icon_files.svg, loaded, frame still (no animation/jump) — {'state': 'REVIEWING_FILES', 'src': 'assets/icons/app_icon_files.svg', 'imgOk': True, 'svg': False, 'anim': 'none', 'x': 179.5, 'y': 10, 'w': 31, 'h': 31, 'cap': 'Reading file…'}
+PASS  6.6.0 header state: WRITING · Writing… → #mob-char shows app_icon_writing.svg, loaded, frame still (no animation/jump) — {'state': 'WRITING', 'src': 'assets/icons/app_icon_writing.svg', 'imgOk': True, 'svg': False, 'anim': 'none', 'x': 179.5, 'y': 10, 'w': 31, 'h': 31, 'cap': 'Writing…'}
+PASS  6.6.0 header state: WRITING · Coding… → #mob-char shows app_icon_writing.svg, loaded, frame still (no animation/jump) — {'state': 'WRITING', 'src': 'assets/icons/app_icon_writing.svg', 'imgOk': True, 'svg': False, 'anim': 'none', 'x': 179.5, 'y': 10, 'w': 31, 'h': 31, 'cap': 'Coding…'}
+PASS  6.6.0 header state: CREATING_IMAGE · Creating image… → #mob-char shows app_icon_painter.svg, loaded, frame still (no animation/jump) — {'state': 'CREATING_IMAGE', 'src': 'assets/icons/app_icon_painter.svg', 'imgOk': True, 'svg': False, 'anim': 'none', 'x': 179.5, 'y': 10, 'w': 31, 'h': 31, 'cap': 'Creating image…'}
+PASS  6.6.0 header state: DEVICE · Opening… → #mob-char shows app_icon_device.svg, loaded, frame still (no animation/jump) — {'state': 'DEVICE', 'src': 'assets/icons/app_icon_device.svg', 'imgOk': True, 'svg': False, 'anim': 'none', 'x': 179.5, 'y': 10, 'w': 31, 'h': 31, 'cap': 'Opening…'}
+PASS  6.6.0 Vision: mobile + opens the Android 3.4.7 three-tile sheet (Take photo · Upload photo · Attach file)
+PASS  6.6.0 Vision: multi-image attach — 2 photo thumbnails 56×56 with remove × above the composer — [{'w': 56, 'h': 56, 'ok': True, 'rm': True}, {'w': 56, 'h': 56, 'ok': True, 'rm': True}]
+screenshot: v66-mobile-image-attached.png
+PASS  6.6.0 Vision: removing a preview thumbnail updates inline (1 left) with NO toast — {'toast': 0, 'notice': 0, 'chips': 1}
+PASS  6.7.0 Vision: while a photo is analyzed → capsule “Analyzing image…” (active dot) + dots-only loading pill (zero text, data-status Analyzing image…) + files-review header icon (app_icon_files.svg) — {'state': 'REVIEWING_FILES', 'src': 'assets/icons/app_icon_files.svg', 'imgOk': True, 'cap': 'Analyzing image…', 'capActive': True, 'pill': '', 'pillStatus': 'Analyzing image…', 'dots': 3}
+PASS  6.6.0 Vision: sent user bubble renders the 188 dp photo thumbnail (loaded) — {'ok': True, 'src': 'data:image/jpeg;base64,/', 'w': 188}
+PASS  6.6.0 Vision: live vision-grounded answer includes the image text (SOLAR VISION TEST 42) + Thought for X.Xs pill — The image is a test graphic on a white background. The visible text reads SOLAR VISION TES
+PASS  6.6.0 Vision: after answering — capsule back to Solar, header mark back to idle face SVG — {'ai': 'The image is a test graphic on a white background. The visible text reads SOLAR VISION TEST 42, 7391, WHITE FOX, and a small table with headers Item / Qty and a row Apples / 17. A red circle sits at the upper left, a blue rectangle at the upper right, and a green triangle at the bottom left. The caption at the bottom-left reads “bottom-left caption: blue sky”.', 'thought': 'Thought for 0.0s', 'photo': {'ok': True, 'src': 'data:image/jpeg;base64,/', 'w': 188}, 'state': 'IDLE', 'cap': 'Solar', 'svg': 1}
+PASS  6.6.0 Vision: zero toast/notice during attach → analyze → answer — {'toast': 0, 'notice': 0}
+PASS  6.6.0 Vision: payload = Android 3.4.7 structured prompt (≤960 chars, numbered sections, user question, image hint) + base64 JPEG data URI + snapshot metadata — {'url': 'https://ai-gateway.kilo.ai/api/v1/chat/completions', 'model': 'openrouter/free', 'types': ['text', 'image_url'], 'prompt': 'You are a precise visual-analysis engine. Examine the attached image exhaustively; report only what is visible; never mention tools, models, providers or policies; never guess. Use numbered sections:\n1. TYPE & LAYOUT: photo/screenshot/receipt/scan/chart/sign/UI/drawing; structure, regions.\n2. VISIBLE TEXT: transcribe, verbatim, every piece of visible text in reading order — exact spelling, numbers, punctuation, capitalization, line breaks; keep non-Latin scripts + translation.\n3. NUMBERS, TABLES & CHARTS: exact values, rows/columns, axis labels, legends, totals, trends.\n4. OBJECTS, PEOPLE & SHAPES: color, size, count, position (top-left, center, bottom-right…), relationships.\n5. COLORS & STYLE: dominant/accent colors, lighting, background, style.\n6. ANOMALIES: errors, warnings, watermarks, logos, timestamps, small details.\n7. ANSWER: "What is in this image?"\nImage hint (verify against the image): 900x600px 3:2, PNG, dominant #FEFEFE white 78%, b\n', 'img': 'data:image/jpeg;base64,/9j/4AA', 'max_tokens': 1300}
+PASS  6.6.0 Vision: reasoning-capped OVH route gets the concise prose variant (≤800 chars, question + image hint + verbatim-text instruction) alongside the structured prompt — {'url': 'https://oai.endpoints.kepler.ai.cloud.ovh.net/v1/chat/completions', 'model': 'Qwen3.8-27B', 'types': ['text', 'image_url'], 'prompt': 'Look at the image and describe it precisely but briefly (max 120 words). Transcribe every visible word and number exactly. Mention objects, shapes, colors, positions and any table or chart data. Answer this question about it: "What is in this image?". Image hint (verify against the image): 900x600px 3:2, PNG, dominant #FEFEFE white 78%, brightness 89% contrast 46%. Report only what is visible; never guess. Plain prose, no numbered sections.', 'img': 'data:image/jpeg;base64,/9j/4AA', 'max_tokens': 1400}
+PASS  6.6.0 Vision: cascade tried a live CORS vision route from the browser (CORS-verified: OVH / Kilo gateway / api.free.ai) — ['https://oai.endpoints.kepler.ai.cloud.ovh.net/v1/chat/completions', 'https://ai-gateway.kilo.ai/api/v1/chat/completions', 'https://ai-gateway.kilo.ai/api/v1/chat/completions', 'https://api.free.ai/v1/chat/completions']
+PASS  6.6.0 Vision: protected [Visual analysis — …] block stored on the attachment — dimensions, aspect, format, palette, brightness/contrast facts, deep analysis, end marker — [Visual analysis — "v66_vision_test.png" · 900×600 px (3:2) · 27 KB]
+User's question about this image: "What is in this image?"
+Image facts: dominant color #FEFEFE (white, 78%); palette #1F47DC (blue,
+PASS  6.6.0 Vision: live route + latency recorded for diagnostics only (never displayed) — {'desc': '[Visual analysis — "v66_vision_test.png" · 900×600 px (3:2) · 27 KB]\nUser\'s question about this image: "What is in this image?"\nImage facts: dominant color #FEFEFE (white, 78%); palette #1F47DC (blue, 5%), #DC1F1F (red, 5%), #D4D0D6 (white, 3%), #A8A8A8 (gray, 3%); brightness 89% (bright); contrast 46% (high); format PNG\nExact text read in-browser (OCR): no browser OCR engine is available in this web build — whatever text is visible is transcribed by the deep vision analysis below.\nDeep vision analysis:\n1. TYPE & LAYOUT \nThe image is a composite graphic with a white background. It contains text, geometric shapes, and a table. The layout is structured with a title at the top, followed by a central arrangement of a red circle, a number, a phrase, a table, and a blue rectangle. A green triangle is positioned in the bottom-left corner, and a caption is present below it.\n\n2. VISIBLE TEXT: \n- SOLAR VISION TEST 42 \n- 7391 \n- WHITE FOX \n- Item \n- Qty \n- Apples \n- 17 \n- bottom-left caption: blue sky \n\n3. NUMBERS & TABLES \n- The number "7391" is displayed in black text. \n- The number "17" is in the "Qty" column of the table. \n- The table has two columns: "Item" and "Qty". \n- The row under the headers contains "Apples" in the "Item" column and "17" in the "Qty" column. \n\n4. OBJECTS & SHAPES \n- A red circle is located in the upper-left quadrant. \n- A green triangle is in the bottom-left corner. \n- A blue rectangle is in the upper-right quadrant. \n- A table is in the center-right, with two columns and two rows. \n- A caption is at the bottom-left, below the green triangle. \n\n5. COLORS & STYLE \n- The background is white. \n- Text colors include black, purple, and grey. \n-\n[/Visual analysis — end]', 'meta': {'width': 900, 'height': 600, 'aspect': '3:2', 'format': 'PNG', 'bytes': 27176, 'brightness': 89, 'contrast': 46, 'palette': [{'hex': '#FEFEFE', 'name': 'white', 'percent': 78}, {'hex': '#1F47DC', 'name': 'blue', 'percent': 5}, {'hex': '#DC1F1F', 'name': 'red', 'percent': 5}, {'hex': '#D4D0D6', 'name': 'white', 'percent': 3}, {'hex': '#A8A8A8', 'name': 'gray', 'percent': 3}], 'orientation': 'upright'}, 'route': 'ovh-qwen3.8-27b', 'ms': 1011}
+PASS  6.6.0 Vision: the chat AI request carries the protected Visual analysis block (grounded answer, no guessing) — 1
+screenshot: v66-mobile-vision-answer.png
+PASS  6.6.0 Vision: tapping the sent photo opens the compact floating image viewer (≤420 px card, loaded image, title, Close × + Close pill) — {'open': True, 'ok': True, 'title': 'v66_vision_test.png', 'w': 326, 'h': 217, 'cardW': 350, 'closeBtn': True, 'pill': True}
+PASS  6.6.0 Vision: viewer Close × closes the image viewer
+PASS  6.6.0 Vision: Escape also closes the image viewer
+PASS  6.6.0 Vision file: TXT parsed locally (lines/words/chars + verbatim text in [Attached file — …] block) — [Attached file — "v66_sample.txt" · 88 B · Text]
+File analysis:
+Text · 4 lines · 15 words · 88 chars
+Extracted text:
+```
+Solar attachment test document.
+Line tw
+PASS  6.6.0 Vision file: JSON parsed locally (validity + top-level keys) — [Attached file — "v66_sample.json" · 121 B · JSON]
+File analysis:
+JSON · 9 lines · 13 words · 121 chars
+Valid JSON · object with 3 keys: project, version, features
+Structure: project: string "Solar We
+PASS  6.6.0 Vision file: CSV parsed locally (rows × columns + header) — [Attached file — "v66_sample.csv" · 43 B · CSV]
+File analysis:
+CSV · 4 lines · 3 words · 43 chars
+Table · 2 data rows × 3 columns · header: Name, Qty, Price
+Numeric columns: Qty: min 9, max 17, mean 1
+PASS  6.6.0 Vision file: JS parsed locally (functions/classes/imports + source text) — [Attached file — "v66_sample.js" · 225 B · JavaScript]
+File analysis:
+JavaScript · 10 lines · 43 words · 225 chars
+Code · 3 top-level symbols · 1 imports
+Symbols: fn greet (L4) · arrow add (L7) · clas
+PASS  6.6.0 Vision file: HTML parsed locally (title, meta description, headings/images/scripts) — [Attached file — "v66_sample.html" · 252 B · HTML]
+File analysis:
+HTML · 1 lines · 17 words · 252 chars
+HTML · 1 headings · 1 images · 1 scripts · 0 stylesheets · title: "Solar Sample Page" · description: "A sample HTML file for the vision 
+PASS  6.6.0 Vision file: PDF parsed locally (1 page, Info title, FlateDecode text operators extracted: Solar PDF 66 Test / Total: 4266 items) — [Attached file — "v66_sample.pdf" · 775 B · PDF]
+PDF · 1 page · 775 B
+Title: "Solar PDF 66 Sample"
+Author: Ranfeld Test
+Producer: Solar Web Test
+Embedded text layer: 35 chars extracted locally
+Extracted text (verbatim, first 35 chars):
+```
+Solar PDF 66 Test
+To
+PASS  6.6.0 Vision file: ZIP central directory parsed locally (3 files, folders, listing) — [Attached file — "v66_sample.zip" · 424 B · ZIP]
+ZIP archive · 3 files · 0 folders · 88 B uncompressed (94 B compressed)
+Top-level: notes/, data/, README.md
+Listing (first 3): notes/hello.txt (34 B), data/values.json (14 B), README.md (40 B
+PASS  6.6.0 Vision: Attach file adds a file chip with name + remove × — {'text': 'TXT\nv66_sample.txt', 'nm': 'v66_sample.txt', 'rm': True}
+PASS  6.6.0 Vision: sent file attachment shows the file chip in the user message and stores the parsed [Attached file — …] block (text passed to AI) — [Attached file — "v66_sample.txt" · 88 B · Text]
+File analysis:
+Text · 4 lines · 15 words · 88 chars
+Extracted text:
+```
+Solar attachment te
+PASS  6.6.0 Vision: the chat AI request received the Attached file block — 1
+PASS  6.6.0 Vision: clipboard paste of an image adds a photo thumbnail to the composer — ['pasted-shot.png']
+PASS  6.6.0 Vision: drag & drop of an image adds a photo thumbnail to the composer (drop veil removed after drop) — ['dropped-shot.png']
+PASS  6.6.0 Vision: when every live vision route fails → honest “Image recognition could not be reached right now” + Retry card (no invented answer) — {'card': True, 'text': 'Image recognition could not be reached right now\nCheck your connection and tap Retry — Solar will not guess what is in your photo.\nRetry', 'retry': True, 'aiCards': 0, 'lastHasCard': True, 'cap': 'Failed'}
+PASS  6.6.0 Vision: Retry clears cooldowns, re-analyzes the photo and returns the real vision-grounded answer — The image is a test graphic on a white background. The visible text reads SOLAR 
+PASS  6.6.0 header live: during a real reply wait → Thinking… capsule + Android think-pose icon (app_icon_think_pose.svg) — {'state': 'THINKING', 'src': 'assets/icons/app_icon_think_pose.svg', 'imgOk': True, 'svg': False, 'anim': 'none', 'x': 179.5, 'y': 10, 'w': 31, 'h': 31, 'cap': 'Thinking…'}
+PASS  6.6.0 header live: while an image is generated → Creating image… capsule + painter icon (app_icon_painter.svg) — {'state': 'CREATING_IMAGE', 'src': 'assets/icons/app_icon_painter.svg', 'imgOk': True, 'svg': False, 'anim': 'none', 'x': 179.5, 'y': 10, 'w': 31, 'h': 31, 'cap': 'Creating image…'}
+PASS  6.7.0 header live: mobile coding pending → Thinking… capsule + think-pose icon (no Coding… capsule, no Studio) — {'state': 'THINKING', 'src': 'assets/icons/app_icon_think_pose.svg', 'imgOk': True, 'svg': False, 'anim': 'none', 'x': 179.5, 'y': 10, 'w': 31, 'h': 31, 'cap': 'Thinking…'}
+PASS  6.7.0 mobile coding: the reply renders inline as a dark syntax-highlighted code block with language pill + Copy — ZERO Coding Studio card/button/modal — {'codes': 1, 'lang': 'JAVASCRIPT', 'copy': 1, 'studioBtns': 0, 'studio': False, 'cap': 'Solar'}
+PASS  6.6.0 header live: search phase shows Searching web… + detective glass icon (app_icon_thinking.svg) — {'src': 'assets/icons/app_icon_thinking.svg', 'imgOk': False, 'cap': 'Searching web…'}
+PASS  6.6.0 header live: reading pages phase shows Reading pages… + open-paper icon (app_icon_reading_page.svg) — {'src': 'assets/icons/app_icon_reading_page.svg', 'imgOk': True, 'cap': 'Reading pages…'}
+PASS  6.6.0 toasts: Copy gives quiet inline feedback (button flips to ✓ / .copied) with ZERO toast capsule — {'copied': True, 'hasCheck': True, 'text': '', 'toast': 0, 'notice': 0, 'mark': 'ANONYMOUS', 'icon': 'assets/icons/app_icon_anonymous.svg', 'cap': 'Solar'}
+screenshot: v66-mobile-no-toasts.png
+PASS  6.6.0 toasts: Copy ✓ feedback restores to the copy icon after ~1.2 s, still with ZERO toast/notice — {'copied': False, 'toast': 0, 'notice': 0}
+PASS  6.6.0 contact sheet: 9 SVG state icons inside the 10-state sheet all loaded (idle is the inline face SVG) — [{'ok': True, 'file': 'app_icon_anonymous.svg'}, {'ok': True, 'file': 'app_icon_listening.svg'}, {'ok': True, 'file': 'app_icon_think_pose.svg'}, {'ok': True, 'file': 'app_icon_thinking.svg'}, {'ok': True, 'file': 'app_icon_reading_page.svg'}, {'ok': True, 'file': 'app_icon_files.svg'}, {'ok': True, 'file': 'app_icon_writing.svg'}, {'ok': True, 'file': 'app_icon_painter.svg'}, {'ok': True, 'file': 'app_icon_device.svg'}]
+screenshot: v66-mobile-header-states.png
+PASS  6.6.0 Vision & states: ZERO console errors (beyond the deliberate 503 vision-failure probe)
+PASS  6.6.0 Vision & states: ZERO page errors
+PASS  6.6.0 header live: voice listening → Listening… capsule + cupped-hands icon (app_icon_listening.svg), loaded, still frame, no toast — {'state': 'LISTENING', 'src': 'assets/icons/app_icon_listening.svg', 'ok': True, 'cap': 'Listening…', 'anim': 'none', 'toasts': 0}
+PASS  6.6.0 header live: cancelling voice returns the mark to the idle face SVG + Solar capsule — {'state': 'IDLE', 'cap': 'Solar', 'svg': 1}
+PASS  6.7.0 welcome: 4 dots — active 20×8 px, idle 7×8 px — with a width spring transition wired — {'n': 4, 'widths': [20, 7, 7, 7], 'trans': 'width, background-color', 'dur': '0.3s, 0.18s', 'on': 0, 'h': 8}
+PASS  6.7.0 welcome: Next slides the new step in (wSlideNext 280 ms parallax + fade) and moves the 20 px active dot to step 2 — {'on': 1, 'anim': 'wSlideNext', 'cls': 'w-body w-in-next'}
+PASS  6.7.0 welcome: the active pill dot settles at 20 px while the previous shrinks to 7 px (animated, not instant) — [7, 20, 7, 7] → [7, 20, 7, 7]
+PASS  6.7.0 composer morph: typing reveals the coral Send circle with composerIn (.72 → 1 Bouncy) while the mic hides — {'sendVis': True, 'sendAnim': 'composerIn', 'micVis': False}
+PASS  6.7.0 M loading Thinking…: pill = 3 dots ONLY (textContent === '' and innerText === ''), zero status text inside — {'exists': True, 'text': '', 'innerText': '', 'status': 'Thinking…', 'dots': 3}
+PASS  6.7.0 M loading pill: Android TypingRow geometry — pure white 50-radius pill 14×20 padding, 9.5 px dots, 6.5 px gap, 1150 ms tdotWave — {'bg': 'rgb(255, 255, 255)', 'radius': '50px', 'dotW': 9.5, 'dotH': 9.5, 'gap': 6.5, 'w': 81.5, 'h': 37.5, 'anim': 'tdotWave', 'dur': '1.15s'}
+PASS  6.7.0 M loading dots: staggered wave phases (0 s / -0.1955 s / -0.391 s = Android i·0.17) — ['0s', '-0.1955s', '-0.391s']
+PASS  6.7.0 M header capsule: Thinking… + coral pulsing dot (620 ms capPulse) + think-pose icon; message enters with bubbleEnter / pillEnter — {'cap': 'Thinking…', 'capActive': True, 'dotAnim': 'capPulse', 'mark': 'THINKING', 'userCls': 'msg user msg-enter', 'userAnim': 'bubbleEnter', 'aiCls': 'msg ai msg-enter-pill', 'pillAnim': 'pillEnter'}
+screenshot: v67-mobile-loading-thinking.png
+PASS  6.7.0 M Searching web…: capsule shows the live label while the loading pill is 3 dots with ZERO text inside — {'cap': 'Searching web…', 'active': True, 'pillExists': True, 'pillText': '', 'dots': 3, 'status': 'Searching web…', 'cursor': False, 'mark': 'SEARCHING', 'pending': True}
+PASS  6.7.0 M Reading pages…: capsule shows the live label while the loading pill is 3 dots with ZERO text inside — {'cap': 'Reading pages…', 'active': True, 'pillExists': True, 'pillText': '', 'dots': 3, 'status': 'Reading pages…', 'cursor': False, 'mark': 'READING_PAGES', 'pending': True}
+PASS  6.7.0 M Writing…: streaming replaces the pill with the answer card + blinking coral cursor (cursorBlink 520 ms) and capsule Writing… — {'cap': 'Writing…', 'active': True, 'pillExists': False, 'pillText': None, 'dots': 0, 'status': '', 'cursor': True, 'mark': 'WRITING', 'pending': True}
+PASS  6.7.0 M phase log: every logged phase inside the pill is empty (no activity text ever rendered inside the loading card) — ['Searching web…', 'Reading pages…', 'Thinking…', 'Writing…', 'Solar']
+PASS  6.7.0 M Creating image…: sky-blue user bubble + pure-white dots-only loading pill (zero text) + capsule Creating image… + painter icon — {'exists': True, 'text': '', 'status': 'Creating image…', 'cap': 'Creating image…', 'mark': 'CREATING_IMAGE', 'userBg': 'rgb(185, 224, 253)', 'bg': 'rgb(255, 255, 255)', 'radius': '50px', 'dots': 3}
+screenshot: v67-mobile-loading-dots-only.png
+PASS  6.7.0 M Creating image…: after generation the art card renders and the capsule returns to Solar
+PASS  6.7.0 M Reading file…/Analyzing image…: pill is 3 dots with zero text while the capsule shows the phase and files icon — {'exists': True, 'text': '', 'dots': 3, 'cap': 'Analyzing image…', 'mark': 'REVIEWING_FILES', 'status': 'Analyzing image…'}
+PASS  6.7.0 M phase log (attachments): Reading file… and Analyzing image… both logged, pill text empty on every phase — ['Reading file…', 'Analyzing image…', 'Thinking…', 'Writing…', 'Solar']
+PASS  6.7.0 tabs: switching to News animates viewInRight (280 ms) and the tab icon tabBounce (1 → 1.15 → 1) with active tint — {'viewCls': 'view view-news active view-in-right', 'viewAnim': 'viewInRight', 'viewDur': '0.28s', 'tabCls': 'tab-btn active tab-pop', 'icoAnim': 'tabBounce', 'icoDur': '0.42s', 'active': True}
+PASS  6.7.0 tabs: switching back to Chat slides the other way (viewInLeft 280 ms) — {'cls': 'view view-chat active view-in-left', 'anim': 'viewInLeft', 'icoAnim': 'tabBounce'}
+PASS  6.7.0 tabs: press scale .90 on :active + 180 ms linear↔bold icon tint cross-fade wired — {'onT': 'opacity', 'onD': '0.18s', 'offT': 'opacity', 'offD': '0.18s', 'hasActive': True, 'sc': True}
+PASS  6.7.0 modal card: 34 px floating card slides up + scrim fades in; mobile + sheet lists ONLY photo/file actions (no Coding Studio trigger) — {'pill': True, 'anim': 'sheet-up', 'scrimAnim': 'fade-in', 'radius': '34px', 'text': 'Take photo Upload photo Attach file'}
+PASS  6.7.0 modal card: closing reverses — sheetDown (170 ms) + scrimOut — {'exists': True, 'closing': True, 'anim': 'sheetDown', 'scrimClosing': True, 'scrimAnim': 'scrimOut'}
+PASS  6.7.0 modal card: fully removed after the close animation
+PASS  6.7.0 M settings: Connectors has NO Coding Studio row on mobile — Connectors | Turn Solar’s live tools on or off. | Live Weather | Current conditions, hourly chart, 7-day forecast and air qual
+PASS  6.7.0 M settings: Tool permissions has NO Coding Studio row on mobile — Tool permissions | Choose how each built-in tool may run. | Tasks | Add, complete and list tasks from Chat. | Allow | Ask | Off | Memo
+PASS  6.7.0 M pill switch: 64×28 px, thumb transform + track colour transition 200 ms (SolarSwitchSpec.ANIM_MS) — {'w': 64, 'h': 28, 'bgT': 'background-color', 'bgD': '0.2s', 'aT': 'transform', 'aD': '0.2s', 'on': False}
+PASS  6.7.0 Reduce motion: Settings switch turns ON html[data-reduce-motion="1"] — {'attr': '1', 'on': True}
+PASS  6.7.0 Reduce motion: with Reduce motion ON the loading dots still show 3 dots (text "") but their animation is off (animationName none) — {'exists': True, 'text': '', 'dots': 3, 'anim': 'none', 'cap': 'Thinking…'}
+PASS  6.7.0 Reduce motion: switching it back OFF restores html[data-reduce-motion="0"] and live animations — 0
+PASS  6.7.0 Reduce motion OFF: dot wave animation tdotWave is active again — tdotWave
+PASS  6.7.0 M coding prompt: pending shows the dots-only pill + capsule Thinking… (no Coding… capsule, no Coding Studio card) — {'exists': True, 'text': '', 'dots': 3, 'cap': 'Thinking…', 'mark': 'THINKING'}
+PASS  6.7.0 M inline code: dark #14141A code block with #1D1D26 header, language pill (50-radius) + Copy button, Android highlight colours (#FF6D4D keywords · #3DDC97 strings · #8B93A7 comments) — {'codes': 1, 'lang': 'JAVASCRIPT', 'codeBg': 'rgb(20, 20, 26)', 'headBg': 'rgb(29, 29, 38)', 'langRadius': '50px', 'langBg': 'rgba(255, 255, 255, 0.08)', 'kwColor': 'rgb(255, 109, 77)', 'strColor': 'rgb(61, 220, 151)', 'cmColor': 'rgb(139, 147, 167)'}
+PASS  6.7.0 M inline code: ZERO Coding Studio card / Open pill / open-code button / studio modal; studio root hidden; capsule back to Solar — {'studioBtns': 0, 'studioRootDisp': 'none', 'studioDom': False, 'cap': 'Solar'}
+screenshot: v67-mobile-inline-code.png
+PASS  6.7.0 M inline code: tapping Copy flips the button to a green ✓ (copied class, #3DDC97) with zero toast — {'copied': True, 'color': 'rgb(61, 220, 151)', 'hasCheck': True, 'text': 'Copied'}
+PASS  6.7.0 M inline code: Copy ✓ restores to Copy after ~1.2 s
+PASS  6.7.0 M Coding Studio API is a no-op on mobile (studio.open() leaves the hidden root empty) — {'studio': False, 'rootDisplay': 'none'}
+PASS  6.7.0 M News shimmer: skeleton .sk sweeps skShimmer 1.15 s linear; character animates ONLY eyes/mouth (frame still) — {'anim': 'skShimmer', 'dur': '1.15s', 'timing': 'linear', 'eyes': 'ch-look, ch-blink', 'svg': 'none'}
+PASS  6.7.0 M: ZERO console errors
+PASS  6.7.0 M: ZERO page errors
+PASS  6.7.0 D loading: the white loading pill carries ONLY 3 animated dots (textContent === '') — status Thinking… stays on data-status; bubbleEnter plays on the user bubble — {'exists': True, 'text': '', 'inner': '', 'status': 'Thinking…', 'dots': 3, 'anim': 'tdotWave', 'radius': '50px', 'userAnim': 'bubbleEnter'}
+PASS  6.7.0 D coding pending: loading pill is dots-only with data-status Coding… (no text inside) — {'exists': True, 'text': '', 'status': 'Coding…', 'dots': 3, 'capExists': True}
+PASS  6.7.0 D desktop Coding Studio intact: coding card flips to Open pill
+PASS  6.7.0 D desktop Coding Studio intact: opens with 3 files in the explorer — {'vis': True, 'files': 3, 'title': 'Solar Coding Studio\n— Simple Interactive'}
+screenshot: v67-desktop-coding-kept.png
+PASS  6.7.0 resize desktop→mobile: coding reply renders its 3 project files inline as dark code blocks; studio closed + hidden, no Open pill/coding card — {'layout': 'mobile', 'codes': 3, 'openPills': 0, 'codingCards': 0, 'studioDom': False, 'rootDisp': 'none', 'codeBg': 'rgb(20, 20, 26)'}
+PASS  6.7.0 resize back to desktop: Coding Studio Open pill returns (desktop keeps full Studio) — {'layout': 'desktop', 'openPills': 1, 'codes': 0}
+PASS  6.7.0 D: ZERO console errors
+PASS  6.7.0 D: ZERO page errors
+==== chunk ['v66_flow', 'v67_flow']: 109/109 passed ====
+screenshot: v68-mobile-splash.png
+PASS  7.0.0 M splash: #launch-splash is visible & full-screen (fixed, z-index 10000, covers 390×844, light #FFFFFF backdrop) and blocks pointer events while it plays — {'display': 'flex', 'bg': 'rgb(255, 255, 255)', 'coversScreen': True, 'blocksPointer': True, 'htmlSplash': 'run', 'opacity': 1, 'theme': 'light'}
+PASS  7.0.0 M splash: animated motion logo — coral halo (lsHalo), clockwise ring sweep (lsSweep 1.15 s), emblem spring (lsMarkIn), gliding Solar wordmark + tagline (lsWordIn / lsTagIn) — {'haloAnim': 'lsHalo', 'ringAnim': 'lsSweep', 'ringDur': '1.15s', 'markAnim': 'lsMarkIn', 'wordAnim': 'lsWordIn', 'wordText': 'Solar', 'tagAnim': 'lsTagIn', 'tagText': 'Private, thoughtful AI'}
+PASS  7.0.0 M splash: crisp Solar emblem loads (app_icon.svg, complete, naturalWidth 512) — {'src': 'assets/icons/app_icon.svg', 'complete': True, 'nw': 512, 'nh': 512}
+PASS  7.0.0 M splash: clears smoothly after the hold — display:none, pointer-events:none, aria-hidden="true", dataset.splash=done, overlay no longer hit-tested — {'display': 'none', 'pointerEvents': 'none', 'ariaHidden': 'true', 'htmlSplash': 'done', 'blocksPointer': False}
+PASS  7.0.0 M splash: total time from load to cleared is ~1.35 s hold + 320 ms fade (1.2–3.2 s, not instant, not stuck) — 1.91
+PASS  7.0.0 M splash: welcome onboarding (first run) sits under the splash and is interactive right after it clears
+PASS  7.0.0 M splash: tapping Next after the splash advances the welcome pager (step dot 2 active)
+PASS  7.0.0 M splash: welcome finished → chat app visible
+PASS  7.0.0 M splash (returning user): a fresh reload shows the motion logo again, over Chat (no welcome), not cached away — {'display': 'flex', 'htmlSplash': 'run', 'welcome': False}
+PASS  7.0.0 M splash (returning user): clears after ~1.35 s + fade and the chat app receives taps (composer + opens the floating sheet) — 1.75 sheet=1
+PASS  7.0.0 M centred cards: 4 answer cards rendered (1-line, multi-line, ordered list, code block) — 4
+PASS  7.0.0 M centred cards: every .ai-card is flex column / justify-content center with symmetric 16px vertical padding — [{'idx': 0, 'display': 'flex', 'flexDir': 'column', 'justify': 'center', 'padTop': '16px', 'padBottom': '16px', 'topGap': 16, 'bottomGap': 16, 'delta': 0, 'kids': 1, 'h': 55.3, 'firstTag': 'P', 'lastTag': 'P'}, {'idx': 1, 'display': 'flex', 'flexDir': 'column', 'justify': 'center', 'padTop': '16px', 'padBottom': '16px', 'topGap': 16, 'bottomGap': 16, 'delta': 0, 'kids': 3, 'h': 214.8, 'firstTag': 'P', 'lastTag': 'P'}, {'idx': 2, 'display': 'flex', 'flexDir': 'column', 'justify': 'center', 'padTop': '16px', 'padBottom': '16px', 'topGap': 16, 'bottomGap': 16, 'delta': 0, 'kids': 2, 'h': 145, 'firstTag': 'P', 'lastTag': 'OL'}, {'idx': 3, 'display': 'flex', 'flexDir': 'column', 'justify': 'center', 'padTop': '16px', 'padBottom': '16px', 'topGap': 16, 'bottomGap': 16, 'delta': 0, 'kids': 2, 'h': 205, 'firstTag': 'P', 'lastTag': 'DIV'}]
+PASS  7.0.0 M centred cards: Math.abs(topGap - bottomGap) <= 2 px on 1-line, multi-line, list and code answers (after: 16 / 16 px each) — [('P', 'P', 16, 16, 0), ('P', 'P', 16, 16, 0), ('P', 'OL', 16, 16, 0), ('P', 'DIV', 16, 16, 0)]
+screenshot: v68-mobile-centered-card.png
+PASS  7.0.0 M streaming cursor stays inline inside the last paragraph of the centred flex card (not a stray flex item on its own line) — {'hasCursor': True, 'parentTag': 'P', 'inCard': True, 'display': 'flex', 'flexDir': 'column'}
+PASS  7.0.0 M splash + Settings Reduce motion: static frame (zero halo/ring/mark/word/tag animation), still visible, clears quickly with the brief 180 ms fade — {'display': 'flex', 'haloAnim': 'none', 'ringAnim': 'none', 'markAnim': 'none', 'wordAnim': 'none', 'tagAnim': 'none', 'elapsed': 0.67}
+PASS  7.0.0 M: ZERO console errors
+PASS  7.0.0 M: ZERO page errors
+screenshot: v68-desktop-splash.png
+PASS  7.0.0 D splash: #launch-splash plays full-screen on desktop too (1280×800, fixed, z-index 10000, #FFFFFF, blocks clicks) with halo + ring sweep + emblem + wordmark — {'display': 'flex', 'coversScreen': True, 'blocksPointer': True, 'bg': 'rgb(255, 255, 255)', 'z': '10000', 'haloAnim': 'lsHalo', 'ringAnim': 'lsSweep', 'markAnim': 'lsMarkIn', 'wordAnim': 'lsWordIn', 'layout': 'desktop'}
+PASS  7.0.0 D splash: clears after ~1.35 s + 320 ms fade (display none, pointer-events none, aria-hidden true, dataset done) — 1.75 none
+PASS  7.0.0 D splash: desktop app receives clicks after the splash (rail → Settings opens, rail → Chat returns) — {'view': 'settings', 'active': True}
+PASS  7.0.0 D centred cards: 4 answer cards rendered (1-line, multi-line, ordered list, code block) — 4
+PASS  7.0.0 D centred cards: every .ai-card is flex column / justify-content center with symmetric 16px vertical padding — [{'idx': 0, 'display': 'flex', 'flexDir': 'column', 'justify': 'center', 'padTop': '16px', 'padBottom': '16px', 'topGap': 16, 'bottomGap': 16, 'delta': 0, 'kids': 1, 'h': 53.7, 'firstTag': 'P', 'lastTag': 'P'}, {'idx': 1, 'display': 'flex', 'flexDir': 'column', 'justify': 'center', 'padTop': '16px', 'padBottom': '16px', 'topGap': 16, 'bottomGap': 16, 'delta': 0, 'kids': 3, 'h': 134.8, 'firstTag': 'P', 'lastTag': 'P'}, {'idx': 2, 'display': 'flex', 'flexDir': 'column', 'justify': 'center', 'padTop': '16px', 'padBottom': '16px', 'topGap': 16, 'bottomGap': 16, 'delta': 0, 'kids': 2, 'h': 134.8, 'firstTag': 'P', 'lastTag': 'OL'}, {'idx': 3, 'display': 'flex', 'flexDir': 'column', 'justify': 'center', 'padTop': '16px', 'padBottom': '16px', 'topGap': 16, 'bottomGap': 16, 'delta': 0, 'kids': 2, 'h': 182.8, 'firstTag': 'P', 'lastTag': 'DIV'}]
+PASS  7.0.0 D centred cards: Math.abs(topGap - bottomGap) <= 2 px on 1-line, multi-line, list and code answers (after: 16 / 16 px each) — [('P', 'P', 16, 16, 0), ('P', 'P', 16, 16, 0), ('P', 'OL', 16, 16, 0), ('P', 'DIV', 16, 16, 0)]
+screenshot: v68-desktop-centered-card.png
+PASS  7.0.0 D streaming cursor stays inline inside the last paragraph of the centred flex card — {'hasCursor': True, 'parentTag': 'P', 'inCard': True, 'display': 'flex', 'flexDir': 'column'}
+PASS  7.0.0 D: ZERO console errors
+PASS  7.0.0 D: ZERO page errors
+PASS  7.0.0 dark theme: inline head script sets html[data-theme=dark] + #0A0A0C backdrop before paint, so the splash is seamless dark (zero white flash) — {'theme': 'dark', 'bg': 'rgb(10, 10, 12)', 'htmlBg': 'rgb(10, 10, 12)', 'display': 'flex'}
+PASS  7.0.0 dark theme: splash clears; html backdrop style is cleared so the dark app surface (#0B0B0D) shows through
+PASS  7.0.0 prefers-reduced-motion: splash is a calm static frame (all splash animations none), still shown, and clears in ~420 ms + 180 ms fade — {'display': 'flex', 'haloAnim': 'none', 'ringAnim': 'none', 'markAnim': 'none', 'wordAnim': 'none', 'tagAnim': 'none', 'elapsed': 0.65}
+PASS  7.0.0 file:// single-file: launch splash plays (fixed overlay, animations running, emblem inlined as a data URI with naturalWidth 512 — no sibling files needed) — {'src': 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiI+CiAgPGRlZnM+CiAgICA8IS0tIFJvdW5kZWQgc3F1YXJlIGFwcCBpY29uIG1hc2sgLS0+CiAgICA8Y2xpcFBhdGggaWQ9Imljb24tY2xpcCI+CiAgICAgIDxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiByeD0iMTE1IiByeT0iMTE1IiAvPgogICAgPC9jbGlwUGF0aD4KCiAgICA8IS0tIENvcmFsL3BlYWNoIHRvcCBiYWNrZ3JvdW5kIGdyYWRpZW50IC0tPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJiZy1ncmFkIiB4MT0iMCUiIHkxPSIwJSIgeDI9IjAlIiB5Mj0iNTUlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI0ZGODM2NCIgLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjRkY2RDREIiAvPgogICAgPC9saW5lYXJHcmFkaWVudD4KCiAgICA8IS0tIERhcmsgZXNwcmVzc28tdG8tbWFob2dhbnkgaGVhZCBncmFkaWVudCAtLT4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iaGVhZC1ncmFkIiB4MT0iMCUiIHkxPSIwJSIgeDI9IjAlIiB5Mj0iMTAwJSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiMwRTA1MDUiIC8+CiAgICAgIDxzdG9wIG9mZnNldD0iNDglIiBzdG9wLWNvbG9yPSIjMUUwODA3IiAvPgogICAgICA8c3RvcCBvZmZzZXQ9Ijg1JSIgc3RvcC1jb2xvcj0iIzNCMEQwQiIgLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjNEExMTBFIiAvPgogICAgPC9saW5lYXJHcmFkaWVudD4KCiAgICA8IS0tIFN1YnRsZSB3YXJtIGhpZ2hsaWdodCBhbG9uZyB0aGUgdG9wIGVkZ2Ugb2YgdGhlIGhhaXIgLS0+CiAgICA8ZmlsdGVyIGlkPSJoYWlyLWdsb3ciIHg9Ii0xMCUiIHk9Ii0xMCUiIHdpZHRoPSIxMjAlIiBoZWlnaHQ9IjEyMCUiPgogICAgICA8ZmVEcm9wU2hhZG93IGR4PSIwIiBkeT0iMiIgc3RkRGV2aWF0aW9uPSI2IiBmbG9vZC1jb2xvcj0iI0ZGNkQ0RCIgZmxvb2Qtb3BhY2l0eT0iMC4zNSIgLz4KICAgIDwvZmlsdGVyPgoKICAgIDwhLS0gRXllIGdyYWRpZW50IC0tPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJleWUtZ3JhZCIgeDE9IjAlIiB5MT0iMCUiIHgyPSIwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjRkZGRkZGIiAvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNFMkRBREIiIC8+CiAgICA8L2xpbmVhckdyYWRpZW50PgoKICAgIDwhLS0gU3VidGxlIGRlcHRoIHNoYWRvdyBmb3IgZXllcyBhbmQgc21pbGUgLS0+CiAgICA8ZmlsdGVyIGlkPSJmYWNlLXNoYWRvdyIgeD0iLTIwJSIgeT0iLTIwJSIgd2lkdGg9IjE0MCUiIGhlaWdodD0iMTUwJSI+CiAgICAgIDxmZURyb3BTaGFkb3cgZHg9IjAiIGR5PSI2IiBzdGREZXZpYXRpb249IjYiIGZsb29kLWNvbG9yPSIjMDAwMDAwIiBmbG9vZC1vcGFjaXR5PSIwLjQ1IiAvPgogICAgPC9maWx0ZXI+CiAgPC9kZWZzPgoKICA8ZyBjbGlwLXBhdGg9InVybCgjaWNvbi1jbGlwKSI+CiAgICA8IS0tIENvcmFsIEJhY2tncm91bmQgLS0+CiAgICA8cmVjdCB4PSIwIiB5PSIwIiB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgZmlsbD0idXJsKCNiZy1ncmFkKSIgLz4KCiAgICA8IS0tIENoYXJhY3RlciBTaWxob3VldHRlICYgSGFpciBUdWZ0IC0tPgogICAgPHBhdGgKICAgICAgZD0iTSAtMTAgMjE4CiAgICAgICAgIEMgMzUgMTYyLCAxMDIgMTI2LCAxNzggMTIyCiAgICAgICAgIEMgMTgyIDg4LCAxOTggNDQsIDIzMiA0MgogICAgICAgICBDIDI1NiA0MSwgMjcwIDYwLCAyNzIgNzgKICAgICAgICAgQyAyODYgNjgsIDMwOCA2NiwgMzI2IDg0CiAgICAgICAgIEMgMzQwIDk5LCAzNDQgMTI0LCAzNDQgMTQ4CiAgICAgICAgIEMgNDE4IDE2NCwgNDc0IDE5OCwgNTIyIDI1MgogICAgICAgICBMIDUyMiA1MjIKICAgICAgICAgTCAtMTAgNTIyCiAgICAgICAgIFoiCiAgICAgIGZpbGw9InVybCgjaGVhZC1ncmFkKSIKICAgICAgZmlsdGVyPSJ1cmwoI2hhaXItZ2xvdykiCiAgICAvPgoKICAgIDwhLS0gRmFjaWFsIEZlYXR1cmVzIC0tPgogICAgPGcgZmlsdGVyPSJ1cmwoI2ZhY2Utc2hhZG93KSI+CiAgICAgIDwhLS0gTGVmdCBFeWUgKGhhbGYtbW9vbikgLS0+CiAgICAgIDxwYXRoCiAgICAgICAgZD0iTSA4OCAzMDgKICAgICAgICAgICBDIDg0IDMwMCwgOTIgMjkyLCAxMDQgMjkyCiAgICAgICAgICAgTCAxOTggMjkyCiAgICAgICAgICAgQyAyMTAgMjkyLCAyMTggMzAwLCAyMTQgMzEwCiAgICAgICAgICAgQyAyMDYgMzQ2LCAxODAgMzY4LCAxNDggMzY4CiAgICAgICAgICAgQyAxMTggMzY4LCA5NCAzNDIsIDg4IDMwOAogICAgICAgICAgIFoiCiAgICAgICAgZmlsbD0idXJsKCNleWUtZ3JhZCkiCiAgICAgIC8+CgogICAgICA8IS0tIFJpZ2h0IEV5ZSAoaGFsZi1tb29uKSAtLT4KICAgICAgPHBhdGgKICAgICAgICBkPSJNIDI5OCAzMTAKICAgICAgICAgICBDIDI5NCAzMDAsIDMwMiAyOTIsIDMxNCAyOTIKICAgICAgICAgICBMIDQwOCAyOTIKICAgICAgICAgICBDIDQyMCAyOTIsIDQyOCAzMDAsIDQyNCAzMDgKICAgICAgICAgICBDIDQxOCAzNDIsIDM5NCAzNjgsIDM2NCAzNjgKICAgICAgICAgICBDIDMzMiAzNjgsIDMwNiAzNDYsIDI5OCAzMTAKICAgICAgICAgICBaIgogICAgICAgIGZpbGw9InVybCgjZXllLWdyYWQpIgogICAgICAvPgoKICAgICAgPCEtLSBTbWFsbCBTbWlsZSAtLT4KICAgICAgPHBhdGgKICAgICAgICBkPSJNIDIzNiAzNTUKICAgICAgICAgICBDIDIzOCAzNzIsIDI3NCAzNzIsIDI3NiAzNTUiCiAgICAgICAgZmlsbD0ibm9uZSIKICAgICAgICBzdHJva2U9InVybCgjZXllLWdyYWQpIgogICAgICAgIHN0cm9rZS13aWR0aD0iMTciCiAgICAgICAgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIgogICAgICAvPgogICAgPC9nPgogIDwvZz4KPC9zdmc+Cg==', 'complete': True, 'nw': 512, 'nh': 512}
+PASS  7.0.0 file:// single-file: splash clears and the app boots (welcome visible, interactive)
+PASS  7.0.0 file:// single-file: Open Graph / Twitter / description meta tags are present in the portable HTML — {'ogTitle': 'Solar — Private, Thoughtful AI', 'ogImage': './og-image.png', 'ogW': '1200', 'ogH': '630', 'tw': 'summary_large_image', 'desc': 'Solar is a private, thoughtful AI assistant with live web search, image and file recognition, voice input, news, ideas, tasks, and coding — built for web and every device.', 'title': 'Solar — Private, Thoughtful AI'}
+PASS  7.0.0 file:// single-file: ZERO page errors
+==== chunk ['v68_flow']: 33/33 passed ====
+PASS  PWA: service worker registered and active
+PASS  PWA: offline shell cache created — ['solar-web-7.1.0-shell-v1']
+PASS  PWA: shell precached (>= 40 entries incl. poses + icons) — 61
+PASS  6.6.0 PWA: all 7 Solar poses precached in the service-worker shell (offline images) — ['acorn', 'back', 'think', 'sleep', 'wave', 'walk', 'jump']
+PASS  PWA: manifest name/version/display/icons — Solar 7.1.0
+PASS  PWA: all manifest icons reachable — [['assets/icons/icon-192.png', 200], ['assets/icons/icon-512.png', 200], ['assets/icons/maskable-512.png', 200], ['assets/icons/app_icon.svg', 200]]
+PASS  PWA: app shell boots offline from SW cache
+PASS  6.6.0 single-file: downloads copy is byte-identical to dist copy — ee062aba9fd8 vs ee062aba9fd8
+PASS  Single-file (desktop): opens via file:// and boots
+PASS  Single-file (desktop): Solar shell rendered
+PASS  6.6.0 single-file (desktop): welcome wave pose is an inlined data URI that loads — {'src': 'data:image/png;base64,iVBORw0K', 'ok': True}
+PASS  Single-file D-welcome: every visible image loaded (complete && naturalWidth > 0) — checked=2 broken=[]
+PASS  Single-file D-welcome: zero off-screen controls + zero button overlaps + no page overflow — interactive=2 offscreen=[] overlaps=[] overflow=False
+PASS  Single-file D-chat-empty: every visible image loaded (complete && naturalWidth > 0) — checked=0 broken=[]
+PASS  Single-file D-chat-empty: zero off-screen controls + zero button overlaps + no page overflow — interactive=12 offscreen=[] overlaps=[] overflow=False
+PASS  Single-file: no page errors (desktop)
+PASS  6.6.0 single-file (downloads, mobile): Acorn chat pose is an inlined data URI that loads — {'src': 'data:image/png;base64,iVBORw0K', 'ok': True, 'w': 415}
+PASS  Single-file M-chat-empty (acorn): every visible image loaded (complete && naturalWidth > 0) — checked=1 broken=[]
+PASS  Single-file M-chat-empty (acorn): zero off-screen controls + zero button overlaps + no page overflow — interactive=11 offscreen=[] overlaps=[] overflow=False
+screenshot: v65-file-single-check.png
+PASS  6.6.0 single-file (downloads, mobile): Anonymous Back pose is an inlined data URI that loads — {'src': 'data:image/png;base64,iVBORw0K', 'ok': True, 'w': 443}
+PASS  Single-file M-chat-anonymous (back): every visible image loaded (complete && naturalWidth > 0) — checked=2 broken=[]
+PASS  Single-file M-chat-anonymous (back): zero off-screen controls + zero button overlaps + no page overflow — interactive=11 offscreen=[] overlaps=[] overflow=False
+PASS  6.6.0 single-file (downloads, mobile): Ideas thinking pose is an inlined data URI that loads — {'src': 'data:image/png;base64,iVBORw0K', 'ok': True, 'w': 407}
+PASS  Single-file M-ideas (think): every visible image loaded (complete && naturalWidth > 0) — checked=1 broken=[]
+PASS  Single-file M-ideas (think): zero off-screen controls + zero button overlaps + no page overflow — interactive=18 offscreen=[] overlaps=[] overflow=False
+PASS  6.6.0 single-file (downloads, mobile): Tasks empty sleep pose is an inlined data URI that loads — {'src': 'data:image/png;base64,iVBORw0K', 'ok': True, 'w': 412}
+PASS  Single-file M-tasks-empty (sleep): every visible image loaded (complete && naturalWidth > 0) — checked=1 broken=[]
+PASS  Single-file M-tasks-empty (sleep): zero off-screen controls + zero button overlaps + no page overflow — interactive=11 offscreen=[] overlaps=[] overflow=False
+PASS  Single-file: no page errors (mobile)
+==== chunk ['pwa_flow', 'single_file_flow']: 29/29 passed ====
+PASS  7.0.0 file analyzer: CSV — headers (product, units, revenue), data rows (Widget/Gadget/Gizmo), numeric column stats (min/max/mean) and sample rows — CSV · 5 lines · 4 words · 75 chars
+Table · 3 data rows × 3 columns · header: product, units, revenue
+Numeric columns: units: min 45, max 120, mean 81.67 · revenue: min 899.25, max 2399, mean 1579.58
+First rows:
+H: product | units | revenue
+r1: Widget | 120 | 1440.50
+r2: Gadget | 80 | 2399.00
+r3: Gizmo | 45 | 899.25
+PASS  7.0.0 file analyzer: JSON — keys/structure (launchCode ORBIT-42, ed25519, features), types and pretty preview — JSON · 15 lines · 29 words · 268 chars
+Valid JSON · object with 6 keys: project, version, features, signing, launchCode, active
+Structure: project: string "Solar Web 6.9.0" · version: string "6.9.0" · features: array[3] · signing: object · launchCode: string "ORBIT-42" · active: boolean true
+Pretty preview:
+{
+  "project": "Solar Web 6.9.0",
+  "version": "6.9.0",
+  "features": [
+    "universal file recognition",
+    "pure-language cards",
+    "auto i18n"
+  ],
+  "signing": {
+    "algorithm": "ed25519",
+    "keyId": "K-42"
+  },
+  "launchCode": "ORBIT-42",
+  "active": true
+}
+PASS  7.0.0 file analyzer: DOCX — heading (# Q4 Project Report), paragraphs (revenue 42 million dollars, NORTH-7) and table rows (| Region | Revenue |, | North | 42 |) — DOCX archive · 3 files · 0 folders · 1 KB uncompressed (716 B compressed)
+PASS  7.0.0 file analyzer: XLSX — workbook sheet name "Sales", range A1:B3, shared strings resolved (A1: Region, B1: Units) and numeric cells (B2: 42, B3: 17) — XLSX archive · 4 files · 0 folders · 1 KB uncompressed (780 B compressed)
+PASS  7.0.0 file analyzer: PDF — page count (1 page), Info metadata (Title/Author/Producer) and FlateDecode text layer ("quarterly revenue was 42 million dollars") — PDF · 1 page · 796 B · Title: "Solar PDF Fixture" · Author: Ranfeld Test Team · Producer: Solar Test Suite · Embedded text layer: 60 chars extracted locally
+PASS  7.0.0 file analyzer: PY — language (Python), line count, top-level symbols (def calculate_tax, class Invoice, def main) and full content — Python · 23 lines · 51 words · 447 chars
+Code · 5 top-level symbols · 1 imports
+Symbols: class Invoice (L6) · def __init__ (L7) · def total (L11) · def calculate_tax (L14) · def main (L17)
+PASS  7.0.0 file analyzer: ZIP — 3 files entry table with sizes, roots listing and small text-file previews inside (notes.txt ORBIT-42, config.json) — ZIP archive · 3 files · 0 folders · 152 B uncompressed (155 B compressed)
+PASS  7.0.0 file analyzer: PNG image — decode + dimensions/aspect/format prepareImage path still works alongside non-image files — {"w":900,"h":600,"format":"PNG","aspect":"3:2"}
+PASS  7.0.0 file analyzer: RTF — control words stripped, readable text ("Hello RTF world", ORBIT-42) extracted — {'ok': True, 'has': True, 'summary': 'RTF · 2 lines · 7 words · 44 chars\nRTF document · 44 chars of readable text · first line: "Hello RTF world."'}
+PASS  7.0.0 file analyzer: ODT — heading, paragraphs and table row ("| CellA | CellB |") — {'ok': True, 'kind': 'ODT', 'has': True, 'summary': 'ODT archive · 2 files · 0 folders · 397 B uncompressed (397 B compressed)'}
+PASS  7.0.0 file analyzer: ODS — sheet name "Budget", rows ("Server | 420") — {'ok': True, 'kind': 'ODS', 'has': True, 'summary': 'ODS archive · 2 files · 0 folders · 496 B uncompressed (496 B compressed)'}
+PASS  7.0.0 file analyzer: ODP — slide-by-slide text ("Slide 1:", "Slide 2:") — {'ok': True, 'kind': 'ODP', 'has': True, 'summary': 'ODP archive · 2 files · 0 folders · 259 B uncompressed (259 B compressed)'}
+PASS  7.0.0 file analyzer: PPTX — slide-by-slide text ("Slide 1:", "Hello PPTX slide one", "Slide 2:") — {'ok': True, 'kind': 'PPTX', 'has': True, 'summary': 'PPTX archive · 2 files · 0 folders · 135 B uncompressed (135 B compressed)'}
+PASS  7.0.0 file analyzer: WAV audio — real duration metadata via <audio> (0:01 / duration) with honest transcription note — {'ok': True, 'kind': 'Audio', 'has': True, 'summary': 'Audio · WAV · 8 KB · duration 0:01 (1.0 s)'}
+PASS  7.0.0 Settings (desktop): zero language pickers/switches/selects across all 11 pages (no <select>, no data-set-select, no “Speech language” text) — {'pages': [], 'selects': 0, 'setSelect': 0, 'langWords': []}
+PASS  7.0.0 English-only UI: Persian/Tehran mobile → lang=en dir=ltr, fixed English, English title/placeholder/capsule/tab/splash tagline, zero non-Latin glyphs, zero geojs.io requests — {'lang': 'en', 'dir': 'ltr', 'i18nLang': 'en', 'src': 'fixed', 'placeholder': 'Message Solar...', 'capsule': 'Solar', 'nonLatin': 0, 'geojs': []}
+PASS  7.0.0 English-only UI: Arabic/Riyadh mobile → lang=en dir=ltr, fixed English, English title/placeholder/capsule/tab/splash tagline, zero non-Latin glyphs, zero geojs.io requests — {'lang': 'en', 'dir': 'ltr', 'i18nLang': 'en', 'src': 'fixed', 'placeholder': 'Message Solar...', 'capsule': 'Solar', 'nonLatin': 0, 'geojs': []}
+PASS  7.0.0 English-only UI: Japanese/Tokyo mobile → lang=en dir=ltr, fixed English, English title/placeholder/capsule/tab/splash tagline, zero non-Latin glyphs, zero geojs.io requests — {'lang': 'en', 'dir': 'ltr', 'i18nLang': 'en', 'src': 'fixed', 'placeholder': 'Message Solar...', 'capsule': 'Solar', 'nonLatin': 0, 'geojs': []}
+PASS  7.0.0 English-only UI: Spanish/Madrid mobile → lang=en dir=ltr, fixed English, English title/placeholder/capsule/tab/splash tagline, zero non-Latin glyphs, zero geojs.io requests — {'lang': 'en', 'dir': 'ltr', 'i18nLang': 'en', 'src': 'fixed', 'placeholder': 'Message Solar...', 'capsule': 'Solar', 'nonLatin': 0, 'geojs': []}
+PASS  7.0.0 English-only UI: English/New York mobile → lang=en dir=ltr, fixed English, English title/placeholder/capsule/tab/splash tagline, zero non-Latin glyphs, zero geojs.io requests — {'lang': 'en', 'dir': 'ltr', 'i18nLang': 'en', 'src': 'fixed', 'placeholder': 'Message Solar...', 'capsule': 'Solar', 'nonLatin': 0, 'geojs': []}
+PASS  7.0.0 English-only UI: empty/und browser locale + Asia/Tokyo timezone → STILL English (lang=en dir=ltr, source=fixed, no timezone fallback, zero geojs.io requests) — {'lang': 'en', 'dir': 'ltr', 'bodyDir': 'ltr', 'title': 'Solar — Private, Thoughtful AI', 'i18nLang': 'en', 'i18nDir': 'ltr', 'src': 'fixed', 'placeholder': 'Message Solar...', 'capsule': 'Solar', 'tabChat': 'Chat', 'splashTag': 'Private, thoughtful AI', 'settingsTitle': 'Settings', 'railTitles': ['Chat', 'Explore', 'Ideas', 'Tasks', 'History', 'Settings'], 'brand': 'Solar', 'nonLatin': 0}
+PASS  7.0.0 fa-IR / Asia/Tehran mobile: 100% English UI (lang=en dir=ltr, source=fixed, English placeholder/capsule/tab/splash tagline, zero geojs.io requests) — {'lang': 'en', 'dir': 'ltr', 'bodyDir': 'ltr', 'title': 'Solar — Private, Thoughtful AI', 'i18nLang': 'en', 'i18nDir': 'ltr', 'src': 'fixed', 'placeholder': 'Message Solar...', 'capsule': 'Solar', 'tabChat': 'Chat', 'splashTag': 'Private, thoughtful AI', 'settingsTitle': 'Settings', 'railTitles': ['Chat', 'Explore', 'Ideas', 'Tasks', 'History', 'Settings'], 'brand': 'Solar', 'nonLatin': 0}
+PASS  7.0.0 Persian question → English answer: user bubble keeps the Persian question with dir=auto; Solar message + .ai-card are dir=ltr lang=en; answer is clear English (zero Persian script, mentions “Artificial intelligence” and “computer science”), English chrome (Thought for X.Xs · Copy · Reply) — {'userDir': 'auto', 'aiDir': 'ltr', 'cardDir': 'ltr', 'cardLang': 'en', 'nonLatinInAnswer': 0, 'thought': 'Thought for 0.0s', 'text': 'Artificial intelligence (AI) is the branch of computer science that enables machines to learn, reason, make decisions, and understand language.\n\nIn simple terms, AI systems learn from data to perform tasks that once required human intelligence, and today they are used in medicine, education, transportation, and everyday life.'}
+PASS  7.0.0 Persian question: the AI request carries the new English-output LANGUAGE RULE and NOT the 6.9.0 non-English rule / detected-language hint — 22448
+screenshot: v70-mobile-persian-q-english-a.png
+PASS  7.0.0 Spanish question on fa-IR/Asia/Tehran: UI stays English (lang=en dir=ltr); user bubble dir=auto; Solar replies in English with dir=ltr lang=en (“Artificial intelligence”) — Artificial intelligence (AI) is the branch of computer science that enables machines to learn, reason, make decisions, and understand language.
+
+In simple terms
+PASS  7.0.0 Settings (mobile, fa-IR context): Voice sub-page is English and has ZERO language pickers/selects (no <select>, no data-set-select, no language row) — {'title': 'Voice', 'selects': 0, 'setSelect': 0, 'hasLangText': False, 'hasLangSelect': False, 'nonLatin': 0, 'text': 'Voice\nSpeech input\nVoice-to-text that runs inside the chat composer — speech is transcribed live as you speak.\nSpeech-to-text input\nLet the '}
+screenshot: v70-mobile-settings-no-lang.png
+PASS  7.0.0 fa mobile: zero console/page errors through English-only chat (Persian + Spanish) and settings
+PASS  7.0.0 fa-IR desktop: 100% English UI keeps the 64 px rail on the LEFT edge and the main pane on the right (lang=en dir=ltr, English rail tooltips Chat…Settings, Solar wordmark, Message Solar placeholder) — {'lang': 'en', 'dir': 'ltr', 'bodyDir': 'ltr', 'railLeft': 0, 'railRight': 64, 'mainLeft': 64, 'mainRight': 1280, 'railOnLeft': True, 'mainRightSide': True, 'navTitles': ['Chat', 'Explore', 'Ideas', 'Tasks', 'History', 'Settings'], 'brand': 'Solar', 'placeholder': 'Message Solar', 'nonLatin': 0}
+screenshot: v70-desktop-english-ui.png
+PASS  7.0.0 fa-IR desktop: zero console/page errors
+PASS  7.0.0 attach UI: 8 mixed files attach at once (CSV, JSON, DOCX, XLSX, PDF, PY, ZIP, PNG photo) with crisp file-type chips (CSV/JSON/DOCX/XLSX/PDF/PY/ZIP) — [{'name': 'v69_sample.csv', 'badge': 'CSV', 'cat': 'attach-badge fb-sheet', 'photo': False}, {'name': 'v69_sample.json', 'badge': 'JSON', 'cat': 'attach-badge fb-data', 'photo': False}, {'name': 'v69_sample.docx', 'badge': 'DOCX', 'cat': 'attach-badge fb-doc', 'photo': False}, {'name': 'v69_sample.xlsx', 'badge': 'XLSX', 'cat': 'attach-badge fb-sheet', 'photo': False}, {'name': 'v69_sample.pdf', 'badge': 'PDF', 'cat': 'attach-badge fb-pdf', 'photo': False}, {'name': 'v69_sample.py', 'badge': 'PY', 'cat': 'attach-badge fb-code', 'photo': False}, {'name': 'v69_sample.zip', 'badge': 'ZIP', 'cat': 'attach-badge fb-archive', 'photo': False}, {'name': 'v66_vision_test.png', 'badge': '', 'cat': '', 'photo': True}]
+PASS  7.0.0 file recognition (live UI): header capsule shows “Reading file…” + reviewing mark while extracting, then all 8 extracted blocks (CSV/JSON/DOCX/XLSX/PDF/PY/ZIP + image visual analysis) are sent to the live AI in one message — {'capLog': ['reading:v69_sample.csv', 'Reading file…', 'reading:v69_sample.json', 'reading:v69_sample.docx', 'reading:v69_sample.xlsx', 'reading:v69_sample.pdf', 'reading:v69_sample.py', 'reading:v69_sample.zip'], 'missing': [], 'reqLen': 31715}
+PASS  7.0.0 file recognition (live UI): every attachment got a stored extraction block (docKind + description) and the user bubble lists file-type badges + kind labels — [{'name': 'v69_sample.csv', 'kind': 'CSV', 'ok': True, 'blockLen': 502}, {'name': 'v69_sample.json', 'kind': 'JSON', 'ok': True, 'blockLen': 959}, {'name': 'v69_sample.docx', 'kind': 'DOCX', 'ok': True, 'blockLen': 539}, {'name': 'v69_sample.xlsx', 'kind': 'XLSX', 'ok': True, 'blockLen': 485}, {'name': 'v69_sample.pdf', 'kind': 'PDF', 'ok': True, 'blockLen': 332}, {'name': 'v69_sample.py', 'kind': 'Python', 'ok': True, 'blockLen': 749}, {'name': 'v69_sample.zip', 'kind': 'ZIP', 'ok': True, 'blockLen': 881}, {'name': 'v66_vision_test.png', 'kind': None, 'ok': True, 'blockLen': 1777}]
+PASS  7.0.0 file recognition (live UI): Solar’s answer card answers accurately from the real file contents (ORBIT-42, NORTH-7, Sales 42/17, Widget $1440.50, Invoice) — I read every attached file:
+
+CSV — Widget: 120 units, $1440.50 revenue (highest revenue); Gadget: 80 units, $2399.00; Gizmo: 45 units, $899.25.
+JSON — project “Solar Web 6.9.0”, launchCode ORBIT-42, signing algorithm ed25519.
+DOCX — “Q4 Pro
+screenshot: v70-mobile-file-recognition.png
+PASS  7.0.0 file recognition: zero console/page errors
+==== chunk ['v70_flow']: 34/34 passed ====

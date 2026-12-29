@@ -1,0 +1,94 @@
+name: Build Solar for iOS 1.0.0 (.ipa)
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+  workflow_dispatch:
+
+concurrency:
+  group: solar-ios-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  core-tests:
+    name: SolarCoreTests (SwiftPM · swift test)
+    # Xcode 26 ships on the macos-26 runner; change to macos-15 for Xcode 16 if needed.
+    runs-on: macos-26
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Show Xcode & Swift versions
+        run: |
+          xcodebuild -version
+          swift --version
+          xcrun simctl list runtimes | head -20
+
+      - name: Run SolarCoreTests
+        run: swift test --disable-sandbox
+
+  build-ipa:
+    name: Build unsigned Solar-iOS-1.0.0.ipa (iphoneos · Release)
+    needs: core-tests
+    runs-on: macos-26
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Show Xcode version
+        run: xcodebuild -version
+
+      - name: Build Solar.app for device (unsigned)
+        run: |
+          xcodebuild \
+            -project SolarIOS.xcodeproj \
+            -scheme Solar \
+            -sdk iphoneos \
+            -configuration Release \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_STYLE=Manual \
+            CODE_SIGN_IDENTITY="" \
+            DEVELOPMENT_TEAM="" \
+            build
+
+      - name: Package unsigned .ipa
+        run: |
+          mkdir -p dist/Payload
+          cp -R build/Build/Products/Release-iphoneos/Solar.app dist/Payload/
+          (cd dist && zip -qry ../Solar-iOS-1.0.0-unsigned.ipa Payload)
+          ls -lh Solar-iOS-1.0.0-unsigned.ipa
+          shasum -a 256 Solar-iOS-1.0.0-unsigned.ipa
+
+      - name: Build for iOS Simulator (compile check)
+        run: |
+          xcodebuild \
+            -project SolarIOS.xcodeproj \
+            -scheme Solar \
+            -sdk iphonesimulator \
+            -configuration Debug \
+            -derivedDataPath build-sim \
+            CODE_SIGNING_ALLOWED=NO \
+            build
+
+      - name: Upload .ipa artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Solar-iOS-1.0.0-unsigned-ipa
+          path: Solar-iOS-1.0.0-unsigned.ipa
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Upload build logs on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-logs
+          path: |
+            build/Logs/**
+            build-sim/Logs/**
+          if-no-files-found: ignore
+          retention-days: 7

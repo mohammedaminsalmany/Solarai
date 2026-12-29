@@ -1,0 +1,86 @@
+PASS  PWA manifest: display_override ["window-controls-overlay","standalone"], standalone display, lang en dir ltr, start_url/scope
+PASS  PWA manifest: maskable icons 192 + 512 and any icons 192 + 512 exist as valid PNGs of the declared size
+PASS  PWA manifest: 4 app shortcuts New Chat / Markets / Weather / Tasks with ?action=new-chat & ?view= routes
+PASS  PWA manifest: share_target (GET form, title/text/url params) + file_handlers (pdf, txt, docx, xlsx, pptx, png, json)
+PASS  Service worker: cache solar-chromeos-1.0.0-shell-v1 and every precached shell file exists in dist/ (incl. chromeos.css + new views)
+PASS  English-only UI: <html lang="en" dir="ltr">, version 1.0.0, zero geojs, zero language pickers in Settings, single en locale
+PASS  Language rule verbatim: prompts.js LANGUAGE_RULE + OTHER-LANGUAGE REQUESTS and ai.js OUTPUT LANGUAGE directive carry the English-only refusal
+PASS  Material You tokens: Light canvas #EFF2F7 / card #FFFFFF / tonal #E3E8F0 / ink #1A1D24; Dark #111318 / #1A1D22 / #262B34 / #F2F4F8; coral #FF6D4D; rail 76→232; glance 304
+PASS  ZERO banned image-vendor token anywhere: src/, dist/, tests/, shots/, zips, downloads (names + bytes, case-insensitive)
+PASS  Downloads: Solar-ChromeOS-1.0.0.zip, Solar-ChromeOS-1.0.0.html, Solar-ChromeOS-Extension-1.0.0.zip exist and are non-trivial — [6172874, 3182034, 1809722]
+PASS  Single-file HTML equals dist copy (sha256) and carries the ChromeOS 1.0.0 marker; no external script/link tags
+PASS  PWA zip: README has Chromebook install steps (Install icon, Load unpacked, file:// portable), dist/ + portable HTML included
+PASS  Extension zip (MV3): manifest_version 3, side_panel.default_path, permissions ["sidePanel","storage"], action + icons 16/48/128 valid, sidepanel.html + no manifest link
+PASS  og-image.png is 1200×630 in dist/ (and assets/)
+PASS  1366×768: mode "full" — 3-pane layout (76 px rail + ~986 px workspace + 304 px Glance Panel) with no bottom nav — {'railW': 76, 'glanceW': 304, 'mainW': 986}
+PASS  App bar: Solar state emblem (animated SVG), concise view title "Chat", Ctrl+K Quick Launch pill, Light/Dark toggle, Glance toggle, Anonymous button
+PASS  Navigation Rail has the 10 ChromeOS routes with a pill active indicator (999 px) on Chat — {'items': 10, 'active': ['chat'], 'radius': '999px'}
+PASS  Material You Light surfaces painted: canvas #EFF2F7 (rgb(239,242,247)) and elevated card #FFFFFF — {'canvas': 'rgb(239, 242, 247)', 'card': 'rgb(255, 255, 255)'}
+PASS  Chat empty state: Solar wave pose + 4 ChromeOS quick-prompt chips — ['What can you do?', 'Today’s top headlines', 'Plan my day', 'Explain quantum computing simply']
+PASS  Glance Panel: Live Weather (fixture 55°F-ish + Live · updated), Live Markets mini-list (S&P/NASDAQ/Dow/Apple with %), Active tasks 3 with check buttons — {'weather': 'WEATHER\nOpen\n41°F\nPartly cloudy\nNew York · H 44°F L 35°F\nLive · updated 1:05 AM', 'markets': 'MARKETS\nAll\nS&P 500\n^GSPC\n7,418.97\n▼ -0.16%\nNASDAQ\n^IXIC\n25,090.63\n▼ -0.38%\nDow '}
+PASS  Zero data-source labels on Weather / Markets / FX / Glance cards (only "Live · updated …")
+PASS  Glance Panel active tasks are checkable (tick "Review Solar ChromeOS build" → done, removed from the active list, saved in store) — {'active': 2, 'done1': True, 'hasT1': False}
+PASS  Glance Panel quick-add task input adds an active task and re-renders the list
+PASS  Typing pill is dots-only (3 <i> dots, no text) — {'dots': 3, 'text': '', 'visible': True}
+PASS  Chat reply: live fixture answer renders in a centered response card (Δ 0 px), Material You 26 px radius + white elevated container — {'delta': 0, 'radius': '26px', 'text': 'I am Solar, an AI.'}
+PASS  Chat reply: collapsible "Thought for X.Xs" pill + tonal coral user bubble (rgb(255, 218, 209)) — {'thought': 'Thought for 3.2s', 'bubble': 'rgb(255, 218, 209)'}
+PASS  Sources drawer opens docked into the 304 px Glance column in full mode (no scrim overlay), listing real source rows — {'rows': 10, 'w': 304, 'right': 0, 'top': 60, 'scrimDisplay': 'none', 'bodyOpen': True, 'title': 'Sources', 'radius': '0px'}
+PASS  Escape closes the Sources drawer
+PASS  Dark mode: data-theme="dark", canvas #111318 (rgb(17,19,24)), cards #1A1D22 (rgb(26,29,34)), tonal active pill #262B34 (rgb(38,43,52)), theme-color #111318 — {'theme': 'dark', 'bodyBg': 'rgb(17, 19, 24)', 'cardBg': 'rgb(26, 29, 34)', 'navPill': 'rgb(38, 43, 52)', 'glow': '#111318', 'meta': '#111318', 'themeIcon': False}
+PASS  Ctrl+. collapses the Glance Panel (display none, main widens to 1290) and restores it again — {'hidden': True, 'pressed': 'false', 'mainW': 1290}
+PASS  Ctrl+1..7 switch the 7 primary views (Chat, Explore, Headlines, Markets, Weather, Tasks, Ideas) and update the view title — [{'view': 'chat', 'title': 'Chat'}, {'view': 'explore', 'title': 'Explore'}, {'view': 'headlines', 'title': 'Headlines'}, {'view': 'markets', 'title': 'Markets'}, {'view': 'weather', 'title': 'Weather'}, {'view': 'tasks', 'title': 'Tasks'}, {'view': 'ideas', 'title': 'Ideas'}]
+PASS  Ctrl+N starts a new chat, switches to Chat and focuses the composer — {'n': 2, 'view': 'chat', 'active': 'composer-input'}
+PASS  Dynamic header emblem: every BrandMarkState paints its own app icon (9 state icons) and IDLE returns to the animated SVG — {'SEARCHING': 'assets/icons/app_icon_thinking.svg', 'THINKING': 'assets/icons/app_icon_think_pose.svg', 'WRITING': 'assets/icons/app_icon_writing.svg', 'CREATING_IMAGE': 'assets/icons/app_icon_painter.svg', 'READING_PAGES': 'assets/icons/app_icon_reading_page.svg', 'REVIEWING_FILES': 'assets/icons/app_icon_files.svg', 'LISTENING': 'assets/icons/app_icon_listening.svg', 'DEVICE': 'assets/icons/app_icon_device.svg', 'ANONYMOUS': 'assets/icons/app_icon_anonymous.svg', 'IDLE': 'svg'}
+PASS  Motion-logo splash exists (#launch-splash with ls-ring sweep) and dismisses after boot
+PASS  1366×768 desktop flow: zero console errors, zero page errors, zero failed local requests — {'console': [], 'page': []}
+PASS  Ctrl+K opens the ChromeOS Launcher: search pill focused, grouped results (Views / Actions / Quick prompts), first item selected, glass scrim — {'count': 40, 'groups': ['Views', 'Actions', 'Quick prompts'], 'first': 'Chat'}
+PASS  Launcher search + Enter jumps to Weather (Launcher closes, view title updates, weather card mounts) — {'view': 'weather', 'title': 'Weather', 'launcher': False, 'hasWx': True}
+PASS  Weather view: live hero card with temperature, condition, hourly SVG chart, 8 stat tiles, 7-day forecast, "Live · updated …" chip — {'temp': '41°', 'cond': 'Partly cloudy', 'days': 7, 'stats': 8, 'chart': True, 'live': ' Live · updated 1:05 AM'}
+PASS  Launcher filter matches Quick prompts (Ideas catalog) for a typed query — ['Five titles for a newsletter']
+PASS  Escape closes the Launcher
+PASS  "/" opens the Launcher when no input is focused
+PASS  Navigation Rail routes through all 10 views (Explore · Headlines · Markets · Weather · Tasks · Ideas · Coding · History · Settings · Chat) with active pill tracking — [{'v': 'explore', 't': 'Explore', 'active': ['explore']}, {'v': 'headlines', 't': 'Headlines', 'active': ['headlines']}, {'v': 'markets', 't': 'Markets', 'active': ['markets']}, {'v': 'weather', 't': 'Weather', 'active': ['weather']}, {'v': 'tasks', 't': 'Tasks', 'active': ['tasks']}, {'v': 'ideas', 't': 'Ideas', 'active': ['ideas']}, {'v': 'coding', 't': 'Coding', 'active': ['coding']}, {'v': 'history', 't': 'History', 'active': ['history']}, {'v': 'settings', 't': 'Settings', 'active': ['settings']}, {'v': 'chat', 't': 'Chat', 'active': ['chat']}]
+PASS  Navigation Rail expands 76 px → 232 px with labels (aria-expanded=true) and collapses back to 76 px — {'expandedW': 232, 'collapsedW': 76}
+PASS  Headlines view: 8 category pill chips (Top selected), live article cards (>=6) with Ask Solar + rounded 26 px Material You card — {'cards': 18, 'chips': 8, 'onChip': 'Top', 'ask': 18, 'title': 'Plane crashes in Nigeria, killing 4', 'radius': '26px'}
+PASS  Headlines category chip switch reloads the feed (Tech selected, cards re-rendered) — {'on': 'technology', 'cards': 24}
+PASS  Headlines live search filters cards (empty state when nothing matches)
+PASS  Markets view: live stock tiles (6, all priced) with sparklines + tabular numerals + FX tiles + "Live · updated …" chip — {'tiles': 6, 'filled': 6, 'fx': 6, 'sparks': 12, 'tabular': 'tabular-nums', 'live': ' Live · updated 1:05 AM'}
+PASS  Tasks view: add bar creates a task and the Glance Panel active tasks list updates with it — {'has': True, 'count': 1, 'glanceHas': True}
+PASS  Launcher action "Clear completed tasks" removes done tasks and refreshes the Glance tasks list
+PASS  Ideas (>= 24 prompt cards), History and Settings views render; Settings has 11 categories, zero language <select> pickers, About Solar ChromeOS 1.0.0 — {'ideas': 36, 'title': 'Settings', 'nav': 11, 'selects': 0, 'about': False}
+PASS  Launcher + views flow: zero console errors, zero page errors, zero failed local requests — {'console': [], 'page': []}
+PASS  683×768 50/50 split-screen: mode "split", Glance Panel collapsed (display none), compact 76 px icon rail, workspace 607 px, no bottom nav — {'mode': 'split', 'rail': {'x': 0, 'y': 60, 'w': 76, 'h': 708, 'display': 'flex'}, 'main': {'x': 76, 'y': 60, 'w': 607, 'h': 708, 'display': 'block'}, 'glance': {'x': 0, 'y': 0, 'w': 0, 'h': 0, 'display': 'none'}, 'bottomnav': {'x': 0, 'y': 0, 'w': 0, 'h': 0, 'display': 'none'}, 'appbar': {'x': 0, 'y': 0, 'w': 683, 'h': 60, 'display': 'flex'}, 'launchLabel': 'none', 'brandSub': 'none', 'railItems': 10, 'title': 'Chat'}
+PASS  Split-screen Glance toggle slides the 304 px Glance Panel in as an overlay (fixed right, workspace stays 607 px) — {'open': True, 'display': 'flex', 'pos': 'fixed', 'w': 304, 'right': 0, 'mainW': 607}
+PASS  Escape closes the split-screen Glance overlay
+PASS  Split-screen Headlines collapses to a single-column card list — 1
+PASS  683×768 split flow: zero console errors, zero page errors — {'console': [], 'page': []}
+PASS  900×1200 tablet portrait: mode "tablet", compact rail hidden, touch bottom navigation bar visible (5 items, each ≥ 44 px high), Glance hidden — {'mode': 'tablet', 'items': [{'nav': 'chat', 'w': 177, 'h': 63}, {'nav': 'explore', 'w': 177, 'h': 63}, {'nav': 'headlines', 'w': 177, 'h': 63}, {'nav': 'tasks', 'w': 177, 'h': 63}, {'nav': 'cos-more-btn', 'w': 177, 'h': 63}]}
+PASS  Tablet touch targets: app-bar icon buttons ≥ 44 px, suggestion chips ≥ 44 px, composer + / Send ≥ 44 px — {'iconBtn': {'w': 46, 'h': 46}, 'chips': [46, 46, 46, 46], 'plus': {'w': 44, 'h': 44}, 'send': {'w': 82, 'h': 44}}
+PASS  Tablet bottom navigation switches views and shows the pill active indicator — {'view': 'headlines', 'active': ['headlines']}
+PASS  Tablet "More" opens the Navigation Drawer with all 10 routes (each ≥ 44 px tall) plus New chat — {'w': 320, 'heights': [52, 52, 52, 52]}
+PASS  Drawer route tap navigates to Weather and closes the drawer — {'view': 'weather', 'closed': True}
+PASS  900×1200 tablet flow: zero console errors, zero page errors — {'console': [], 'page': []}
+PASS  Coding view: ChromeOS empty state with prompt input + "Blank index.html" starter inside workspace (not a body-level overlay) — {'empty': True, 'title': 'Solar — Coding · ChromeOS', 'head': True}
+PASS  Coding Studio mounts inline inside #view-coding (split code editor + sandboxed iframe live preview, file explorer, highlighted code, console, project picker) — {'files': 3, 'srcdoc': 5322, 'console': 'CONSOLE / OUTPUT\nClear\n✓ /index.html — HTML structure balanc', 'picker': ['Simple Interactive Calculator']}
+PASS  Coding Studio preview iframe is sandboxed (allow-scripts) and receives the generated project HTML
+PASS  Editing code in the inline studio updates the live preview (auto-refresh re-renders the iframe srcdoc)
+PASS  Solar.Views.studio.open(projectId) routes into the ChromeOS Coding view with that project mounted — {'view': 'coding', 'mounted': True, 'pid': 'pk6q34yfs2'}
+PASS  Drag-and-drop file attach: dropped notes.txt appears as a composer attachment chip — {'chip': 'TXT\nnotes.txt', 'n': 1}
+PASS  Universal file analysis: attached text file is analyzed locally ([Attached file — …] block with full content) and the live AI reply card renders — {'text': 'I read every attached file:\n\nCSV — Widget: 120 units, $1440.50 revenue (highest revenue); Gadget: 80 units, $2399.00; Gizmo: 45 units, $899.25.\nJSON — project “Solar Web 6.9.0”, launchCode ORBIT-42, signing algorithm ed25519.\nDOCX — “Q4 Project Report”: revenue grew to 42 million dollars, launch code NORTH-7.\nXLSX — sheet Sales: North\n\n▍', 'hasBlock': True, 'desc': '[Attached file — "notes.txt" · 88 B · Text]\nFile analysis:\nText · 4 lines · 15 words · 88 chars\nExtracted text:\n```\nSolar attachment test document.\nLine two of the text file.\nThird line with number 4266.\n\n```\n[/Attached file — end]'}
+PASS  The analyzed file block travels to the AI request (Attached file block in live request body) and the English-only language rule is in every request
+PASS  PWA shortcut URL param ?view=markets opens the Markets view — {'view': 'markets', 'title': 'Markets'}
+PASS  PWA share_target: shared title/text/url open Chat with the shared content prefilled in the composer (not auto-sent) — {'view': 'chat', 'draft': 'ChromeOS tips\nLook at this article\nhttps://example.com/story'}
+PASS  PWA shortcut ?action=new-chat lands on a fresh Chat view
+PASS  Coding + files flow: zero console errors, zero page errors, zero failed local requests — {'console': [], 'page': []}
+PASS  MV3 extension loads in Chromium: background service worker registered, extension id resolved — iebhdbglcmibhdnfjkpnbcmllnpdmfbp
+PASS  Side Panel (380×768): boots the ChromeOS app in compact tablet mode with bottom navigation, no horizontal overflow, no manifest link, app bar visible — {'mode': 'tablet', 'view': 'chat', 'title': 'Chat', 'bottomnav': 'flex', 'rail': 'none', 'items': [63, 63, 63, 63, 63], 'overflow': False, 'appbarH': 60, 'emblem': True, 'glanceBtn': True, 'manifestLink': False}
+PASS  Side Panel Launcher works (Ctrl+K opens the Launcher with grouped items) — 40
+PASS  Side Panel can navigate (Headlines loads live article cards)
+PASS  Side Panel flow: zero console errors, zero page errors — {'c': [], 'p': []}
+PASS  Single-file portable HTML (file://): boots the full ChromeOS shell offline — 10 routes, 2 inlined style sheets, zero external scripts/images, Light canvas painted — {'mode': 'full', 'view': 'chat', 'rail': 10, 'sheet': 2, 'inlineStyles': 2, 'externalScripts': 0, 'images': 0, 'canvasBg': 'rgb(239, 242, 247)'}
+PASS  Single-file portable HTML: zero page errors — {'console': [], 'page': []}
+PASS  PWA service worker: registered + active on localhost, cache solar-chromeos-1.0.0-shell-v1 populated with the app shell — {'ready': True, 'keys': ['solar-chromeos-1.0.0-shell-v1'], 'cached': 67}
+PASS  PWA offline: reload with the network disabled still boots the ChromeOS shell from the service-worker cache — {'mode': 'full', 'title': 'Chat', 'rail': 10, 'shell': True}
+PASS  PWA shortcut ?view=tasks opens the Tasks view with its title
+
+==== 84/84 checks passed ====
