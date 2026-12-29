@@ -23,8 +23,8 @@ Source for every platform lives in [`platforms/`](platforms).
 
 | Platform | Version | Stack | Download |
 |---|---|---|---|
-| **Android** (phones, tablets, Chromebooks) | 3.4.7 (Build 84) | Kotlin · Jetpack Compose | [Solar-3.4.7.apk](https://github.com/mohammedaminsalmany/solarai/releases/download/v7.1.0/Solar-3.4.7.apk) · [Solar-3.4.7.aab](https://github.com/mohammedaminsalmany/solarai/releases/download/v7.1.0/Solar-3.4.7.aab) |
-| **Windows** | 6.1.0 | C# · .NET 8 · Avalonia | [Solar-Setup-6.1.0.exe](https://github.com/mohammedaminsalmany/solarai/releases/download/v7.1.0/Solar-Setup-6.1.0.exe) |
+| **Android** (phones, tablets, Chromebooks) | 3.4.7 (Build 84) | Kotlin · Jetpack Compose | [Solar-3.4.7.apk · part 1](https://github.com/mohammedaminsalmany/solarai/releases/download/v7.1.0/Solar-3.4.7.apk.part1) + [part 2](https://github.com/mohammedaminsalmany/solarai/releases/download/v7.1.0/Solar-3.4.7.apk.part2) · [Solar-3.4.7.aab · part 1](https://github.com/mohammedaminsalmany/solarai/releases/download/v7.1.0/Solar-3.4.7.aab.part1) + [part 2](https://github.com/mohammedaminsalmany/solarai/releases/download/v7.1.0/Solar-3.4.7.aab.part2) |
+| **Windows** | 6.1.0 | C# · .NET 8 · Avalonia | [Solar-Setup-6.1.0.exe · part 1](https://github.com/mohammedaminsalmany/solarai/releases/download/v7.1.0/Solar-Setup-6.1.0.exe.part1) + [part 2](https://github.com/mohammedaminsalmany/solarai/releases/download/v7.1.0/Solar-Setup-6.1.0.exe.part2) |
 | **macOS** (Apple silicon) | 6.0.0 | C# · .NET 8 · Avalonia | [Solar-6.0.0-macOS-arm64.dmg](https://github.com/mohammedaminsalmany/solarai/releases/download/v7.1.0/Solar-6.0.0-macOS-arm64.dmg) |
 | **macOS** (Intel) | 6.0.0 | C# · .NET 8 · Avalonia | [Solar-6.0.0-macOS-x64.dmg](https://github.com/mohammedaminsalmany/solarai/releases/download/v7.1.0/Solar-6.0.0-macOS-x64.dmg) |
 | **macOS** (native Swift build) | 6.0.0 | Swift 6 · SwiftUI · AppKit · Liquid Glass | [Solar-macOS-6.0.0-Swift-Source.zip](https://github.com/mohammedaminsalmany/solarai/releases/download/v7.1.0/Solar-macOS-6.0.0-Swift-Source.zip) · [source](platforms/macos-swift) |
@@ -35,6 +35,21 @@ Source for every platform lives in [`platforms/`](platforms).
 | **Android TV & Google TV** | 1.0.0 | Kotlin · Compose for TV | [Solar-TV-1.0.0.apk](https://github.com/mohammedaminsalmany/solarai/releases/download/v7.1.0/Solar-TV-1.0.0.apk) · [.aab](https://github.com/mohammedaminsalmany/solarai/releases/download/v7.1.0/Solar-TV-1.0.0.aab) |
 | **Android XR** | 1.0.0 | Kotlin · Jetpack XR Compose | [Solar-XR-1.0.0.apk](https://github.com/mohammedaminsalmany/solarai/releases/download/v7.1.0/Solar-XR-1.0.0.apk) · [.aab](https://github.com/mohammedaminsalmany/solarai/releases/download/v7.1.0/Solar-XR-1.0.0.aab) |
 | **iOS** (iPhone & iPad) | 1.0.0 | Swift 6 · SwiftUI · WidgetKit | [Solar-iOS-1.0.0-Swift-Source.zip](https://github.com/mohammedaminsalmany/solarai/releases/download/v7.1.0/Solar-iOS-1.0.0-Swift-Source.zip) · [source](platforms/ios-swift) |
+
+> **Larger installers are uploaded in two parts.** The Android APK/AAB and the Windows installer are each split into `.part1` + `.part2` (50 MB + remainder). Download both parts into one folder, join them, then verify against [`CHECKSUMS.txt`](https://github.com/mohammedaminsalmany/solarai/releases/download/v7.1.0/CHECKSUMS.txt):
+>
+> ```bash
+> cat Solar-3.4.7.apk.part1  Solar-3.4.7.apk.part2  > Solar-3.4.7.apk
+> cat Solar-3.4.7.aab.part1  Solar-3.4.7.aab.part2  > Solar-3.4.7.aab
+> cat Solar-Setup-6.1.0.exe.part1  Solar-Setup-6.1.0.exe.part2  > Solar-Setup-6.1.0.exe
+> ```
+>
+> ```bat
+> rem Windows (cmd): join with copy /b
+> copy /b Solar-Setup-6.1.0.exe.part1 + Solar-Setup-6.1.0.exe.part2 Solar-Setup-6.1.0.exe
+> ```
+>
+> SHA-256 of the rejoined files: `Solar-3.4.7.apk` `c8e2570c6daec04eb4a1d2b71d6f3ea80aed69b28b3135e33ace608f272189b7` · `Solar-3.4.7.aab` `fd4f49a2076601e91fd3c6b406ce2add5df6dd1acca9f7e32d7598687941e03d` · `Solar-Setup-6.1.0.exe` `e055589f4885a07c1e28db06df9613f83a745de941b3e2122554638e7559a957`.
 
 **Media on the release:** [Promo film (2m58s)](https://github.com/mohammedaminsalmany/solarai/releases/download/v7.1.0/Solar-Promo-2m58s.mp4) ·
 [Keynote (16:9)](https://github.com/mohammedaminsalmany/solarai/releases/download/v7.1.0/Solar-Keynote-16m-16x9.mp4) ·
